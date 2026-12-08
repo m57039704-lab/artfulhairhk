@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI髮型評估｜Royce Lam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #eef2f6;
+            color: #1f2a30;
+            line-height: 1.8;
+            font-family: 'Noto Serif TC', serif;
+        }
+        .font-en {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        nav {
+            padding:22px 12px;
+            text-align:center;
+        }
+        nav a {
+            color:#1f2a30;
+            text-decoration:none;
+            margin:0 4px;
+            font-size:12px;
+            letter-spacing:0.5px;
+        }
+        nav a:hover {
+            color:#455a64;
+        }
+        .wrap {
+            max-width:580px;
+            margin:0 auto;
+            padding:20px 24px 60px;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size:40px;
+            font-weight:700;
+            line-height:1.1;
+            margin-bottom:24px;
+        }
+        .box {
+            background:#fff;
+            padding:28px;
+            border-radius:16px;
+        }
+        .form-item{
+            margin-bottom:20px;
+        }
+        label{
+            display:block;
+            margin-bottom:6px;
+            font-size:15px;
+        }
+        input, select, textarea {
+            width:100%;
+            padding:15px;
+            border:1px solid #cfd7dd;
+            background:#fff;
+            border-radius:14px;
+            font-size:16px;
+            color:#1f2a30;
+        }
+        button {
+            width:100%;
+            background:#25333a;
+            color:#fff;
+            text-align:center;
+            padding:16px;
+            border-radius:99px;
+            border:none;
+            font-size:16px;
+            letter-spacing:1px;
+        }
+        #result {
+            margin-top:24px;
+            padding:20px;
+            background:#f4f7fa;
+            border-radius:14px;
+            display:none;
+        }
+        .preview-img{
+            max-width:100%;
+            border-radius:12px;
+            margin-top:10px;
+        }
+        footer {
+            text-align:center;
+            font-size:14px;
+            color:#60747f;
+            padding-top:40px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">首頁</a>
+        <a href="about.html">關於Royce</a>
+        <a href="service.html">服務與收費</a>
+        <a href="gallery.html">作品相簿</a>
+        <a href="ai.html">AI評估</a>
+        <a href="booking.html">預約</a>
+    </nav>
+    <div class="wrap">
+        <h1 class="font-en">AI Hair Analysis</h1>
+        <div class="box">
+            <div class="form-item">
+                <label>上傳你嘅頭髮相片</label>
+                <input type="file" id="hairImg" accept="image/*" onchange="previewPhoto(event)">
+                <img id="imgPreview" class="preview-img">
+            </div>
+            <div class="form-item">
+                <label>而家頭髮長度</label>
+                <select id="hairLength">
+                    <option value="">請選擇</option>
+                    <option value="short">短髮</option>
+                    <option value="medium">中髮</option>
+                    <option value="long">長髮</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label>你想要嘅效果</label>
+                <select id="wantStyle">
+                    <option value="">請選擇</option>
+                    <option value="clean">乾淨清爽短髮</option>
+                    <option value="perm">紋理燙 / 質感燙</option>
+                    <option value="color">漂染 / 輕質感染髮</option>
+                    <option value="repair">頭髮修護</option>
+                </select>
+            </div>
+            <button onclick="runAI()">開始AI分析</button>
+            <div id="result">
+                <h3>AI分析結果</h3>
+                <p id="resultText"></p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        © 2026 Royce Hairstylist
+    </footer>
+<script>
+    // 預覽上傳圖片
+    function previewPhoto(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+            document.getElementById("imgPreview").src = ev.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+
+    // AI模擬判斷 + 報價邏輯
+    function runAI(){
+        const length = document.getElementById("hairLength").value;
+        const style = document.getElementById("wantStyle").value;
+        const resultBox = document.getElementById("result");
+        const resultText = document.getElementById("resultText");
+
+        if(!length || !style){
+            alert("請揀頭髮長度同想要嘅效果！");
+            return;
+        }
+
+        let serviceName, price;
+        if(style === "clean"){
+            serviceName = "男士剪髮";
+            price = "HKD 280";
+        }else if(style === "perm"){
+            serviceName = "質感燙髮";
+            price = "HKD 680";
+        }else if(style === "color"){
+            serviceName = "漂染 / 輕質感染髮";
+            price = "HKD 780";
+        }else if(style === "repair"){
+            serviceName = "髮質護理";
+            price = "HKD 420";
+        }
+
+        resultText.innerHTML = `AI 已分析你嘅髮型狀況，建議服務：<br><strong>${serviceName}</strong><br>預計報價：<strong>${price}</strong><br><br>提示：呢個只係初步參考，最終價錢要Royce現場檢查髮質確認，滿意可以直接去預約頁預約！`;
+        resultBox.style.display = "block";
+    }
+</script>
+</body>
+</html>
