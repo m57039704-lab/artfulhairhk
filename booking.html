@@ -51,6 +51,11 @@
         .form-item{
             margin-bottom:20px;
         }
+        label{
+            display:block;
+            margin-bottom:6px;
+            font-size:15px;
+        }
         input, select, textarea {
             width:100%;
             padding:15px;
@@ -98,14 +103,40 @@
         <div class="form-item">
             <select id="service">
                 <option value="">請選擇服務</option>
-                <option>男士剪裁</option>
+                <option>男士剪髮</option>
                 <option>質感燙髮</option>
                 <option>漂染 / 輕質感染髮</option>
                 <option>髮質護理</option>
             </select>
         </div>
         <div class="form-item">
-            <input type="text" id="datetime" placeholder="希望預約日期及時間">
+            <label>預約日期</label>
+            <input type="date" id="bookDate">
+        </div>
+        <div class="form-item">
+            <label>預約時間（營業：11:00–20:00）</label>
+            <select id="bookTime">
+                <option value="">請選擇時間</option>
+                <option>11:00</option>
+                <option>11:30</option>
+                <option>12:00</option>
+                <option>12:30</option>
+                <option>13:00</option>
+                <option>13:30</option>
+                <option>14:00</option>
+                <option>14:30</option>
+                <option>15:00</option>
+                <option>15:30</option>
+                <option>16:00</option>
+                <option>16:30</option>
+                <option>17:00</option>
+                <option>17:30</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+            </select>
         </div>
         <div class="form-item">
             <textarea id="note" rows="3" placeholder="備註：髮型要求等"></textarea>
@@ -116,15 +147,26 @@
         © 2026 Royce Hairstylist
     </footer>
 <script>
-function sendToWhatsApp(){
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const service = document.getElementById('service').value;
-    const datetime = document.getElementById('datetime').value;
-    const note = document.getElementById('note').value;
-    const msg = `你好，我想預約！%0A姓名：${name}%0A電話：${phone}%0A服務：${service}%0A時間：${datetime}%0A備註：${note}`;
-    window.open(`https://wa.me/85296374739?text=${msg}`);
-}
+    const dateInput = document.getElementById('bookDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+
+    function sendToWhatsApp(){
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const service = document.getElementById('service').value;
+        const bookDate = document.getElementById('bookDate').value;
+        const bookTime = document.getElementById('bookTime').value;
+        const note = document.getElementById('note').value;
+
+        if(!name || !phone || !service || !bookDate || !bookTime){
+            alert("請填妥所有必填項目！");
+            return;
+        }
+
+        const msg = `你好，我想預約！%0A姓名：${name}%0A電話：${phone}%0A服務：${service}%0A日期：${bookDate}%0A時間：${bookTime}%0A備註：${note}`;
+        window.open(`https://wa.me/85296374739?text=${msg}`);
+    }
 </script>
 </body>
 </html>
