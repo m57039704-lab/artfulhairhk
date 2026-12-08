@@ -4,128 +4,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Royce Lam｜髮型師</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: system-ui, sans-serif;
         }
         body {
-            background-color: #f8f5f2;
-            color: #443a32;
-            line-height: 1.6;
+            background-color: #eef2f6;
+            color: #1f2a30;
+            line-height: 1.8;
+            font-family: 'Noto Serif TC', serif;
         }
-        header {
-            background: #5a4a3f;
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
+        .font-en {
+            font-family: 'Cormorant Garamond', serif;
         }
-        header h1 {
-            font-size: 28px;
-            margin-bottom:8px;
+        nav {
+            padding:22px 16px;
+            text-align:center;
         }
-        header p {
-            opacity:0.9;
+        nav a {
+            color:#1f2a30;
+            text-decoration:none;
+            margin:0 14px;
+            font-size:15px;
+            letter-spacing:1px;
         }
-        .container {
-            max-width:600px;
-            margin:40px auto;
-            padding:0 20px;
+        nav a:hover {
+            color:#455a64;
         }
-        .box {
-            background:white;
-            padding:24px;
-            border-radius:16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            margin-bottom:24px;
+        .wrap {
+            max-width:580px;
+            margin:0 auto;
+            padding:30px 24px 60px;
         }
-        h2 {
-            color:#5a4a3f;
-            margin-bottom:16px;
+        .brand {
+            font-size:22px;
+            letter-spacing:3px;
+            color:#546e7a;
+            margin-bottom:12px;
         }
-        input, select, textarea {
-            width:100%;
-            padding:12px;
-            margin:8px 0 16px;
-            border:1px solid #ddd;
-            border-radius:10px;
-            font-size:16px;
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size:56px;
+            font-weight:700;
+            line-height:1.1;
+            margin-bottom:28px;
         }
-        button {
-            width:100%;
-            padding:14px;
-            background:#8c7464;
-            color:white;
-            border:none;
-            border-radius:10px;
+        .intro-text {
             font-size:17px;
-            font-weight:bold;
+            margin-bottom:36px;
+            color:#1f2a30;
         }
-        button:active {
-            background:#6d584b;
+        .btn-group {
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+            margin-bottom:50px;
         }
-        .service-item {
-            padding:10px 0;
-            border-bottom:1px solid #eee;
+        .btn-primary {
+            background:#25333a;
+            color:#fff;
+            text-align:center;
+            padding:16px;
+            border-radius:99px;
+            text-decoration:none;
+            letter-spacing:1px;
+        }
+        .btn-outline {
+            border:1px solid #25333a;
+            color:#25333a;
+            text-align:center;
+            padding:16px;
+            border-radius:99px;
+            text-decoration:none;
+            letter-spacing:1px;
         }
         footer {
             text-align:center;
-            padding:30px;
             font-size:14px;
-            color:#777;
+            color:#60747f;
+            padding-bottom:30px;
         }
     </style>
 </head>
 <body>
-    <header>
+    <nav>
+        <a href="index.html">首頁</a>
+        <a href="booking.html">預約</a>
+        <a href="gallery.html">作品</a>
+        <a href="service.html">價目</a>
+    </nav>
+    <div class="wrap">
+        <div class="brand font-en">Hairstylist</div>
         <h1>Royce Lam</h1>
-        <p>專業髮型設計｜預約制</p>
-    </header>
-
-    <div class="container">
-        <div class="box">
-            <h2>服務項目</h2>
-            <div class="service-item">女士剪髮</div>
-            <div class="service-item">男士剪髮</div>
-            <div class="service-item">染髮</div>
-            <div class="service-item">電髮 / 順直</div>
-            <div class="service-item">護理療程</div>
+        <div class="intro-text">
+            Royce 專注男士剪裁、質感燙髮及細緻漂染，擅長根據面型、生活習慣去設計低維護、乾淨利落嘅髮型。
+            堅持以精準剪裁作基礎，重視線條同層次感，打造耐看、型格而且日常好打理嘅造型。
+            無論經典短髮、漸變剪裁、紋理燙或者輕質感染髮，都會先溝通、評估髮質，再訂製適合你嘅方案。
         </div>
-
-        <div class="box">
-            <h2>網上預約</h2>
-            <input type="text" id="name" placeholder="姓名">
-            <input type="tel" id="phone" placeholder="聯絡電話">
-            <select id="service">
-                <option value="">請揀服務</option>
-                <option>女士剪髮</option>
-                <option>男士剪髮</option>
-                <option>染髮</option>
-                <option>電髮 / 順直</option>
-                <option>護理療程</option>
-            </select>
-            <input type="text" id="datetime" placeholder="想預約嘅日期同時間">
-            <textarea id="note" rows="3" placeholder="備註：髮型要求"></textarea>
-            <button onclick="sendToWhatsApp()">提交預約</button>
+        <div class="btn-group">
+            <a class="btn-primary" href="booking.html">WHATSAPP 預約 Royce</a>
+            <a class="btn-outline" href="#">追蹤 IG @royce____</a>
         </div>
     </div>
-
     <footer>
-        WhatsApp：96374739｜IG：_______
+        WhatsApp：96374739
     </footer>
-
-<script>
-function sendToWhatsApp(){
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  const service = document.getElementById('service').value;
-  const datetime = document.getElementById('datetime').value;
-  const note = document.getElementById('note').value;
-  const msg = `你好，我想預約！%0A姓名：${name}%0A電話：${phone}%0A服務：${service}%0A時間：${datetime}%0A備註：${note}`;
-  window.open(`https://wa.me/85296374739?text=${msg}`);
-}
-</script>
 </body>
 </html>
