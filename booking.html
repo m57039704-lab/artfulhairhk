@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>預約｜Royce Hair</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui, sans-serif;margin:0;padding:0}
+body{background:#f8f5f0;color:#333;line-height:1.6}
+nav{background:#333;padding:1rem;text-align:center}
+nav a{color:white;margin:0 14px;text-decoration:none}
+nav a:hover{color:#c9a87c}
+.container{max-width:900px;margin:3rem auto;padding:0 20px}
+.form-card{background:#fff;border-radius:14px;padding:30px;box-shadow:0 2px 12px #00000010}
+input,select,textarea{width:100%;padding:14px;margin:10px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{background:#c9a87c;color:white;border:none;padding:15px 32px;border-radius:10px;font-size:17px}
+button:hover{background:#b08e64}
+footer{text-align:center;padding:2.5rem 0;color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於Royce</a>
+    <a href="service.html">服務與收費</a>
+    <a href="gallery.html">作品相簿</a>
+    <a href="booking.html">預約</a>
+</nav>
+<div class="container">
+    <div class="form-card">
+        <p style="font-size:18px;margin-bottom:20px">填寫資料，提交預約查詢，稍後會回覆你確認時間</p>
+        <form onsubmit="sendToWhatsApp(event)">
+            <input type="text" id="name" placeholder="姓名" required>
+            <input type="tel" id="phone" placeholder="聯絡電話" required>
+            <select id="service" required>
+                <option value="">揀選服務</option>
+                <option>男士剪髮</option>
+                <option>女士剪髮</option>
+                <option>染髮</option>
+                <option>電髮 / 燙髮</option>
+                <option>頭髮護理</option>
+            </select>
+            <input type="text" id="datetime" placeholder="預約日期及時間" required>
+            <textarea id="note" placeholder="備註：髮質狀況、想要嘅風格、其他查詢" rows="4"></textarea>
+            <button type="submit">提交預約</button>
+        </form>
+    </div>
+</div>
+<footer>Royce Hair © 2026</footer>
+<script>
+function sendToWhatsApp(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('service').value;
+  const datetime = document.getElementById('datetime').value;
+  const note = document.getElementById('note').value;
+  const msg = `預約查詢%0A姓名：${name}%0A聯絡電話：${phone}%0A服務：${service}%0A預約時間：${datetime}%0A備註：${note}`;
+  const whatsappUrl = `https://wa.me/85296374739?text=${msg}`;
+  window.open(whatsappUrl, '_blank');
+}
+</script>
+</body>
+</html>
