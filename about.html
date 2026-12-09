@@ -76,23 +76,22 @@ nav a:hover {color:var(--accent-brown);}
   padding:36px 30px;
   box-shadow:0 12px 30px rgba(74,95,115,0.07);
   margin-bottom:24px;
-  text-align:center;
-}
-.subtitle {
-  letter-spacing:4px;
-  color:var(--accent-brown);
-  font-size:14px;
-  margin-bottom:12px;
-  text-transform:uppercase;
 }
 h2 {
   font-size:30px;
   color:var(--text-dark);
   margin-bottom:20px;
+  text-align:center;
 }
-p {
-  color:#687A8C;
-  font-size:16px;
+.qa-item {
+  border-bottom:1px solid var(--line);
+  padding:16px 0;
+}
+.qa-item:last-child {border-bottom:none;}
+.qa-q {
+  font-weight:bold;
+  color:var(--accent-brown);
+  margin-bottom:6px;
 }
 footer {
   text-align:center;
@@ -104,7 +103,7 @@ footer {
 </head>
 <body>
 <header>
-  <img src="logo.png" alt="Artful Hair" class="logo">
+  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
   <nav>
     <a href="index.html">首頁</a>
     <a href="about.html">關於 Royce</a>
@@ -120,39 +119,93 @@ footer {
   </div>
 </header>
 <div class="container">
-  <div class="lang-content active" data-lang="zh">
-    <div class="card">
-      <div class="subtitle">About Royce</div>
-      <h2>關於 Royce</h2>
-      <p>Royce 專注男士髮型多年，主力漸變剪裁、紳士側分、紋理燙同低調染髮。重視同客人溝通，了解大家日常生活習慣，設計出好打理、持久、適合香港生活節奏嘅男士造型。</p>
+<div class="lang-content active" data-lang="zh">
+  <div class="card">
+    <h2>關於 Royce</h2>
+    <p>Royce 專注男士髮型多年，主打乾淨漸變、紳士側分、低調染髮，風格偏向返工都適合、易打理嘅實用造型。重視同客人溝通，按面型、髮質、生活習慣去設計髮型。</p>
+    <br>
+    <h3>常見問題 Q&A</h3>
+    <div class="qa-item">
+      <div class="qa-q">Q：需要預約嗎？可唔可以walk in？</div>
+      <div>A：建議預約，walk in 需要視乎當日時間。</div>
     </div>
-  </div>
-  <div class="lang-content" data-lang="zhs">
-    <div class="card">
-      <div class="subtitle">About Royce</div>
-      <h2>关于 Royce</h2>
-      <p>Royce 专注男士发型多年，主打渐变剪裁、绅士侧分、纹理烫和低调染发。重视和客人沟通，了解大家日常习惯，打造好打理、持久、适合香港生活节奏的男士造型。</p>
+    <div class="qa-item">
+      <div class="qa-q">Q：價錢係咪包洗吹？</div>
+      <div>A：剪髮套餐包含洗頭、剪髮、造型。</div>
     </div>
-  </div>
-  <div class="lang-content" data-lang="en">
-    <div class="card">
-      <div class="subtitle">About Royce</div>
-      <h2>About Royce</h2>
-      <p>Royce specialises in men’s hairstyling. Services include fade cut, side part, texture perm and subtle colour. He listens carefully to clients’ lifestyle and creates low-maintenance, long-lasting styles for men in Hong Kong.</p>
+    <div class="qa-item">
+      <div class="qa-q">Q：如果遲到點算？</div>
+      <div>A：遲到15分鐘以上有機會需要改期，建議提早到。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：可以帶參考圖過去嗎？</div>
+      <div>A：歡迎帶參考圖，我會按你髮質同面型調整。</div>
     </div>
   </div>
 </div>
+
+<div class="lang-content" data-lang="zhs">
+  <div class="card">
+    <h2>关于 Royce</h2>
+    <p>Royce 专注男士发型多年，主打干净渐变、绅士侧分、低调染发，风格适合上班、好打理。重视沟通，根据脸型、发质、日常习惯设计发型。</p>
+    <br>
+    <h3>常见问题 Q&A</h3>
+    <div class="qa-item">
+      <div class="qa-q">Q：需要预约吗？可以直接到店吗？</div>
+      <div>A：建议预约，直接到店要看当日空位。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：价格包含洗吹吗？</div>
+      <div>A：剪发套餐包含洗头、剪发、造型。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：迟到怎么办？</div>
+      <div>A：迟到超过15分钟有可能需要改期，请尽量准时。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：可以带参考图片吗？</div>
+      <div>A：欢迎带参考图，我会根据你的发质、脸型调整。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lang-content" data-lang="en">
+  <div class="card">
+    <h2>About Royce</h2>
+    <p>Royce is an experienced men’s hairstylist. Specialised in fade, gentleman side part and subtle colour. Practical, work-friendly & easy to maintain. Every style is tailored to your face shape, hair texture & lifestyle.</p>
+    <br>
+    <h3>Q&A</h3>
+    <div class="qa-item">
+      <div class="qa-q">Q：Do I need booking? Walk-in available?</div>
+      <div>A：Booking recommended. Walk-in subject to availability.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：Is wash & style included?</div>
+      <div>A：Men’s haircut package includes shampoo, cut & styling.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：What if I am late?</div>
+      <div>A：If you are over 15 mins late, your slot may be rescheduled.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q：Can I bring reference photos?</div>
+      <div>A：Yes, photos are welcome. I will adjust for your hair & face.</div>
+    </div>
+  </div>
+</div>
+</div>
 <footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
 <script>
-const buttons = document.querySelectorAll('.lang-btn');
+const btns = document.querySelectorAll('.lang-btn');
 const contents = document.querySelectorAll('.lang-content');
-buttons.forEach(btn=>{
-  btn.onclick=()=>{
-    const targetLang=btn.dataset.lang;
-    buttons.forEach(b=>b.classList.remove('active'));
-    contents.forEach(c=>c.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`.lang-content[data-lang="${targetLang}"]`).classList.add('active');
+btns.forEach(b=>{
+  b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const target = b.dataset.lang;
+    contents.forEach(c=>{
+      c.classList.toggle('active', c.dataset.lang === target);
+    })
   }
 })
 </script>
