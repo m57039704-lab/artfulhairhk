@@ -45,6 +45,7 @@ nav a {
   color: #2d3436;
   font-size: 18px;
   margin: 0 11px;
+  white-space: nowrap;
 }
 .lang-group {
   display: flex;
@@ -70,15 +71,7 @@ nav a {
   background:#2b4360;
   color:#fff;
 }
-h1 {
-  font-size: 36px;
-  margin-bottom:32px;
-  text-align:left;
-  max-width:720px;
-  margin-left:auto;
-  margin-right:auto;
-}
-.form-card{
+.content-card{
   background:white;
   border-radius:18px;
   padding:32px 24px;
@@ -86,23 +79,9 @@ h1 {
   margin:0 auto;
   text-align:left;
 }
-.form-item{
+h1 {
+  font-size: 32px;
   margin-bottom:24px;
-}
-.form-item label{
-  display:block;
-  font-size:18px;
-  margin-bottom:10px;
-  color:#333;
-}
-.form-item input,
-.form-item select,
-.form-item textarea{
-  width:100%;
-  padding:14px;
-  border:1px solid #d1d9e0;
-  border-radius:10px;
-  font-size:17px;
 }
 footer {
   margin-top:60px;
@@ -116,7 +95,7 @@ footer {
 <body>
 <header>
   <div class="logo-area">
-    <img src="logo.png?v=2" alt="Artful Hair Logo">
+    <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Logo">
     <h2>Artful Hair</h2>
   </div>
 
@@ -153,48 +132,15 @@ footer {
   </div>
 </header>
 
-<div class="form-card">
+<div class="content-card">
   <h1>
     <span class="zh-hant">預約服務</span>
     <span class="zh-hans">预约服务</span>
     <span class="en">Booking</span>
   </h1>
-  <div class="form-item">
-    <label>
-      <span class="zh-hant">姓名</span>
-      <span class="zh-hans">姓名</span>
-      <span class="en">Name</span>
-    </label>
-    <input type="text">
-  </div>
-  <div class="form-item">
-    <label>
-      <span class="zh-hant">聯絡電話</span>
-      <span class="zh-hans">联系电话</span>
-      <span class="en">Contact Number</span>
-    </label>
-    <input type="tel">
-  </div>
-  <div class="form-item">
-    <label>
-      <span class="zh-hant">想預約嘅服務</span>
-      <span class="zh-hans">想要预约的服务</span>
-      <span class="en">Service you want</span>
-    </label>
-    <select>
-      <option>男士剪髮</option>
-      <option>紋理燙</option>
-      <option>漂染</option>
-    </select>
-  </div>
-  <div class="form-item">
-    <label>
-      <span class="zh-hant">日期同時間偏好</span>
-      <span class="zh-hans">日期和时间偏好</span>
-      <span class="en">Preferred Date & Time</span>
-    </label>
-    <textarea rows="4"></textarea>
-  </div>
+  <p class="zh-hant">填寫資料預約Royce，收到訊息後會盡快確認時間。</p>
+  <p class="zh-hans">填写资料预约Royce，收到信息后会尽快确认时间。</p>
+  <p class="en">Fill in your info to book Royce, we will confirm your slot soon.</p>
 </div>
 
 <footer>Artful Hair Hong Kong</footer>
