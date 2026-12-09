@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品相簿 | Artful Hair</title>
+<title>作品 | Artful Hair</title>
 <style>
 * {margin:0;padding:0;box-sizing:border-box;}
 body {
@@ -70,27 +70,21 @@ nav a:hover {color:var(--accent-brown);}
 }
 .lang-content {display:none;}
 .lang-content.active {display:block;}
-.gallery-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
-.gallery-card {
-  background:var(--card);
-  border-radius:24px;
-  overflow:hidden;
-  box-shadow:0 12px 30px rgba(74,95,115,0.07);
+h2 {
+  font-size:30px;
+  color:var(--text-dark);
+  margin-bottom:24px;
   text-align:center;
 }
-.gallery-card img {
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
 }
-.gallery-card p {
-  padding:12px;
-  color:#687A8C;
-  font-size:14px;
+.grid img {
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 6px 16px rgba(74,95,115,0.06);
 }
 footer {
   text-align:center;
@@ -98,14 +92,11 @@ footer {
   font-size:13px;
   color:#7F92A3;
 }
-@media(max-width:480px){
-  .gallery-grid{grid-template-columns:1fr;}
-}
 </style>
 </head>
 <body>
 <header>
-  <img src="logo.png" alt="Artful Hair" class="logo">
+  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
   <nav>
     <a href="index.html">首頁</a>
     <a href="about.html">關於 Royce</a>
@@ -121,80 +112,63 @@ footer {
   </div>
 </header>
 <div class="container">
-  <div class="lang-content active" data-lang="zh">
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img src="sample1.jpg" alt="漸變剪髮">
-        <p>漸變剪裁</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample2.jpg" alt="紋理燙">
-        <p>紋理燙造型</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample3.jpg" alt="側分">
-        <p>紳士側分</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample4.jpg" alt="染髮">
-        <p>低調染髮</p>
-      </div>
-    </div>
+<div class="lang-content active" data-lang="zh">
+  <h2>作品集</h2>
+  <div class="grid">
+    <img src="IMG_0215.jpeg" alt="男士髮型作品">
+    <img src="IMG_0216.jpeg" alt="男士髮型作品">
+    <img src="IMG_0217.jpeg" alt="男士髮型作品">
+    <img src="IMG_0218.jpeg" alt="男士髮型作品">
+    <img src="IMG_0219.jpeg" alt="男士髮型作品">
+    <img src="IMG_0220.jpeg" alt="男士髮型作品">
+    <img src="IMG_0221.jpeg" alt="男士髮型作品">
+    <img src="IMG_0222.jpeg" alt="男士髮型作品">
+    <img src="IMG_0223.jpeg" alt="男士髮型作品">
   </div>
-  <div class="lang-content" data-lang="zhs">
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img src="sample1.jpg" alt="渐变剪发">
-        <p>渐变剪裁</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample2.jpg" alt="纹理烫">
-        <p>纹理烫造型</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample3.jpg" alt="侧分">
-        <p>绅士侧分</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample4.jpg" alt="染发">
-        <p>低调染发</p>
-      </div>
-    </div>
+</div>
+<div class="lang-content" data-lang="zhs">
+  <h2>作品集</h2>
+  <div class="grid">
+    <img src="IMG_0215.jpeg" alt="男士发型作品">
+    <img src="IMG_0216.jpeg" alt="男士发型作品">
+    <img src="IMG_0217.jpeg" alt="男士发型作品">
+    <img src="IMG_0218.jpeg" alt="男士发型作品">
+    <img src="IMG_0219.jpeg" alt="男士发型作品">
+    <img src="IMG_0220.jpeg" alt="男士发型作品">
+    <img src="IMG_0221.jpeg" alt="男士发型作品">
+    <img src="IMG_0222.jpeg" alt="男士发型作品">
+    <img src="IMG_0223.jpeg" alt="男士发型作品">
   </div>
-  <div class="lang-content" data-lang="en">
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img src="sample1.jpg" alt="Fade Cut">
-        <p>Fade Cut</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample2.jpg" alt="Texture Perm">
-        <p>Texture Perm</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample3.jpg" alt="Side Part">
-        <p>Gentleman Side Part</p>
-      </div>
-      <div class="gallery-card">
-        <img src="sample4.jpg" alt="Hair Colour">
-        <p>Subtle Colour</p>
-      </div>
-    </div>
+</div>
+<div class="lang-content" data-lang="en">
+  <h2>Portfolio</h2>
+  <div class="grid">
+    <img src="IMG_0215.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0216.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0217.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0218.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0219.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0220.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0221.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0222.jpeg" alt="Men hairstyle work">
+    <img src="IMG_0223.jpeg" alt="Men hairstyle work">
   </div>
+</div>
 </div>
 <footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
 <script>
-const buttons = document.querySelectorAll('.lang-btn');
+const btns = document.querySelectorAll('.lang-btn');
 const contents = document.querySelectorAll('.lang-content');
-buttons.forEach(btn=>{
-  btn.onclick=()=>{
-    const targetLang=btn.dataset.lang;
-    buttons.forEach(b=>b.classList.remove('active'));
-    contents.forEach(c=>c.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`.lang-content[data-lang="${targetLang}"]`).classList.add('active');
+btns.forEach(b=>{
+  b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const target = b.dataset.lang;
+    contents.forEach(c=>{
+      c.classList.toggle('active', c.dataset.lang === target);
+    })
   }
 })
 </script>
 </body>
-</html> 
+</html>
