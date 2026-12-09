@@ -73,19 +73,24 @@ nav a:hover {color:var(--accent-brown);}
 .card {
   background:var(--card);
   border-radius:28px;
-  padding:32px 26px;
+  padding:30px;
   box-shadow:0 12px 30px rgba(74,95,115,0.07);
   margin-bottom:20px;
+}
+h2 {
+  font-size:30px;
+  color:var(--text-dark);
+  margin-bottom:24px;
   text-align:center;
 }
-.card h3 {
+.service-title {
   color:var(--accent-brown);
-  font-size:26px;
-  margin-bottom:10px;
+  font-weight:bold;
+  font-size:20px;
 }
-.card p {
-  color:#687A8C;
-  font-size:16px;
+.price {
+  color:var(--soft-green);
+  font-weight:bold;
 }
 footer {
   text-align:center;
@@ -97,7 +102,7 @@ footer {
 </head>
 <body>
 <header>
-  <img src="logo.png" alt="Artful Hair" class="logo">
+  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
   <nav>
     <a href="index.html">首頁</a>
     <a href="about.html">關於 Royce</a>
@@ -113,72 +118,88 @@ footer {
   </div>
 </header>
 <div class="container">
-  <div class="lang-content active" data-lang="zh">
-    <div class="card">
-      <h3>男士剪髮</h3>
-      <p>精準線條剪裁，適合返工同日常，好打理</p>
-    </div>
-    <div class="card">
-      <h3>漸變造型 Fade</h3>
-      <p>多種漸變層次，乾淨利落，經典男士造型</p>
-    </div>
-    <div class="card">
-      <h3>紋理燙</h3>
-      <p>增加頭髮空氣感，唔使日日花好多時間造型</p>
-    </div>
-    <div class="card">
-      <h3>漂染 / 補色</h3>
-      <p>低調自然色系，唔誇張又有質感</p>
-    </div>
+<div class="lang-content active" data-lang="zh">
+  <h2>服務 & 價錢</h2>
+  <div class="card">
+    <div class="service-title">男士剪髮（包洗、剪、造型）</div>
+    <div class="price">HK$320</div>
+    <p>漸變、側分、短碎髮等男士基礎造型</p>
   </div>
-  <div class="lang-content" data-lang="zhs">
-    <div class="card">
-      <h3>男士剪发</h3>
-      <p>精准线条剪裁，适合上班和日常，易于打理</p>
-    </div>
-    <div class="card">
-      <h3>渐变造型 Fade</h3>
-      <p>多种渐变层次，干净利落，经典男士发型</p>
-    </div>
-    <div class="card">
-      <h3>纹理烫</h3>
-      <p>增加头发蓬松感，不用每天花大量时间造型</p>
-    </div>
-    <div class="card">
-      <h3>漂染 / 补色</h3>
-      <p>低调自然色系，不浮夸又有质感</p>
-    </div>
+  <div class="card">
+    <div class="service-title">男士紋理燙</div>
+    <div class="price">HK$980起</div>
+    <p>增加髮束紋理，好打理，適合幼軟髮</p>
   </div>
-  <div class="lang-content" data-lang="en">
-    <div class="card">
-      <h3>Men’s Haircut</h3>
-      <p>Precision cut, neat and low-maintenance for daily wear</p>
-    </div>
-    <div class="card">
-      <h3>Fade Style</h3>
-      <p>Classic layered fade, clean and sharp men’s look</p>
-    </div>
-    <div class="card">
-      <h3>Texture Perm</h3>
-      <p>Add natural volume, save styling time every day</p>
-    </div>
-    <div class="card">
-      <h3>Bleach & Colour</h3>
-      <p>Subtle natural tones, stylish without being loud</p>
-    </div>
+  <div class="card">
+    <div class="service-title">低調染髮 / 補色</div>
+    <div class="price">HK$680起</div>
+    <p>自然色系，返工唔會太搶眼</p>
   </div>
+  <div class="card">
+    <div class="service-title">AI髮型評估諮詢</div>
+    <div class="price">免費</div>
+    <p>輸入面型、髮質，得到髮型建議</p>
+  </div>
+</div>
+<div class="lang-content" data-lang="zhs">
+  <h2>服务 & 价格</h2>
+  <div class="card">
+    <div class="service-title">男士剪发（包含洗、剪、造型）</div>
+    <div class="price">HK$320</div>
+    <p>渐变、侧分、短碎等基础男士发型</p>
+  </div>
+  <div class="card">
+    <div class="service-title">男士纹理烫</div>
+    <div class="price">HK$980起</div>
+    <p>增加头发纹理，易于打理，适合细软发质</p>
+  </div>
+  <div class="card">
+    <div class="service-title">低调染发 / 补色</div>
+    <div class="price">HK$680起</div>
+    <p>自然色系，上班不会夸张</p>
+  </div>
+  <div class="card">
+    <div class="service-title">AI发型评估咨询</div>
+    <div class="price">免费</div>
+    <p>输入脸型、发质获取发型推荐</p>
+  </div>
+</div>
+<div class="lang-content" data-lang="en">
+  <h2>Services & Price</h2>
+  <div class="card">
+    <div class="service-title">Men’s Haircut (Shampoo + Cut + Style)</div>
+    <div class="price">HK$320</div>
+    <p>Fade, side part, textured crop & classic men’s style</p>
+  </div>
+  <div class="card">
+    <div class="service-title">Men’s Texture Perm</div>
+    <div class="price">From HK$980</div>
+    <p>Create natural texture, easy daily styling, great for fine hair</p>
+  </div>
+  <div class="card">
+    <div class="service-title">Subtle Colour / Root Touch Up</div>
+    <div class="price">From HK$680</div>
+    <p>Natural colour, suitable for office</p>
+  </div>
+  <div class="card">
+    <div class="service-title">AI Hair Assessment</div>
+    <div class="price">Free</div>
+    <p>Get recommendation based on face shape & hair texture</p>
+  </div>
+</div>
 </div>
 <footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
 <script>
-const buttons = document.querySelectorAll('.lang-btn');
+const btns = document.querySelectorAll('.lang-btn');
 const contents = document.querySelectorAll('.lang-content');
-buttons.forEach(btn=>{
-  btn.onclick=()=>{
-    const targetLang=btn.dataset.lang;
-    buttons.forEach(b=>b.classList.remove('active'));
-    contents.forEach(c=>c.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`.lang-content[data-lang="${targetLang}"]`).classList.add('active');
+btns.forEach(b=>{
+  b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const target = b.dataset.lang;
+    contents.forEach(c=>{
+      c.classList.toggle('active', c.dataset.lang === target);
+    })
   }
 })
 </script>
