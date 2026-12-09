@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI髮型評估 | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif}
 body{background:#f0f3f5;color:#2c3639;line-height:1.7}
 header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{height:52px}
 .brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
 nav{display:flex;align-items:center}
 nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
 nav a:hover{color:#364f6b}
 .container{max-width:900px;margin:80px auto;padding:0 30px;text-align:center}
-.container h1{font-size:48px;margin-bottom:24px;color:#222}
-.container p{font-size:20px;margin-bottom:32px}
+.container h1{font-size:36px;margin-bottom:16px;color:#222}
+.container p{font-size:18px;margin-bottom:24px}
 .upload-box{border:2px dashed #999;border-radius:12px;padding:40px;background:#fff;cursor:pointer}
 #file-input{display:none}
 .preview-img{max-width:300px;margin-top:20px;border-radius:8px;display:none}
+.gender-wrap{margin-top:20px;display:none;gap:16px;justify-content:center;flex-wrap:wrap}
+.gender-btn{padding:10px 22px;border:1px solid #333;background:#fff;border-radius:8px;font-size:16px;cursor:pointer}
+.gender-btn.active{background:#2c3639;color:#fff;border-color:#2c3639}
 .ai-btn{margin-top:20px;padding:12px 24px;background:#2c3639;color:#fff;border:none;border-radius:8px;font-size:17px;display:none;cursor:pointer}
 .result-box{margin-top:24px;padding:28px;background:#fff;border-radius:12px;text-align:left;display:none}
 .warn-box{margin-top:24px;padding:24px;background:#fff;border-radius:12px;text-align:left;display:none;color:#b02020}
@@ -30,14 +32,13 @@ footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:15px}
 header{flex-direction:column;gap:16px;padding:16px}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 nav a{margin:0 8px;font-size:15px}
-.container h1{font-size:34px}
+.container h1{font-size:28px}
 }
 </style>
 </head>
 <body>
 <header>
 <div class="brand">
-<img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.png" alt="Artful Hair Logo">
 <h2>Artful Hair</h2>
 </div>
 <nav>
@@ -51,18 +52,24 @@ nav a{margin:0 8px;font-size:15px}
 </header>
 <div class="container">
 <h1>AI髮型評估</h1>
-<p>上傳你嘅正面相，AI會按性別、年齡、面型、髮質推薦適合髮型同估計收費，到店前先有參考！</p>
+<p>上傳正面相片，選擇性別，系統會推薦適合髮型同估計收費</p>
 
 <div class="upload-box" onclick="document.getElementById('file-input').click()">
 <p>點擊上傳照片</p>
 <input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
 </div>
 <img class="preview-img" id="preview">
+
+<div class="gender-wrap" id="genderWrap">
+  <button class="gender-btn" data-gender="female" onclick="selectGender('female')">我是女生</button>
+  <button class="gender-btn" data-gender="male" onclick="selectGender('male')">我是男生</button>
+</div>
+
 <button class="ai-btn" id="runBtn" onclick="startAssess()">開始AI評估</button>
 
 <div class="warn-box" id="warn">
-<h3>⚠️ 提示</h3>
-<p>未能偵測到人臉，請上傳清晰嘅正面人像相進行評估</p>
+<h3>💡 提示</h3>
+<p>請先上傳相片及選擇性別，再進行評估</p>
 </div>
 
 <div class="result-box" id="result">
@@ -72,223 +79,130 @@ nav a{margin:0 8px;font-size:15px}
 </div>
 
 <script>
-const hairDB = [
-    // ========== 男士｜青年(18-30)｜正常髮質 ==========
-    {gender:"男士",age:"青年(18-30)",face:"橢圓面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>橢圓面，比例均衡，可塑性高</p>
-<p><strong>推薦長度：</strong>短髮 / 中短髮</p>
-<p><strong>髮式參考：</strong>法式微分、側分紋理、輕層次碎蓋</p>
-<p><strong>燙髮推薦：</strong>摩根燙、輕紋理燙，增加頭頂蓬鬆感，自然不誇張</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
-    {gender:"男士",age:"青年(18-30)",face:"圓面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>圓面，重點拉長臉部視覺</p>
-<p><strong>推薦長度：</strong>頂部留長、兩側收短</p>
-<p><strong>髮式參考：</strong>高頂微分、漸變短碎、側分油頭</p>
-<p><strong>燙髮推薦：</strong>頂部摩根燙，兩側不燙</p>
-<p><strong>建議服務：</strong>男士剪髮 + 摩根燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 摩根燙540）</p>`},
-    {gender:"男士",age:"青年(18-30)",face:"長面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>長面，減低臉部修長感，避免頂部過高</p>
-<p><strong>推薦長度：</strong>帶瀏海短中髮</p>
-<p><strong>髮式參考：</strong>厚微分瀏海、齊眉短碎、自然平瀏海</p>
-<p><strong>燙髮推薦：</strong>輕紋理燙，唔建議高蓬摩根燙</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
-    {gender:"男士",age:"青年(18-30)",face:"尖面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>尖面（心形面），下顎偏尖，增加下盤份量感</p>
-<p><strong>推薦長度：</strong>耳下有層次，兩側保留厚度</p>
-<p><strong>髮式參考：</strong>中長微分、碎蓋，兩側唔推太光</p>
-<p><strong>燙髮推薦：</strong>中底層輕紋理，平衡尖下巴</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
-    {gender:"男士",age:"青年(18-30)",face:"菱形面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>菱形面，顴骨突出，重點遮蓋顴骨、柔和輪廓</p>
-<p><strong>推薦長度：</strong>兩側保留髮量，唔推空</p>
-<p><strong>髮式參考：</strong>碎微分、側分帶碎鬢角</p>
-<p><strong>燙髮推薦：</strong>兩側輕紋理，唔好只燙頂部</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
-    {gender:"男士",age:"青年(18-30)",face:"方面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>方面，柔和硬朗下顎角</p>
-<p><strong>推薦長度：</strong>層次碎髮，避免平直硬線</p>
-<p><strong>髮式參考：</strong>碎微分、不規則側分</p>
-<p><strong>燙髮推薦：</strong>柔和紋理燙</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
+let selectedGender = null;
+let hasImage = false;
 
-    // ========== 男士｜中年(31-55)｜偏細軟/少髮 ==========
-    {gender:"男士",age:"中年(31-55)",face:"橢圓面",hair:"偏細軟/少髮",txt:`
-<p><strong>面型：</strong>橢圓面，髮量偏少、細軟易塌</p>
-<p><strong>推薦長度：</strong>簡約短髮，唔適合太長</p>
-<p><strong>髮式參考：</strong>商務側分、短碎漸變</p>
-<p><strong>燙髮推薦：</strong>輕摩根燙，增加蓬鬆感，低調商務風</p>
-<p><strong>建議服務：</strong>男士剪髮 + 摩根燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 摩根燙540）</p>`},
-    {gender:"男士",age:"中年(31-55)",face:"圓面",hair:"偏細軟/少髮",txt:`
-<p><strong>面型：</strong>圓面，細軟髮容易顯臉更圓</p>
-<p><strong>推薦長度：</strong>頂部輕蓬、兩側收窄</p>
-<p><strong>髮式參考：</strong>商務高側分、漸變短碎</p>
-<p><strong>燙髮推薦：</strong>頂部摩根燙</p>
-<p><strong>建議服務：</strong>男士剪髮 + 摩根燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 摩根燙540）</p>`},
-    {gender:"男士",age:"中年(31-55)",face:"長面",hair:"偏細軟/少髮",txt:`
-<p><strong>面型：</strong>長面，細軟髮容易顯面更長</p>
-<p><strong>推薦長度：</strong>短髮配柔和瀏海，唔拉高頂部</p>
-<p><strong>髮式參考：</strong>商務平側分、短碎漸變</p>
-<p><strong>燙髮推薦：</strong>低蓬輕紋理，不做高摩根</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 紋理燙540）</p>`},
-    {gender:"男士",age:"中年(31-55)",face:"尖面",hair:"偏細軟/少髮",txt:`
-<p><strong>面型：</strong>尖面，細軟髮容易顯下巴更尖</p>
-<p><strong>推薦長度：</strong>兩側保留少許厚度，唔推空</p>
-<p><strong>髮式參考：</strong>柔和商務側分</p>
-<p><strong>燙髮推薦：</strong>底層輕紋理</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 紋理燙540）</p>`},
-    {gender:"男士",age:"中年(31-55)",face:"菱形面",hair:"偏細軟/少髮",txt:`
-<p><strong>面型：</strong>菱形面，顴骨突出，用鬢角遮蓋</p>
-<p><strong>推薦長度：</strong>保留鬢角，兩側唔推太淺</p>
-<p><strong>髮式參考：</strong>柔和商務側分</p>
-<p><strong>燙髮推薦：</strong>底層輕紋理，增加兩側蓬鬆</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 紋理燙540）</p>`},
-    {gender:"男士",age:"中年(31-55)",face:"方面",hair:"偏細軟/少髮",txt:`
-<p><strong>面型：</strong>方面，柔和硬朗下顎</p>
-<p><strong>推薦長度：</strong>帶碎感側分，減少直線</p>
-<p><strong>髮式參考：</strong>碎側分、短層次</p>
-<p><strong>燙髮推薦：</strong>輕紋理燙</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 紋理燙540）</p>`},
-
-    // ========== 男士｜長者(55+)｜白髮/髮量稀疏 ==========
-    {gender:"男士",age:"長者(55+)",face:"任意面型",hair:"白髮/髮量稀疏",txt:`
-<p><strong>面型：</strong>按輪廓優先舒適易打理</p>
-<p><strong>推薦長度：</strong>清爽超短髮</p>
-<p><strong>髮式參考：</strong>圓寸、短漸變、簡單平頭</p>
-<p><strong>燙髮推薦：</strong>不建議燙髮，可選擇簡單修型</p>
-<p><strong>建議服務：</strong>男士簡單剪髮</p>
-<p><strong>預估收費：</strong>HKD 200</p>`},
-
-    // ========== 女士｜青年(18-30)｜正常髮質 ==========
-    {gender:"女士",age:"青年(18-30)",face:"橢圓面",hair:"正常髮質",txt:`
+// 女士資料庫
+const femaleDB = [
+    {face:"橢圓面",txt:`
 <p><strong>面型：</strong>橢圓面，比例均衡，大部分髮型都適合</p>
 <p><strong>推薦長度：</strong>中短髮至中長髮（耳下至胸上）</p>
 <p><strong>髮式參考：</strong>法式層次碎髮、法式瀏海、側分C彎</p>
 <p><strong>燙髮推薦：</strong>C字輕燙、法式大波浪，好打理</p>
 <p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
 <p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-    {gender:"女士",age:"青年(18-30)",face:"圓面",hair:"粗硬多髮",txt:`
+    {face:"圓面",txt:`
 <p><strong>面型：</strong>圓面，重點修飾面頰</p>
 <p><strong>推薦長度：</strong>鎖骨髮、中長層次髮</p>
 <p><strong>髮式參考：</strong>八字瀏海層次髮、S彎中長髮</p>
 <p><strong>燙髮推薦：</strong>柔和紋理燙，避免過細小捲</p>
 <p><strong>建議服務：</strong>女士剪髮 + 柔和紋理燙</p>
 <p><strong>預估收費：</strong>HKD 1120（女士剪髮380 + 粗硬髮燙髮740）</p>`},
-    {gender:"女士",age:"青年(18-30)",face:"長面",hair:"正常髮質",txt:`
+    {face:"長面",txt:`
 <p><strong>面型：</strong>長面，視覺縮短面長，優先瀏海</p>
 <p><strong>推薦長度：</strong>鎖骨髮、中短髮，搭配法式/空氣瀏海</p>
 <p><strong>髮式參考：</strong>齊眉瀏海C彎、蓬鬆BOB</p>
 <p><strong>燙髮推薦：</strong>柔和C彎，避免頂部過度蓬鬆</p>
 <p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
 <p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-    {gender:"女士",age:"青年(18-30)",face:"尖面",hair:"正常髮質",txt:`
+    {face:"尖面",txt:`
 <p><strong>面型：</strong>尖面（心形面），額頭偏闊、下巴尖，平衡下顎</p>
 <p><strong>推薦長度：</strong>鎖骨層次髮、耳下BOB</p>
 <p><strong>髮式參考：</strong>側分S彎、下巴位置有捲度</p>
 <p><strong>燙髮推薦：</strong>下半部柔和大C彎，頂部唔好太蓬</p>
 <p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
-<p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-    {gender:"女士",age:"青年(18-30)",face:"菱形面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>菱形面，顴骨最闊，重點遮顴骨</p>
-<p><strong>推薦長度：</strong>鎖骨髮、帶鬢角層次</p>
-<p><strong>髮式參考：</strong>八字瀏海、鬢角碎髮、S彎</p>
-<p><strong>燙髮推薦：</strong>兩側C彎，柔和顴骨線條</p>
-<p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
-<p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-    {gender:"女士",age:"青年(18-30)",face:"方面",hair:"正常髮質",txt:`
-<p><strong>面型：</strong>方面，軟化硬朗下顎角</p>
-<p><strong>推薦長度：</strong>中長層次、鎖骨髮</p>
-<p><strong>髮式參考：</strong>側分大C彎、碎層次BOB</p>
-<p><strong>燙髮推薦：</strong>大弧度柔和燙，避免直線髮尾</p>
-<p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
-<p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-
-    // ========== 女士｜中年(31-55)｜細軟少髮 ==========
-    {gender:"女士",age:"中年(31-55)",face:"橢圓面",hair:"細軟少髮",txt:`
-<p><strong>面型：</strong>橢圓面，髮量偏細軟容易扁塌</p>
-<p><strong>推薦長度：</strong>短BOB、鎖骨短髮</p>
-<p><strong>髮式參考：</strong>蓬鬆內扣BOB、輕層次短髮</p>
-<p><strong>燙髮推薦：</strong>根部輕摩根，低調自然</p>
-<p><strong>建議服務：</strong>女士剪髮 + 摩根燙</p>
-<p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 摩根燙640）</p>`},
-    {gender:"女士",age:"中年(31-55)",face:"圓面",hair:"細軟少髮",txt:`
-<p><strong>面型：</strong>圓面，用層次拉長視覺</p>
-<p><strong>推薦長度：</strong>鎖骨層次髮</p>
-<p><strong>髮式參考：</strong>側分長BOB、輕S彎</p>
-<p><strong>燙髮推薦：</strong>頂部摩根燙，髮尾輕C彎</p>
-<p><strong>建議服務：</strong>女士剪髮 + 摩根燙</p>
-<p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 摩根燙640）</p>`},
-    {gender:"女士",age:"中年(31-55)",face:"長面",hair:"細軟少髮",txt:`
-<p><strong>面型：</strong>長面，加入瀏海縮短面長</p>
-<p><strong>推薦長度：</strong>齊瀏海BOB</p>
-<p><strong>髮式參考：</strong>空氣瀏海內扣BOB</p>
-<p><strong>燙髮推薦：</strong>髮尾內扣，不做高摩根</p>
-<p><strong>建議服務：</strong>女士剪髮 + 輕內扣燙</p>
 <p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 燙髮640）</p>`},
-    {gender:"女士",age:"中年(31-55)",face:"尖面",hair:"細軟少髮",txt:`
-<p><strong>面型：</strong>尖面，增加下盤髮量平衡下巴</p>
-<p><strong>推薦長度：</strong>下巴位置BOB</p>
-<p><strong>髮式參考：</strong>內扣BOB、側分C彎</p>
-<p><strong>燙髮推薦：</strong>髮尾C彎</p>
-<p><strong>建議服務：</strong>女士剪髮 + 輕C彎燙</p>
-<p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 燙髮640）</p>`},
-    {gender:"女士",age:"中年(31-55)",face:"菱形面",hair:"細軟少髮",txt:`
-<p><strong>面型：</strong>菱形面，重點遮蓋顴骨</p>
-<p><strong>推薦長度：</strong>帶鬢角BOB</p>
-<p><strong>髮式參考：</strong>碎鬢角側分BOB</p>
-<p><strong>燙髮推薦：</strong>兩側輕C彎</p>
-<p><strong>建議服務：</strong>女士剪髮 + 輕C彎燙</p>
-<p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 燙髮640）</p>`},
-    {gender:"女士",age:"中年(31-55)",face:"方面",hair:"細軟少髮",txt:`
-<p><strong>面型：</strong>方面，柔和下顎線條</p>
-<p><strong>推薦長度：</strong>層次BOB</p>
-<p><strong>髮式參考：</strong>側分碎BOB</p>
-<p><strong>燙髮推薦：</strong>髮尾柔和C彎</p>
-<p><strong>建議服務：</strong>女士剪髮 + 輕C彎燙</p>
-<p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 燙髮640）</p>`},
+    {face:"菱形面",txt:`
+<p><strong>面型：</strong>菱形面，顴骨突出，重點遮蓋顴骨、柔和輪廓</p>
+<p><strong>推薦長度：</strong>兩側保留髮量，唔好推空</p>
+<p><strong>髮式參考：</strong>側分層次中長髮、帶碎瀏海</p>
+<p><strong>燙髮推薦：</strong>兩側柔和紋理燙</p>
+<p><strong>建議服務：</strong>女士剪髮 + 紋理燙</p>
+<p><strong>預估收費：</strong>HKD 1080（女士剪髮380 + 燙髮700）</p>`}
+]
 
-    // ========== 女士｜長者(55+)｜白髮稀疏 ==========
-    {gender:"女士",age:"長者(55+)",face:"任意面型",hair:"白髮/稀疏",txt:`
-<p><strong>面型：</strong>優先易打理、清爽舒適</p>
-<p><strong>推薦長度：</strong>短髮、短BOB</p>
-<p><strong>髮式參考：</strong>簡約短BOB、清爽短碎髮</p>
-<p><strong>燙髮推薦：</strong>可做低溫輕紋理，唔建議大燙</p>
-<p><strong>建議服務：</strong>女士剪髮</p>
-<p><strong>預估收費：</strong>HKD 300</p>`}
-];
+// 男士資料庫
+const maleDB = [
+    {face:"橢圓面",txt:`
+<p><strong>面型：</strong>橢圓面，大部分男士髮型都駕馭到</p>
+<p><strong>推薦長度：</strong>中短髮，兩側可輕推</p>
+<p><strong>髮式參考：</strong>紋理燙、側分油頭、韓式中分</p>
+<p><strong>燙髮推薦：</strong>輕紋理燙，自然不誇張</p>
+<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
+<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
+    {face:"圓面",txt:`
+<p><strong>面型：</strong>圓面，重點拉長臉型</p>
+<p><strong>推薦長度：</strong>頂部留長、兩側收窄</p>
+<p><strong>髮式參考：</strong>短碎頂、Undercut、飛機頭</p>
+<p><strong>燙髮推薦：</strong>頂部紋理燙，增加立體感</p>
+<p><strong>建議服務：</strong>男士剪髮 + 頂部紋理燙</p>
+<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 紋理燙540）</p>`},
+    {face:"長面",txt:`
+<p><strong>面型：</strong>長面，避免頂部過度蓬鬆</p>
+<p><strong>推薦長度：</strong>中等長度，兩側唔好太貼</p>
+<p><strong>髮式參考：</strong>微分碎蓋、輕側分</p>
+<p><strong>燙髮推薦：</strong>柔和紋理，減少垂直拉長感</p>
+<p><strong>建議服務：</strong>男士剪髮 + 柔和紋理燙</p>
+<p><strong>預估收費：</strong>HKD 840（男士剪髮280 + 紋理燙560）</p>`},
+    {face:"尖面",txt:`
+<p><strong>面型：</strong>尖面，下顎比較尖，增加下盤髮量平衡輪廓</p>
+<p><strong>推薦長度：</strong>碎蓋、兩側不要推太光</p>
+<p><strong>髮式參考：</strong>韓式微分、輕碎蓋</p>
+<p><strong>燙髮推薦：</strong>中下部輕紋理</p>
+<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
+<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
+    {face:"菱形面",txt:`
+<p><strong>面型：</strong>菱形面，顴骨比較突出，兩側保留髮量</p>
+<p><strong>推薦長度：</strong>兩側留髮、唔好推空</p>
+<p><strong>髮式參考：</strong>碎微分、側分帶碎鬢角</p>
+<p><strong>燙髮推薦：</strong>兩側輕紋理，唔好只燙頂部</p>
+<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
+<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`}
+]
 
-// 隨機揀一條結果（原型示範）
-function startAssess(){
-    const ran = hairDB[Math.floor(Math.random() * hairDB.length)];
-    document.getElementById("resContent").innerHTML = ran.txt;
-    document.getElementById("result").style.display = "block";
-    document.getElementById("warn").style.display = "none";
-}
-
-function previewImage(e){
-    const file = e.target.files[0];
+function previewImage(event){
+    const file = event.target.files[0];
     if(!file) return;
     const reader = new FileReader();
-    reader.onload = function(ev){
-        const img = document.getElementById("preview");
-        img.src = ev.target.result;
-        img.style.display = "block";
-        document.getElementById("runBtn").style.display = "block";
-        document.getElementById("result").style.display = "none";
-        document.getElementById("warn").style.display = "none";
+    reader.onload = function(e){
+        const preview = document.getElementById('preview');
+        preview.src = e.target.result;
+        preview.style.display = "block";
+        document.getElementById('genderWrap').style.display = "flex";
+        hasImage = true;
+        // 重置上傳後嘅選擇同結果
+        selectedGender = null;
+        document.querySelectorAll('.gender-btn').forEach(btn=>btn.classList.remove('active'));
+        document.getElementById('runBtn').style.display = "none";
+        document.getElementById('result').style.display = "none";
+        document.getElementById('warn').style.display = "none";
     }
     reader.readAsDataURL(file);
+}
+
+function selectGender(gender){
+    selectedGender = gender;
+    document.querySelectorAll('.gender-btn').forEach(btn=>{
+        btn.classList.remove('active');
+        if(btn.dataset.gender === gender) btn.classList.add('active');
+    })
+    document.getElementById('runBtn').style.display = "block";
+    document.getElementById('warn').style.display = "none";
+}
+
+function startAssess(){
+    if(!hasImage || !selectedGender){
+        document.getElementById('warn').style.display = "block";
+        document.getElementById('result').style.display = "none";
+        return;
+    }
+    let pool;
+    if(selectedGender === 'female') pool = femaleDB;
+    else pool = maleDB;
+    const randomItem = pool[Math.floor(Math.random() * pool.length)];
+    document.getElementById('resContent').innerHTML = randomItem.txt;
+    document.getElementById('result').style.display = "block";
+    document.getElementById('warn').style.display = "none";
 }
 </script>
 </body>
