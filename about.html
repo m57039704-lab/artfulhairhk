@@ -5,47 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>關於Royce | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif}
 body{background:#f0f3f5;color:#2c3639;line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;flex-wrap:wrap;gap:16px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{height:52px}
-.brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
-nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
+.brand img{height:60px}
+.brand h2{font-size:32px;color:#364f6b;font-family:serif}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;color:#2c3639;font-size:17px}
 nav a:hover{color:#364f6b}
-.container{max-width:900px;margin:80px auto;padding:0 30px}
-.container h1{font-size:48px;margin-bottom:30px;color:#222}
-.container p{font-size:20px;margin-bottom:20px}
-footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
+.lang-group{display:flex;gap:8px}
+.lang-btn{padding:5px 10px;border:1px solid #2c3639;border-radius:6px;background:#fff;cursor:pointer;font-size:14px}
+.lang-btn:hover{background:#2c3639;color:#fff}
+.container{max-width:900px;margin:60px auto;padding:0 30px}
+.container h1{font-size:48px;margin-bottom:32px;color:#111}
+.container p{font-size:22px;margin-bottom:24px}
+footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:15px}
 @media (max-width:768px){
-header{flex-direction:column;gap:16px;padding:16px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-nav a{margin:0 8px;font-size:15px}
-.container h1{font-size:34px}
+header{flex-direction:column;padding:16px}
+nav{gap:14px}
+.container h1{font-size:36px}
+.container p{font-size:20px}
 }
+/* 三種語言預設顯示：繁體預設開啟 */
+.zh-hant{display:block;}
+.zh-hans{display:none;}
+.en{display:none;}
 </style>
 </head>
 <body>
 <header>
 <div class="brand">
-<img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.png" alt="Artful Hair Logo">
+<img src="logo.png" alt="Artful Hair">
 <h2>Artful Hair</h2>
 </div>
 <nav>
-<a href="index.html">首頁</a>
-<a href="about.html">關於Royce</a>
-<a href="service.html">服務與收費</a>
-<a href="gallery.html">作品相簿</a>
-<a href="ai.html">AI評估</a>
-<a href="booking.html">預約</a>
+<a href="index.html" class="zh-hant">首頁</a>
+<a href="index.html" class="zh-hans">首页</a>
+<a href="index.html" class="en">Home</a>
+
+<a href="about.html" class="zh-hant">關於Royce</a>
+<a href="about.html" class="zh-hans">关于Royce</a>
+<a href="about.html" class="en">About Royce</a>
+
+<a href="service.html" class="zh-hant">服務與收費</a>
+<a href="service.html" class="zh-hans">服务与收费</a>
+<a href="service.html" class="en">Services & Pricing</a>
+
+<a href="gallery.html" class="zh-hant">作品相簿</a>
+<a href="gallery.html" class="zh-hans">作品相册</a>
+<a href="gallery.html" class="en">Gallery</a>
+
+<a href="ai.html" class="zh-hant">AI評估</a>
+<a href="ai.html" class="zh-hans">AI评估</a>
+<a href="ai.html" class="en">AI Assessment</a>
+
+<a href="booking.html" class="zh-hant">預約</a>
+<a href="booking.html" class="zh-hans">预约</a>
+<a href="booking.html" class="en">Booking</a>
+
+<div class="lang-group">
+<button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
+<button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
+<button class="lang-btn" onclick="switchLang('en')">EN</button>
+</div>
 </nav>
 </header>
 <div class="container">
-<h1>關於 Royce</h1>
-<p>Royce 係專注男士造型嘅髮型師，多年來專研男士剪裁、燙髮同漂染，鍾情簡潔、有質感嘅風格。</p>
-<p>佢相信好嘅髮型唔只係一時好看，仲要可以融入日常生活，易於打理、配合個人氣質同面型。每次服務都會先耐心聆聽客人需求，再按髮質、髮量同生活習慣給予建議。</p>
-<p>擅長風格：漸變剪裁、紋理燙、男士漂染、復古短髮、商務低調造型。</p>
+<h1>
+<span class="zh-hant">關於 Royce</span>
+<span class="zh-hans">关于 Royce</span>
+<span class="en">About Royce</span>
+</h1>
+
+<p class="zh-hant">Royce 係專注男士造型嘅髮型師，多年來專研男士剪裁、燙髮同漂染，鍾情簡潔、有質感嘅風格。</p>
+<p class="zh-hans">Royce 是专注男士造型的发型师，多年来钻研男士剪裁、烫发和漂染，偏爱简洁、有质感的风格。</p>
+<p class="en">Royce is a hairstylist specialising in men’s grooming. With years of experience in men’s haircut, perm and bleaching, he favours clean, textured styles.</p>
+
+<p class="zh-hant">佢相信好嘅髮型唔只係一時好睇，仲要可以融入日常生活，易於打理、配合個人氣質同面型。每次服務都會先耐心聆聽客人需求，再按髮質、髮量同生活習慣給予建議。</p>
+<p class="zh-hans">他相信好的发型不只是一时好看，还要可以融入日常生活，易于打理、配合个人气质和面型。每次服务都会先耐心聆听客人需求，再按发质、发量和生活习惯给予建议。</p>
+<p class="en">He believes a great hairstyle should not only look good temporarily, but also fit daily life, be easy to maintain and match your temperament and face shape. He listens carefully before recommending styles based on hair texture, thickness and lifestyle.</p>
+
+<p class="zh-hant">擅長風格：漸變剪裁、紋理燙、男士漂染、復古短髮、商務低調造型。</p>
+<p class="zh-hans">擅长风格：渐变剪裁、纹理烫、男士漂染、复古短发、商务低调造型。</p>
+<p class="en">Specialities: Graduation cut, texture perm, men’s bleaching, retro short hair, low-key business style.</p>
 </div>
-<footer>© 2026 Artful Hair Hong Kong</footer>
+
+<footer>
+<p>Artful Hair Hong Kong</p>
+</footer>
+
+<script>
+let currentLang = 'zh-hant';
+
+// 讀取本地記憶
+function initLang(){
+  const saved = localStorage.getItem('siteLang');
+  if(saved){
+    currentLang = saved;
+  }
+  applyLang();
+}
+
+function switchLang(lang){
+  currentLang = lang;
+  localStorage.setItem('siteLang', lang);
+  applyLang();
+}
+
+function applyLang(){
+  // 全部隱藏
+  document.querySelectorAll('.zh-hant, .zh-hans, .en').forEach(el=>{
+    el.style.display = 'none';
+  })
+  // 顯示對應語言
+  document.querySelectorAll('.'+currentLang).forEach(el=>{
+    el.style.display = 'block';
+  })
+}
+initLang();
+</script>
 </body>
 </html>
