@@ -1,173 +1,80 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>預約｜Royce Lam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #eef2f6;
-            color: #1f2a30;
-            line-height: 1.8;
-            font-family: 'Noto Serif TC', serif;
-        }
-        .font-en {
-            font-family: 'Cormorant Garamond', serif;
-        }
-        nav {
-            padding:22px 12px;
-            text-align:center;
-        }
-        nav a {
-            color:#1f2a30;
-            text-decoration:none;
-            margin:0 4px;
-            font-size:12px;
-            letter-spacing:0.5px;
-        }
-        nav a:hover {
-            color:#455a64;
-        }
-        .wrap {
-            max-width:580px;
-            margin:0 auto;
-            padding:20px 24px 60px;
-        }
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size:40px;
-            font-weight:700;
-            line-height:1.1;
-            margin-bottom:24px;
-        }
-        .form-item{
-            margin-bottom:20px;
-        }
-        label{
-            display:block;
-            margin-bottom:6px;
-            font-size:15px;
-        }
-        input, select, textarea {
-            width:100%;
-            padding:15px;
-            border:1px solid #cfd7dd;
-            background:#fff;
-            border-radius:14px;
-            font-size:16px;
-            color:#1f2a30;
-        }
-        button {
-            width:100%;
-            background:#25333a;
-            color:#fff;
-            text-align:center;
-            padding:16px;
-            border-radius:99px;
-            border:none;
-            font-size:16px;
-            letter-spacing:1px;
-        }
-        footer {
-            text-align:center;
-            font-size:14px;
-            color:#60747f;
-            padding-top:40px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>預約 | Artful Hair</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',serif}
+body{background:#f0f3f5;color:#2c3639;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:52px}
+.brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
+nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
+nav a:hover{color:#364f6b}
+.container{max-width:700px;margin:80px auto;padding:0 30px}
+.container h1{font-size:48px;margin-bottom:30px;color:#222;text-align:center}
+form{background:#fff;padding:32px;border-radius:12px}
+.form-item{margin-bottom:20px}
+.form-item label{display:block;font-size:18px;margin-bottom:6px}
+.form-item input, .form-item select, .form-item textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:6px}
+button{width:100%;padding:14px;background:#2c3639;color:#fff;border:none;border-radius:8px;font-size:18px}
+footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
+@media (max-width:768px){
+header{flex-direction:column;gap:16px;padding:16px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{margin:0 8px;font-size:15px}
+.container h1{font-size:34px}
+}
+</style>
 </head>
 <body>
-    <nav>
-        <a href="index.html">首頁</a>
-        <a href="about.html">關於Royce</a>
-        <a href="service.html">服務與收費</a>
-        <a href="gallery.html">作品相簿</a>
-        <a href="ai.html">AI評估</a>
-        <a href="booking.html">預約</a>
-    </nav>
-    <div class="wrap">
-        <h1 class="font-en">Booking</h1>
-        <div class="form-item">
-            <input type="text" id="name" placeholder="姓名">
-        </div>
-        <div class="form-item">
-            <input type="tel" id="phone" placeholder="聯絡電話">
-        </div>
-        <div class="form-item">
-            <select id="service">
-                <option value="">請選擇服務</option>
-                <option>男士剪髮</option>
-                <option>質感燙髮</option>
-                <option>漂染 / 輕質感染髮</option>
-                <option>髮質護理</option>
-            </select>
-        </div>
-        <div class="form-item">
-            <label>預約日期</label>
-            <input type="date" id="bookDate">
-        </div>
-        <div class="form-item">
-            <label>預約時間（營業：11:00–20:00）</label>
-            <select id="bookTime">
-                <option value="">請選擇時間</option>
-                <option>11:00</option>
-                <option>11:30</option>
-                <option>12:00</option>
-                <option>12:30</option>
-                <option>13:00</option>
-                <option>13:30</option>
-                <option>14:00</option>
-                <option>14:30</option>
-                <option>15:00</option>
-                <option>15:30</option>
-                <option>16:00</option>
-                <option>16:30</option>
-                <option>17:00</option>
-                <option>17:30</option>
-                <option>18:00</option>
-                <option>18:30</option>
-                <option>19:00</option>
-                <option>19:30</option>
-                <option>20:00</option>
-            </select>
-        </div>
-        <div class="form-item">
-            <textarea id="note" rows="3" placeholder="備註：髮型要求等"></textarea>
-        </div>
-        <button onclick="sendToWhatsApp()">提交預約</button>
-    </div>
-    <footer>
-        © 2026 Royce Hairstylist
-    </footer>
-<script>
-    const dateInput = document.getElementById('bookDate');
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.min = today;
-
-    function sendToWhatsApp(){
-        const name = document.getElementById('name').value;
-        const phone = document.getElementById('phone').value;
-        const service = document.getElementById('service').value;
-        const bookDate = document.getElementById('bookDate').value;
-        const bookTime = document.getElementById('bookTime').value;
-        const note = document.getElementById('note').value;
-
-        if(!name || !phone || !service || !bookDate || !bookTime){
-            alert("請填妥所有必填項目！");
-            return;
-        }
-
-        const msg = `你好，我想預約！%0A姓名：${name}%0A電話：${phone}%0A服務：${service}%0A日期：${bookDate}%0A時間：${bookTime}%0A備註：${note}`;
-        window.open(`https://wa.me/85296374739?text=${msg}`);
-    }
-</script>
+<header>
+<div class="brand">
+<img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.png" alt="Artful Hair Logo">
+<h2>Artful Hair</h2>
+</div>
+<nav>
+<a href="index.html">首頁</a>
+<a href="about.html">關於Royce</a>
+<a href="service.html">服務與收費</a>
+<a href="gallery.html">作品相簿</a>
+<a href="ai.html">AI評估</a>
+<a href="booking.html">預約</a>
+</nav>
+</header>
+<div class="container">
+<h1>預約表格</h1>
+<form>
+<div class="form-item">
+<label>姓名</label>
+<input type="text" placeholder="輸入你的姓名">
+</div>
+<div class="form-item">
+<label>聯絡電話</label>
+<input type="tel" placeholder="輸入電話號碼">
+</div>
+<div class="form-item">
+<label>想預約嘅服務</label>
+<select>
+<option>男士剪裁</option>
+<option>紋理燙</option>
+<option>漂染 / 單色染髮</option>
+<option>護理修復</option>
+</select>
+</div>
+<div class="form-item">
+<label>預約日期及時間</label>
+<input type="datetime-local">
+</div>
+<div class="form-item">
+<label>備註（例如髮型要求）</label>
+<textarea rows="4" placeholder="可以寫低你想要嘅髮型風格"></textarea>
+</div>
+<button type="submit">提交預約</button>
+</form>
+</div>
+<footer>© 2026 Artful Hair Hong Kong</footer>
 </body>
 </html>
