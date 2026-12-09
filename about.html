@@ -5,29 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>關於Royce | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif}
-body{background:#f0f3f5;color:#2c3639;line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;flex-wrap:wrap;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{height:60px}
-.brand h2{font-size:32px;color:#364f6b;font-family:serif}
-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
-nav a{text-decoration:none;color:#2c3639;font-size:17px}
-nav a:hover{color:#364f6b}
-.lang-group{display:flex;gap:8px}
-.lang-btn{padding:5px 10px;border:1px solid #2c3639;border-radius:6px;background:#fff;cursor:pointer;font-size:14px}
-.lang-btn:hover{background:#2c3639;color:#fff}
-.container{max-width:900px;margin:60px auto;padding:0 30px}
-.container h1{font-size:48px;margin-bottom:32px;color:#111}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, serif}
+body{background:#f0f3f5;color:#2c3639;line-height:1.8;padding:0 20px}
+header{text-align:center;padding:30px 0}
+.logo-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px}
+.logo-wrap img{height:70px}
+.logo-wrap h2{font-size:36px;color:#2b4360;font-weight:500}
+nav{margin-bottom:16px}
+nav a{text-decoration:none;color:#2c3639;font-size:18px;margin:0 12px}
+nav a:hover{color:#2b4360}
+.lang-group{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.lang-btn{padding:6px 14px;border:1px solid #2b4360;border-radius:20px;background:#fff;color:#2b4360;cursor:pointer;font-size:15px;transition:0.2s}
+.lang-btn:hover{background:#2b4360;color:#fff}
+.container{max-width:820px;margin:40px auto;text-align:left}
+.container h1{font-size:46px;margin-bottom:30px}
 .container p{font-size:22px;margin-bottom:24px}
-footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:15px}
-@media (max-width:768px){
-header{flex-direction:column;padding:16px}
-nav{gap:14px}
-.container h1{font-size:36px}
+footer{text-align:center;padding:60px 0 30px;color:#5c738c;font-size:16px}
+@media (max-width:700px){
+.logo-wrap{flex-direction:column}
+.container h1{font-size:34px}
 .container p{font-size:20px}
+nav a{font-size:16px;margin:0 8px}
 }
-/* 三種語言預設顯示：繁體預設開啟 */
 .zh-hant{display:block;}
 .zh-hans{display:none;}
 .en{display:none;}
@@ -35,8 +34,8 @@ nav{gap:14px}
 </head>
 <body>
 <header>
-<div class="brand">
-<img src="logo.png" alt="Artful Hair">
+<div class="logo-wrap">
+<img src="logo.png" alt="Artful Hair Logo">
 <h2>Artful Hair</h2>
 </div>
 <nav>
@@ -63,13 +62,12 @@ nav{gap:14px}
 <a href="booking.html" class="zh-hant">預約</a>
 <a href="booking.html" class="zh-hans">预约</a>
 <a href="booking.html" class="en">Booking</a>
-
+</nav>
 <div class="lang-group">
 <button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
 <button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
 <button class="lang-btn" onclick="switchLang('en')">EN</button>
 </div>
-</nav>
 </header>
 <div class="container">
 <h1>
@@ -97,8 +95,6 @@ nav{gap:14px}
 
 <script>
 let currentLang = 'zh-hant';
-
-// 讀取本地記憶
 function initLang(){
   const saved = localStorage.getItem('siteLang');
   if(saved){
@@ -106,19 +102,15 @@ function initLang(){
   }
   applyLang();
 }
-
 function switchLang(lang){
   currentLang = lang;
   localStorage.setItem('siteLang', lang);
   applyLang();
 }
-
 function applyLang(){
-  // 全部隱藏
   document.querySelectorAll('.zh-hant, .zh-hans, .en').forEach(el=>{
     el.style.display = 'none';
   })
-  // 顯示對應語言
   document.querySelectorAll('.'+currentLang).forEach(el=>{
     el.style.display = 'block';
   })
