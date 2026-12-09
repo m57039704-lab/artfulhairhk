@@ -5,101 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>關於Royce | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, serif}
-body{background:#f0f3f5;color:#2c3639;line-height:1.8;padding:0 20px}
-header{text-align:center;padding:30px 0}
-.logo-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px}
-.logo-wrap img{height:70px}
-.logo-wrap h2{font-size:36px;color:#2b4360;font-weight:500}
-nav{margin-bottom:16px}
-nav a{text-decoration:none;color:#2c3639;font-size:18px;margin:0 12px}
-nav a:hover{color:#2b4360}
-.lang-group{display:flex;gap:10px;justify-content:center;margin-top:12px}
-.lang-btn{padding:6px 14px;border:1px solid #2b4360;border-radius:20px;background:#fff;color:#2b4360;cursor:pointer;font-size:15px;transition:0.2s}
-.lang-btn:hover{background:#2b4360;color:#fff}
-.container{max-width:820px;margin:40px auto;text-align:left}
-.container h1{font-size:46px;margin-bottom:30px}
-.container p{font-size:22px;margin-bottom:24px}
-footer{text-align:center;padding:60px 0 30px;color:#5c738c;font-size:16px}
-@media (max-width:700px){
-.logo-wrap{flex-direction:column}
-.container h1{font-size:34px}
-.container p{font-size:20px}
-nav a{font-size:16px;margin:0 8px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-.zh-hant{display:block;}
-.zh-hans{display:none;}
-.en{display:none;}
+body {
+  background-color: #f0f3f5;
+  color: #2d3436;
+  text-align: center;
+  padding: 24px 16px;
+}
+header {
+  margin-bottom: 40px;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.logo-area img {
+  height: 76px;
+  padding:6px;
+}
+.logo-area h2 {
+  font-size: 40px;
+  color: #2b4360;
+  font-weight: 500;
+}
+nav {
+  margin-bottom: 24px;
+}
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #2d3436;
+  font-size: 18px;
+  margin: 0 11px;
+  white-space: nowrap;
+}
+.lang-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom:40px;
+}
+.lang-btn {
+  padding: 8px 20px;
+  border: 1.5px solid #2b4360;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b4360;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.lang-btn:hover {
+  background: #2b4360;
+  color: #ffffff;
+}
+.lang-btn.active{
+  background:#2b4360;
+  color:#fff;
+}
+.content-card{
+  background:white;
+  border-radius:18px;
+  padding:32px 24px;
+  max-width:720px;
+  margin:0 auto;
+  text-align:left;
+}
+h1 {
+  font-size: 32px;
+  margin-bottom:24px;
+}
+p{
+  font-size:17px;
+  line-height:1.7;
+  margin-bottom:16px;
+}
+footer {
+  margin-top:60px;
+  color: #5c738c;
+}
+.zh-hant {display:block;}
+.zh-hans {display:none;}
+.en {display:none;}
 </style>
 </head>
 <body>
 <header>
-<div class="logo-wrap">
-<img src="logo.png" alt="Artful Hair Logo">
-<h2>Artful Hair</h2>
-</div>
-<nav>
-<a href="index.html" class="zh-hant">首頁</a>
-<a href="index.html" class="zh-hans">首页</a>
-<a href="index.html" class="en">Home</a>
+  <div class="logo-area">
+    <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Logo">
+    <h2>Artful Hair</h2>
+  </div>
 
-<a href="about.html" class="zh-hant">關於Royce</a>
-<a href="about.html" class="zh-hans">关于Royce</a>
-<a href="about.html" class="en">About Royce</a>
+  <nav>
+    <a href="index.html" class="zh-hant">首頁</a>
+    <a href="index.html" class="zh-hans">首页</a>
+    <a href="index.html" class="en">Home</a>
 
-<a href="service.html" class="zh-hant">服務與收費</a>
-<a href="service.html" class="zh-hans">服务与收费</a>
-<a href="service.html" class="en">Services & Pricing</a>
+    <a href="about.html" class="zh-hant">關於Royce</a>
+    <a href="about.html" class="zh-hans">关于Royce</a>
+    <a href="about.html" class="en">About Royce</a>
 
-<a href="gallery.html" class="zh-hant">作品相簿</a>
-<a href="gallery.html" class="zh-hans">作品相册</a>
-<a href="gallery.html" class="en">Gallery</a>
+    <a href="service.html" class="zh-hant">服務與收費</a>
+    <a href="service.html" class="zh-hans">服务与收费</a>
+    <a href="service.html" class="en">Services & Pricing</a>
 
-<a href="ai.html" class="zh-hant">AI評估</a>
-<a href="ai.html" class="zh-hans">AI评估</a>
-<a href="ai.html" class="en">AI Assessment</a>
+    <a href="gallery.html" class="zh-hant">作品相簿</a>
+    <a href="gallery.html" class="zh-hans">作品相册</a>
+    <a href="gallery.html" class="en">Gallery</a>
 
-<a href="booking.html" class="zh-hant">預約</a>
-<a href="booking.html" class="zh-hans">预约</a>
-<a href="booking.html" class="en">Booking</a>
-</nav>
-<div class="lang-group">
-<button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
-<button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
-<button class="lang-btn" onclick="switchLang('en')">EN</button>
-</div>
+    <a href="ai.html" class="zh-hant">AI評估</a>
+    <a href="ai.html" class="zh-hans">AI评估</a>
+    <a href="ai.html" class="en">AI Assessment</a>
+
+    <a href="booking.html" class="zh-hant">預約</a>
+    <a href="booking.html" class="zh-hans">预约</a>
+    <a href="booking.html" class="en">Booking</a>
+  </nav>
+
+  <div class="lang-group">
+    <button class="lang-btn active" onclick="switchLang('zh-hant')">繁</button>
+    <button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
+    <button class="lang-btn" onclick="switchLang('en')">EN</button>
+  </div>
 </header>
-<div class="container">
-<h1>
-<span class="zh-hant">關於 Royce</span>
-<span class="zh-hans">关于 Royce</span>
-<span class="en">About Royce</span>
-</h1>
 
-<p class="zh-hant">Royce 係專注男士造型嘅髮型師，多年來專研男士剪裁、燙髮同漂染，鍾情簡潔、有質感嘅風格。</p>
-<p class="zh-hans">Royce 是专注男士造型的发型师，多年来钻研男士剪裁、烫发和漂染，偏爱简洁、有质感的风格。</p>
-<p class="en">Royce is a hairstylist specialising in men’s grooming. With years of experience in men’s haircut, perm and bleaching, he favours clean, textured styles.</p>
-
-<p class="zh-hant">佢相信好嘅髮型唔只係一時好睇，仲要可以融入日常生活，易於打理、配合個人氣質同面型。每次服務都會先耐心聆聽客人需求，再按髮質、髮量同生活習慣給予建議。</p>
-<p class="zh-hans">他相信好的发型不只是一时好看，还要可以融入日常生活，易于打理、配合个人气质和面型。每次服务都会先耐心聆听客人需求，再按发质、发量和生活习惯给予建议。</p>
-<p class="en">He believes a great hairstyle should not only look good temporarily, but also fit daily life, be easy to maintain and match your temperament and face shape. He listens carefully before recommending styles based on hair texture, thickness and lifestyle.</p>
-
-<p class="zh-hant">擅長風格：漸變剪裁、紋理燙、男士漂染、復古短髮、商務低調造型。</p>
-<p class="zh-hans">擅长风格：渐变剪裁、纹理烫、男士漂染、复古短发、商务低调造型。</p>
-<p class="en">Specialities: Graduation cut, texture perm, men’s bleaching, retro short hair, low-key business style.</p>
+<div class="content-card">
+  <h1>
+    <span class="zh-hant">關於Royce</span>
+    <span class="zh-hans">关于Royce</span>
+    <span class="en">About Royce</span>
+  </h1>
+  <p class="zh-hant">Royce係專注男士髮型嘅髮型師，擅長剪裁、紋理燙同男士染髮，注重細節同客人想要嘅風格。</p>
+  <p class="zh-hans">Royce是专注男士发型的发型师，擅长剪裁、纹理烫以及男士染发，注重细节和客人想要的风格。</p>
+  <p class="en">Royce is a hairstylist specialising in men’s haircuts, texture perm and men’s colour, focusing on details and personal style.</p>
 </div>
 
-<footer>
-<p>Artful Hair Hong Kong</p>
-</footer>
+<footer>Artful Hair Hong Kong</footer>
 
 <script>
 let currentLang = 'zh-hant';
 function initLang(){
   const saved = localStorage.getItem('siteLang');
-  if(saved){
-    currentLang = saved;
-  }
+  if(saved) currentLang = saved;
   applyLang();
 }
 function switchLang(lang){
@@ -108,12 +163,10 @@ function switchLang(lang){
   applyLang();
 }
 function applyLang(){
-  document.querySelectorAll('.zh-hant, .zh-hans, .en').forEach(el=>{
-    el.style.display = 'none';
-  })
-  document.querySelectorAll('.'+currentLang).forEach(el=>{
-    el.style.display = 'block';
-  })
+  document.querySelectorAll('.zh-hant,.zh-hans,.en').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.'+currentLang).forEach(el=>el.style.display='block');
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.remove('active'));
+  document.querySelector(`button[onclick="switchLang('${currentLang}')"]`).classList.add('active');
 }
 initLang();
 </script>
