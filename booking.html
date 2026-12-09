@@ -11,15 +11,21 @@ header{display:flex;justify-content:space-between;align-items:center;padding:24p
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:52px}
 .brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
+nav{display:flex;align-items:center}
 nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
 nav a:hover{color:#364f6b}
 .container{max-width:700px;margin:80px auto;padding:0 30px}
 .container h1{font-size:48px;margin-bottom:30px;color:#222;text-align:center}
-form{background:#fff;padding:32px;border-radius:12px}
+form{background:#fff;padding:32px;border-radius:12px;margin-bottom:50px}
 .form-item{margin-bottom:20px}
 .form-item label{display:block;font-size:18px;margin-bottom:6px}
 .form-item input, .form-item select, .form-item textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:6px}
 button{width:100%;padding:14px;background:#2c3639;color:#fff;border:none;border-radius:8px;font-size:18px}
+.faq{background:#fff;padding:32px;border-radius:12px}
+.faq h2{font-size:28px;margin-bottom:24px;text-align:center}
+.faq-item{margin-bottom:20px}
+.faq-item h4{font-size:19px;margin-bottom:6px}
+.faq-item p{font-size:17px;color:#444}
 footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
 @media (max-width:768px){
 header{flex-direction:column;gap:16px;padding:16px}
@@ -58,7 +64,7 @@ nav a{margin:0 8px;font-size:15px}
 <div class="form-item">
 <label>想預約嘅服務</label>
 <select>
-<option>男士剪裁</option>
+<option>男士剪髮</option>
 <option>紋理燙</option>
 <option>漂染 / 單色染髮</option>
 <option>護理修復</option>
@@ -74,6 +80,22 @@ nav a{margin:0 8px;font-size:15px}
 </div>
 <button type="submit">提交預約</button>
 </form>
+
+<div class="faq">
+<h2>常見問題 Q&A</h2>
+<div class="faq-item">
+<h4>Q：燙髮或者染髮之後，髮質受損應該點處理？</h4>
+<p>A：燙染後毛鱗片會打開，建議48小時內盡量唔好洗頭；日常選用修復型護髮素同髮膜，每星期做1–2次深層護理；吹頭前一定要塗隔熱產品，盡量減少高溫直髮夾、風筒高溫模式。如果髮尾嚴重乾枯開叉，可以預約護理修復服務。</p>
+</div>
+<div class="faq-item">
+<h4>Q：做完燙染幾耐先可以再做下一次？</h4>
+<p>A：建議最少相隔3個月，給髮質足夠時間恢復，減少斷髮同乾枯情況。</p>
+</div>
+<div class="faq-item">
+<h4>Q：護理服務係咪做完一次就見到效果？</h4>
+<p>A：一次護理可以即時潤澤返，但持續效果需要定期做，配合屋企日常護髮先會維持髮質健康。</p>
+</div>
+</div>
 </div>
 <footer>© 2026 Artful Hair Hong Kong</footer>
 </body>
