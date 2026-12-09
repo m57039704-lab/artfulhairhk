@@ -3,207 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI髮型評估 | Artful Hair</title>
+<title>AI評估 | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif}
-body{background:#f0f3f5;color:#2c3639;line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
-nav{display:flex;align-items:center}
-nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
-nav a:hover{color:#364f6b}
-.container{max-width:900px;margin:80px auto;padding:0 30px;text-align:center}
-.container h1{font-size:36px;margin-bottom:16px;color:#222}
-.container p{font-size:18px;margin-bottom:24px}
-.upload-box{border:2px dashed #999;border-radius:12px;padding:40px;background:#fff;cursor:pointer}
-#file-input{display:none}
-.preview-img{max-width:300px;margin-top:20px;border-radius:8px;display:none}
-.gender-wrap{margin-top:20px;display:none;gap:16px;justify-content:center;flex-wrap:wrap}
-.gender-btn{padding:10px 22px;border:1px solid #333;background:#fff;border-radius:8px;font-size:16px;cursor:pointer}
-.gender-btn.active{background:#2c3639;color:#fff;border-color:#2c3639}
-.ai-btn{margin-top:20px;padding:12px 24px;background:#2c3639;color:#fff;border:none;border-radius:8px;font-size:17px;display:none;cursor:pointer}
-.result-box{margin-top:24px;padding:28px;background:#fff;border-radius:12px;text-align:left;display:none}
-.warn-box{margin-top:24px;padding:24px;background:#fff;border-radius:12px;text-align:left;display:none;color:#b02020}
-.result-box h3{margin-bottom:16px}
-.result-box p{margin-bottom:8px;font-size:17px}
-footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:15px}
-@media (max-width:768px){
-header{flex-direction:column;gap:16px;padding:16px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-nav a{margin:0 8px;font-size:15px}
-.container h1{font-size:28px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+body {
+  background-color: #f0f3f5;
+  color: #2d3436;
+  text-align: center;
+  padding: 24px 16px;
+}
+header {
+  margin-bottom: 40px;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.logo-area img {
+  height: 76px;
+  padding:6px;
+}
+.logo-area h2 {
+  font-size: 40px;
+  color: #2b4360;
+  font-weight: 500;
+}
+nav {
+  margin-bottom: 24px;
+}
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #2d3436;
+  font-size: 18px;
+  margin: 0 11px;
+  white-space: nowrap;
+}
+.lang-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom:40px;
+}
+.lang-btn {
+  padding: 8px 20px;
+  border: 1.5px solid #2b4360;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b4360;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.lang-btn:hover {
+  background: #2b4360;
+  color: #ffffff;
+}
+.lang-btn.active{
+  background:#2b4360;
+  color:#fff;
+}
+.content-card{
+  background:white;
+  border-radius:18px;
+  padding:32px 24px;
+  max-width:720px;
+  margin:0 auto;
+  text-align:left;
+}
+h1 {
+  font-size: 32px;
+  margin-bottom:24px;
+}
+footer {
+  margin-top:60px;
+  color: #5c738c;
+}
+.zh-hant {display:block;}
+.zh-hans {display:none;}
+.en {display:none;}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">
-<h2>Artful Hair</h2>
-</div>
-<nav>
-<a href="index.html">首頁</a>
-<a href="about.html">關於Royce</a>
-<a href="service.html">服務與收費</a>
-<a href="gallery.html">作品相簿</a>
-<a href="ai.html">AI評估</a>
-<a href="booking.html">預約</a>
-</nav>
+  <div class="logo-area">
+    <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Logo">
+    <h2>Artful Hair</h2>
+  </div>
+
+  <nav>
+    <a href="index.html" class="zh-hant">首頁</a>
+    <a href="index.html" class="zh-hans">首页</a>
+    <a href="index.html" class="en">Home</a>
+
+    <a href="about.html" class="zh-hant">關於Royce</a>
+    <a href="about.html" class="zh-hans">关于Royce</a>
+    <a href="about.html" class="en">About Royce</a>
+
+    <a href="service.html" class="zh-hant">服務與收費</a>
+    <a href="service.html" class="zh-hans">服务与收费</a>
+    <a href="service.html" class="en">Services & Pricing</a>
+
+    <a href="gallery.html" class="zh-hant">作品相簿</a>
+    <a href="gallery.html" class="zh-hans">作品相册</a>
+    <a href="gallery.html" class="en">Gallery</a>
+
+    <a href="ai.html" class="zh-hant">AI評估</a>
+    <a href="ai.html" class="zh-hans">AI评估</a>
+    <a href="ai.html" class="en">AI Assessment</a>
+
+    <a href="booking.html" class="zh-hant">預約</a>
+    <a href="booking.html" class="zh-hans">预约</a>
+    <a href="booking.html" class="en">Booking</a>
+  </nav>
+
+  <div class="lang-group">
+    <button class="lang-btn active" onclick="switchLang('zh-hant')">繁</button>
+    <button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
+    <button class="lang-btn" onclick="switchLang('en')">EN</button>
+  </div>
 </header>
-<div class="container">
-<h1>AI髮型評估</h1>
-<p>上傳正面相片，選擇性別，系統會推薦適合髮型同估計收費</p>
 
-<div class="upload-box" onclick="document.getElementById('file-input').click()">
-<p>點擊上傳照片</p>
-<input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
-</div>
-<img class="preview-img" id="preview">
-
-<div class="gender-wrap" id="genderWrap">
-  <button class="gender-btn" data-gender="female" onclick="selectGender('female')">我是女生</button>
-  <button class="gender-btn" data-gender="male" onclick="selectGender('male')">我是男生</button>
+<div class="content-card">
+  <h1>
+    <span class="zh-hant">AI髮型評估</span>
+    <span class="zh-hans">AI发型评估</span>
+    <span class="en">AI Hair Assessment</span>
+  </h1>
+  <p class="zh-hant">上傳你而家嘅髮型相，AI會幫你分析同推薦適合嘅髮型同收費參考。</p>
+  <p class="zh-hans">上传你现在的发型照片，AI会帮你分析并推荐合适发型与收费参考。</p>
+  <p class="en">Upload your photo, AI will suggest suitable hairstyles and price reference.</p>
 </div>
 
-<button class="ai-btn" id="runBtn" onclick="startAssess()">開始AI評估</button>
-
-<div class="warn-box" id="warn">
-<h3>💡 提示</h3>
-<p>請先上傳相片及選擇性別，再進行評估</p>
-</div>
-
-<div class="result-box" id="result">
-<h3>📋 AI分析結果</h3>
-<div id="resContent"></div>
-<p style="margin-top:16px;color:#666;font-size:15px;">備註：此為原型示範，結果只供參考；最後價錢以到店諮詢為準，髮質粗幼、長度會影響燙髮難度同價錢</p>
-</div>
+<footer>Artful Hair Hong Kong</footer>
 
 <script>
-let selectedGender = null;
-let hasImage = false;
-
-// 女士資料庫
-const femaleDB = [
-    {face:"橢圓面",txt:`
-<p><strong>面型：</strong>橢圓面，比例均衡，大部分髮型都適合</p>
-<p><strong>推薦長度：</strong>中短髮至中長髮（耳下至胸上）</p>
-<p><strong>髮式參考：</strong>法式層次碎髮、法式瀏海、側分C彎</p>
-<p><strong>燙髮推薦：</strong>C字輕燙、法式大波浪，好打理</p>
-<p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
-<p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-    {face:"圓面",txt:`
-<p><strong>面型：</strong>圓面，重點修飾面頰</p>
-<p><strong>推薦長度：</strong>鎖骨髮、中長層次髮</p>
-<p><strong>髮式參考：</strong>八字瀏海層次髮、S彎中長髮</p>
-<p><strong>燙髮推薦：</strong>柔和紋理燙，避免過細小捲</p>
-<p><strong>建議服務：</strong>女士剪髮 + 柔和紋理燙</p>
-<p><strong>預估收費：</strong>HKD 1120（女士剪髮380 + 粗硬髮燙髮740）</p>`},
-    {face:"長面",txt:`
-<p><strong>面型：</strong>長面，視覺縮短面長，優先瀏海</p>
-<p><strong>推薦長度：</strong>鎖骨髮、中短髮，搭配法式/空氣瀏海</p>
-<p><strong>髮式參考：</strong>齊眉瀏海C彎、蓬鬆BOB</p>
-<p><strong>燙髮推薦：</strong>柔和C彎，避免頂部過度蓬鬆</p>
-<p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
-<p><strong>預估收費：</strong>HKD 1060（女士剪髮380 + 燙髮680）</p>`},
-    {face:"尖面",txt:`
-<p><strong>面型：</strong>尖面（心形面），額頭偏闊、下巴尖，平衡下顎</p>
-<p><strong>推薦長度：</strong>鎖骨層次髮、耳下BOB</p>
-<p><strong>髮式參考：</strong>側分S彎、下巴位置有捲度</p>
-<p><strong>燙髮推薦：</strong>下半部柔和大C彎，頂部唔好太蓬</p>
-<p><strong>建議服務：</strong>女士剪髮 + C字輕燙</p>
-<p><strong>預估收費：</strong>HKD 1020（女士剪髮380 + 燙髮640）</p>`},
-    {face:"菱形面",txt:`
-<p><strong>面型：</strong>菱形面，顴骨突出，重點遮蓋顴骨、柔和輪廓</p>
-<p><strong>推薦長度：</strong>兩側保留髮量，唔好推空</p>
-<p><strong>髮式參考：</strong>側分層次中長髮、帶碎瀏海</p>
-<p><strong>燙髮推薦：</strong>兩側柔和紋理燙</p>
-<p><strong>建議服務：</strong>女士剪髮 + 紋理燙</p>
-<p><strong>預估收費：</strong>HKD 1080（女士剪髮380 + 燙髮700）</p>`}
-]
-
-// 男士資料庫
-const maleDB = [
-    {face:"橢圓面",txt:`
-<p><strong>面型：</strong>橢圓面，大部分男士髮型都駕馭到</p>
-<p><strong>推薦長度：</strong>中短髮，兩側可輕推</p>
-<p><strong>髮式參考：</strong>紋理燙、側分油頭、韓式中分</p>
-<p><strong>燙髮推薦：</strong>輕紋理燙，自然不誇張</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
-    {face:"圓面",txt:`
-<p><strong>面型：</strong>圓面，重點拉長臉型</p>
-<p><strong>推薦長度：</strong>頂部留長、兩側收窄</p>
-<p><strong>髮式參考：</strong>短碎頂、Undercut、飛機頭</p>
-<p><strong>燙髮推薦：</strong>頂部紋理燙，增加立體感</p>
-<p><strong>建議服務：</strong>男士剪髮 + 頂部紋理燙</p>
-<p><strong>預估收費：</strong>HKD 820（男士剪髮280 + 紋理燙540）</p>`},
-    {face:"長面",txt:`
-<p><strong>面型：</strong>長面，避免頂部過度蓬鬆</p>
-<p><strong>推薦長度：</strong>中等長度，兩側唔好太貼</p>
-<p><strong>髮式參考：</strong>微分碎蓋、輕側分</p>
-<p><strong>燙髮推薦：</strong>柔和紋理，減少垂直拉長感</p>
-<p><strong>建議服務：</strong>男士剪髮 + 柔和紋理燙</p>
-<p><strong>預估收費：</strong>HKD 840（男士剪髮280 + 紋理燙560）</p>`},
-    {face:"尖面",txt:`
-<p><strong>面型：</strong>尖面，下顎比較尖，增加下盤髮量平衡輪廓</p>
-<p><strong>推薦長度：</strong>碎蓋、兩側不要推太光</p>
-<p><strong>髮式參考：</strong>韓式微分、輕碎蓋</p>
-<p><strong>燙髮推薦：</strong>中下部輕紋理</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`},
-    {face:"菱形面",txt:`
-<p><strong>面型：</strong>菱形面，顴骨比較突出，兩側保留髮量</p>
-<p><strong>推薦長度：</strong>兩側留髮、唔好推空</p>
-<p><strong>髮式參考：</strong>碎微分、側分帶碎鬢角</p>
-<p><strong>燙髮推薦：</strong>兩側輕紋理，唔好只燙頂部</p>
-<p><strong>建議服務：</strong>男士剪髮 + 輕紋理燙</p>
-<p><strong>預估收費：</strong>HKD 860（男士剪髮280 + 紋理燙580）</p>`}
-]
-
-function previewImage(event){
-    const file = event.target.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e){
-        const preview = document.getElementById('preview');
-        preview.src = e.target.result;
-        preview.style.display = "block";
-        document.getElementById('genderWrap').style.display = "flex";
-        hasImage = true;
-        // 重置上傳後嘅選擇同結果
-        selectedGender = null;
-        document.querySelectorAll('.gender-btn').forEach(btn=>btn.classList.remove('active'));
-        document.getElementById('runBtn').style.display = "none";
-        document.getElementById('result').style.display = "none";
-        document.getElementById('warn').style.display = "none";
-    }
-    reader.readAsDataURL(file);
+let currentLang = 'zh-hant';
+function initLang(){
+  const saved = localStorage.getItem('siteLang');
+  if(saved) currentLang = saved;
+  applyLang();
 }
-
-function selectGender(gender){
-    selectedGender = gender;
-    document.querySelectorAll('.gender-btn').forEach(btn=>{
-        btn.classList.remove('active');
-        if(btn.dataset.gender === gender) btn.classList.add('active');
-    })
-    document.getElementById('runBtn').style.display = "block";
-    document.getElementById('warn').style.display = "none";
+function switchLang(lang){
+  currentLang = lang;
+  localStorage.setItem('siteLang', lang);
+  applyLang();
 }
-
-function startAssess(){
-    if(!hasImage || !selectedGender){
-        document.getElementById('warn').style.display = "block";
-        document.getElementById('result').style.display = "none";
-        return;
-    }
-    let pool;
-    if(selectedGender === 'female') pool = femaleDB;
-    else pool = maleDB;
-    const randomItem = pool[Math.floor(Math.random() * pool.length)];
-    document.getElementById('resContent').innerHTML = randomItem.txt;
-    document.getElementById('result').style.display = "block";
-    document.getElementById('warn').style.display = "none";
+function applyLang(){
+  document.querySelectorAll('.zh-hant,.zh-hans,.en').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.'+currentLang).forEach(el=>el.style.display='block');
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.remove('active'));
+  document.querySelector(`button[onclick="switchLang('${currentLang}')"]`).classList.add('active');
 }
+initLang();
 </script>
 </body>
 </html>
