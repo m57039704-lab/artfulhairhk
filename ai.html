@@ -20,6 +20,10 @@ nav a:hover{color:#364f6b}
 .upload-box{border:2px dashed #999;border-radius:12px;padding:40px;background:#fff;cursor:pointer}
 #file-input{display:none}
 .preview-img{max-width:300px;margin-top:20px;border-radius:8px;display:none}
+.ai-btn{margin-top:20px;padding:12px 24px;background:#2c3639;color:#fff;border:none;border-radius:8px;font-size:17px;display:none;cursor:pointer}
+.result-box{margin-top:24px;padding:28px;background:#fff;border-radius:12px;text-align:left;display:none}
+.result-box h3{margin-bottom:16px}
+.result-box p{margin-bottom:8px;font-size:17px}
 footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
 @media (max-width:768px){
 header{flex-direction:column;gap:16px;padding:16px}
@@ -53,6 +57,18 @@ nav a{margin:0 8px;font-size:15px}
 <input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
 </div>
 <img class="preview-img" id="preview">
+<button class="ai-btn" id="runBtn" onclick="showResult()">開始AI評估</button>
+
+<div class="result-box" id="result">
+<h3>📋 AI分析結果</h3>
+<p><strong>面型：</strong>橢圓面，面型比例均衡，可塑性高，大部分長短髮都適合</p>
+<p><strong>推薦頭髮長度：</strong>中短髮（耳下至鎖骨位置），好打理又可以保留層次感</p>
+<p><strong>髮式參考：</strong>輕層次碎髮、法式微分、側分纹理，修飾臉部輪廓，風格清爽自然</p>
+<p><strong>燙髮推薦：</strong>低調紋理燙 / C字輕燙，唔會過度捲曲，日常吹髮就可以出效果</p>
+<p><strong>建議服務：</strong>剪髮 + 輕紋理燙</p>
+<p><strong>預估收費：</strong>HKD 1060（剪髮380 + 紋理燙680）</p>
+<p style="margin-top:12px;color:#666;font-size:15px;">備註：最後價錢以到店諮詢為準，髮質粗幼、長度會影響燙髮難度同價錢</p>
+</div>
 
 <script>
 function previewImage(e){
@@ -63,8 +79,13 @@ function previewImage(e){
     const img = document.getElementById('preview');
     img.src = ev.target.result;
     img.style.display = "block";
+    document.getElementById('runBtn').style.display = "inline-block";
+    document.getElementById('result').style.display = "none";
   }
   reader.readAsDataURL(file);
+}
+function showResult(){
+  document.getElementById('result').style.display = "block";
 }
 </script>
 </div>
