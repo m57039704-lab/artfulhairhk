@@ -1,58 +1,322 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artful Hair Hong Kong | Royce 髮型師</title>
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-        body{color:#222;background:#f8f8f8;line-height:1.6}
-        header{background:#1a1a1a;color:white;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-        .logo{height:60px}
-        nav a{color:white;text-decoration:none;margin-left:24px;font-size:0.95rem;letter-spacing:1px}
-        nav a:hover{color:#b89668}
-        .hero{height:85vh;background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),url('');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:0 5%}
-        .hero h1{font-size:2.8rem;margin-bottom:1rem}
-        .hero p{font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
-        .btn{border:1px solid #b89668;color:#b89668;padding:12px 28px;text-decoration:none;transition:0.3s}
-        .btn:hover{background:#b89668;color:white}
-        .section{padding:70px 5%;max-width:1100px;margin:0 auto}
-        .section h2{font-size:1.8rem;margin-bottom:2rem;text-align:center;color:#1a1a1a}
-        .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-        footer{background:#1a1a1a;color:#aaa;text-align:center;padding:30px 5%;font-size:0.9rem}
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artful Hair Hong Kong | Royce 男士髮型</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(180deg, #F7F9FB 0%, #EAF0F5 100%);
+    color: #4A5F73;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  :root {
+    --bg: #F7F9FB;
+    --card: #FFFFFF;
+    --line: #E6ECF2;
+    --primary: #8FA3B7;
+    --dark: #4A5F73;
+    --accent: #B89668;
+    --whatsapp: #2F8F4E;
+    --muted: #7F92A3;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+  }
+
+  .logo {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  nav {
+    display: flex;
+    gap: 16px;
+  }
+
+  nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.25s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  .lang-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .lang-btn {
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--dark);
+    padding: 6px 10px;
+    border-radius: 99px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .lang-btn.active {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+  }
+
+  .hero {
+    padding: 56px 5% 40px;
+    text-align: center;
+  }
+
+  .hero-inner {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px 28px;
+    box-shadow: 0 18px 45px rgba(74, 95, 115, 0.08);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h1.title {
+    font-size: 28px;
+    color: var(--dark);
+    margin-bottom: 18px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+  }
+
+  h1.title span {
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .intro-text {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+    line-height: 1.8;
+  }
+
+  .button-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+  }
+
+  .btn-outline {
+    border-color: var(--primary);
+    color: var(--dark);
+    background: white;
+  }
+
+  .btn-outline:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-whatsapp {
+    background: rgba(47, 143, 78, 0.92);
+    color: white;
+    box-shadow: 0 10px 24px rgba(47, 143, 78, 0.25);
+  }
+
+  .btn-whatsapp:hover {
+    background: var(--whatsapp);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(47, 143, 78, 0.35);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 640px;
+    margin: 30px auto 0;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 14px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(74, 95, 115, 0.06);
+  }
+
+  .info-card .num {
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .info-card p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 5%;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 5%;
+    }
+
+    .nav-group {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    h1.title {
+      font-size: 24px;
+    }
+
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 </head>
 <body>
+
 <header>
-    <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Hong Kong" class="logo">
+  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Hong Kong" class="logo" />
+
+  <div class="nav-group">
     <nav>
-        <a href="index.html">首頁</a>
-        <a href="about.html">關於 Royce</a>
-        <a href="services.html">服務</a>
-        <a href="gallery.html">作品</a>
-        <a href="ai.html">AI髮型評估</a>
-        <a href="booking.html">預約</a>
+      <a href="index.html">首頁</a>
+      <a href="about.html">關於 Royce</a>
+      <a href="service.html">服務</a>
+      <a href="gallery.html">作品</a>
+      <a href="ai.html">AI髮型評估</a>
+      <a href="booking.html">預約</a>
     </nav>
+
+    <div class="lang-group">
+      <button class="lang-btn active" data-lang="zh">繁</button>
+      <button class="lang-btn" data-lang="zhs">简</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
 </header>
+
 <section class="hero">
-    <div>
-        <h1>Artful Hair Hong Kong</h1>
-        <p>男士髮型、剪裁、造型，由 Royce 主理，專注乾淨利落、適合香港日常的風格</p>
-        <a href="booking.html" class="btn">立即預約</a>
+  <div class="hero-inner">
+    <span class="eyebrow">MEN'S HAIR STYLING</span>
+
+    <h1 class="title">
+      男士專屬造型 <span>Artful Hair</span>
+    </h1>
+
+    <p class="intro-text">
+      Royce 專注男士剪髮、漸變、紳士造型同低調染髮，打造適合香港日常、易打理嘅髮型。
+    </p>
+
+    <div class="button-row">
+      <a href="ai.html" class="btn btn-outline">試下 AI 髮型評估</a>
+      <a href="https://wa.me/85296374739" class="btn btn-whatsapp">WhatsApp 直接預約 Royce</a>
     </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="num">男士剪髮</div>
+      <p>乾淨線條，日常好打理</p>
+    </div>
+    <div class="info-card">
+      <div class="num">漸變造型</div>
+      <p>低調利落，返工適合</p>
+    </div>
+    <div class="info-card">
+      <div class="num">WhatsApp 預約</div>
+      <p>直接聯絡 Royce 確認時間</p>
+    </div>
+  </div>
 </section>
-<section class="section intro-grid">
-    <div>
-        <h2>專屬男士髮型設計</h2>
-        <p>唔係千篇一律模板，會根據面型、髮質、生活習慣同你一齊揀適合自己嘅造型，好打理、出門唔使花好多時間。</p>
-    </div>
-    <div>
-        <h2>網上預約 · AI評估</h2>
-        <p>可以直接提交預約；或者先試AI髮型評估，上傳相片，得到初步建議同報價。</p>
-    </div>
-</section>
+
 <footer>
-    <p>Artful Hair Hong Kong | Royce Hairstylist</p>
+  <p>Artful Hair Hong Kong | Royce Hairstylist</p>
 </footer>
+
+<script>
+  const buttons = document.querySelectorAll('.lang-btn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
 </body>
 </html>
