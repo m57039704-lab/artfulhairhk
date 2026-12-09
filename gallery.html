@@ -24,73 +24,67 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 .logo-area img {
-  height: 72px;
-  background: #fff;
-  padding: 8px;
-  border-radius: 12px;
+  height: 76px;
+  padding:6px;
 }
 .logo-area h2 {
-  font-size: 38px;
+  font-size: 40px;
   color: #2b4360;
   font-weight: 500;
 }
 nav {
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 nav a {
   display: inline-block;
   text-decoration: none;
   color: #2d3436;
   font-size: 18px;
-  margin: 0 10px;
+  margin: 0 11px;
+  white-space: nowrap;
 }
 .lang-group {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   justify-content: center;
+  margin-bottom:40px;
 }
 .lang-btn {
-  padding: 7px 18px;
+  padding: 8px 20px;
   border: 1.5px solid #2b4360;
   border-radius: 999px;
   background: #fff;
   color: #2b4360;
   font-size: 16px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: 0.25s;
 }
 .lang-btn:hover {
   background: #2b4360;
-  color: white;
+  color: #ffffff;
+}
+.lang-btn.active{
+  background:#2b4360;
+  color:#fff;
+}
+.content-card{
+  background:white;
+  border-radius:18px;
+  padding:32px 24px;
+  max-width:720px;
+  margin:0 auto;
+  text-align:left;
 }
 h1 {
-  font-size: 44px;
-  margin-bottom: 32px;
-  text-align: left;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.pic-grid {
-  max-width: 900px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-.pic-grid img {
-  width: 100%;
-  border-radius: 14px;
-  display: block;
-  background: #fff;
-  padding: 8px;
+  font-size: 32px;
+  margin-bottom:24px;
 }
 footer {
-  margin-top: 60px;
+  margin-top:60px;
   color: #5c738c;
 }
 .zh-hant {display:block;}
@@ -101,7 +95,7 @@ footer {
 <body>
 <header>
   <div class="logo-area">
-    <img src="logo.png?v=2" alt="Artful Hair Logo">
+    <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Logo">
     <h2>Artful Hair</h2>
   </div>
 
@@ -132,30 +126,21 @@ footer {
   </nav>
 
   <div class="lang-group">
-    <button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
+    <button class="lang-btn active" onclick="switchLang('zh-hant')">繁</button>
     <button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
     <button class="lang-btn" onclick="switchLang('en')">EN</button>
   </div>
 </header>
 
-<div>
+<div class="content-card">
   <h1>
     <span class="zh-hant">作品相簿</span>
     <span class="zh-hans">作品相册</span>
     <span class="en">Gallery</span>
   </h1>
-
-  <div class="pic-grid">
-    <img src="IMG_0215.jpeg?v=1" alt="作品">
-    <img src="IMG_0216.jpeg?v=1" alt="作品">
-    <img src="IMG_0217.jpeg?v=1" alt="作品">
-    <img src="IMG_0218.jpeg?v=1" alt="作品">
-    <img src="IMG_0219.jpeg?v=1" alt="作品">
-    <img src="IMG_0220.jpeg?v=1" alt="作品">
-    <img src="IMG_0221.jpeg?v=1" alt="作品">
-    <img src="IMG_0222.jpeg?v=1" alt="作品">
-    <img src="IMG_0223.jpeg?v=1" alt="作品">
-  </div>
+  <p class="zh-hant">呢度會放Royce嘅髮型作品，之後你可以加IMG_0215呢啲相落去。</p>
+  <p class="zh-hans">这里会放上Royce的发型作品，之后你可以加入IMG_0215等图片。</p>
+  <p class="en">This gallery shows Royce’s hair works, you can add IMG_0215 photos later.</p>
 </div>
 
 <footer>Artful Hair Hong Kong</footer>
@@ -175,6 +160,8 @@ function switchLang(lang){
 function applyLang(){
   document.querySelectorAll('.zh-hant,.zh-hans,.en').forEach(el=>el.style.display='none');
   document.querySelectorAll('.'+currentLang).forEach(el=>el.style.display='block');
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.remove('active'));
+  document.querySelector(`button[onclick="switchLang('${currentLang}')"]`).classList.add('active');
 }
 initLang();
 </script>
