@@ -5,135 +5,205 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>預約 | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif}
-body{background:#f0f3f5;color:#2c3639;line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;flex-wrap:wrap;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{height:60px}
-.brand h2{font-size:32px;color:#364f6b;font-family:serif}
-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
-nav a{text-decoration:none;color:#2c3639;font-size:17px}
-nav a:hover{color:#364f6b}
-.lang-group{display:flex;gap:8px}
-.lang-btn{padding:5px 10px;border:1px solid #2c3639;border-radius:6px;background:#fff;cursor:pointer;font-size:14px}
-.lang-btn:hover{background:#2c3639;color:#fff}
-.container{max-width:700px;margin:60px auto;padding:0 30px}
-.container h1{font-size:42px;margin-bottom:24px}
-form{background:#fff;padding:28px;border-radius:12px}
-label{display:block;margin-top:16px;margin-bottom:6px;font-size:17px}
-input, select, textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}
-button{margin-top:24px;width:100%;padding:14px;background:#364f6b;color:#fff;border:none;border-radius:8px;font-size:18px;cursor:pointer}
-button:hover{opacity:0.9}
-footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:15px}
-@media (max-width:768px){
-header{flex-direction:column;padding:16px}
-nav{gap:14px}
-.container h1{font-size:32px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-.zh-hant{display:block;}
-.zh-hans{display:none;}
-.en{display:none;}
+body {
+  background-color: #f0f3f5;
+  color: #2d3436;
+  text-align: center;
+  padding: 24px 16px;
+}
+header {
+  margin-bottom: 40px;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.logo-area img {
+  height: 76px;
+  padding:6px;
+}
+.logo-area h2 {
+  font-size: 40px;
+  color: #2b4360;
+  font-weight: 500;
+}
+nav {
+  margin-bottom: 24px;
+}
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #2d3436;
+  font-size: 18px;
+  margin: 0 11px;
+}
+.lang-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom:40px;
+}
+.lang-btn {
+  padding: 8px 20px;
+  border: 1.5px solid #2b4360;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b4360;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.lang-btn:hover {
+  background: #2b4360;
+  color: #ffffff;
+}
+.lang-btn.active{
+  background:#2b4360;
+  color:#fff;
+}
+h1 {
+  font-size: 36px;
+  margin-bottom:32px;
+  text-align:left;
+  max-width:720px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.form-card{
+  background:white;
+  border-radius:18px;
+  padding:32px 24px;
+  max-width:720px;
+  margin:0 auto;
+  text-align:left;
+}
+.form-item{
+  margin-bottom:24px;
+}
+.form-item label{
+  display:block;
+  font-size:18px;
+  margin-bottom:10px;
+  color:#333;
+}
+.form-item input,
+.form-item select,
+.form-item textarea{
+  width:100%;
+  padding:14px;
+  border:1px solid #d1d9e0;
+  border-radius:10px;
+  font-size:17px;
+}
+footer {
+  margin-top:60px;
+  color: #5c738c;
+}
+.zh-hant {display:block;}
+.zh-hans {display:none;}
+.en {display:none;}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">
-<img src="logo.png" alt="Artful Hair">
-<h2>Artful Hair</h2>
-</div>
-<nav>
-<a href="index.html" class="zh-hant">首頁</a>
-<a href="index.html" class="zh-hans">首页</a>
-<a href="index.html" class="en">Home</a>
+  <div class="logo-area">
+    <img src="logo.png?v=2" alt="Artful Hair Logo">
+    <h2>Artful Hair</h2>
+  </div>
 
-<a href="about.html" class="zh-hant">關於Royce</a>
-<a href="about.html" class="zh-hans">关于Royce</a>
-<a href="about.html" class="en">About Royce</a>
+  <nav>
+    <a href="index.html" class="zh-hant">首頁</a>
+    <a href="index.html" class="zh-hans">首页</a>
+    <a href="index.html" class="en">Home</a>
 
-<a href="service.html" class="zh-hant">服務與收費</a>
-<a href="service.html" class="zh-hans">服务与收费</a>
-<a href="service.html" class="en">Services & Pricing</a>
+    <a href="about.html" class="zh-hant">關於Royce</a>
+    <a href="about.html" class="zh-hans">关于Royce</a>
+    <a href="about.html" class="en">About Royce</a>
 
-<a href="gallery.html" class="zh-hant">作品相簿</a>
-<a href="gallery.html" class="zh-hans">作品相册</a>
-<a href="gallery.html" class="en">Gallery</a>
+    <a href="service.html" class="zh-hant">服務與收費</a>
+    <a href="service.html" class="zh-hans">服务与收费</a>
+    <a href="service.html" class="en">Services & Pricing</a>
 
-<a href="ai.html" class="zh-hant">AI評估</a>
-<a href="ai.html" class="zh-hans">AI评估</a>
-<a href="ai.html" class="en">AI Assessment</a>
+    <a href="gallery.html" class="zh-hant">作品相簿</a>
+    <a href="gallery.html" class="zh-hans">作品相册</a>
+    <a href="gallery.html" class="en">Gallery</a>
 
-<a href="booking.html" class="zh-hant">預約</a>
-<a href="booking.html" class="zh-hans">预约</a>
-<a href="booking.html" class="en">Booking</a>
+    <a href="ai.html" class="zh-hant">AI評估</a>
+    <a href="ai.html" class="zh-hans">AI评估</a>
+    <a href="ai.html" class="en">AI Assessment</a>
 
-<div class="lang-group">
-<button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
-<button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
-<button class="lang-btn" onclick="switchLang('en')">EN</button>
-</div>
-</nav>
+    <a href="booking.html" class="zh-hant">預約</a>
+    <a href="booking.html" class="zh-hans">预约</a>
+    <a href="booking.html" class="en">Booking</a>
+  </nav>
+
+  <div class="lang-group">
+    <button class="lang-btn active" onclick="switchLang('zh-hant')">繁</button>
+    <button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
+    <button class="lang-btn" onclick="switchLang('en')">EN</button>
+  </div>
 </header>
-<div class="container">
-<h1>
-<span class="zh-hant">預約服務</span>
-<span class="zh-hans">预约服务</span>
-<span class="en">Booking</span>
-</h1>
-<form>
-<label class="zh-hant">姓名</label>
-<label class="zh-hans">姓名</label>
-<label class="en">Name</label>
-<input type="text">
 
-<label class="zh-hant">聯絡電話</label>
-<label class="zh-hans">联系电话</label>
-<label class="en">Contact Number</label>
-<input type="tel">
-
-<label class="zh-hant">想預約嘅服務</label>
-<label class="zh-hans">想要预约的服务</label>
-<label class="en">Service</label>
-<select>
-<option class="zh-hant">男士剪髮</option>
-<option class="zh-hans">男士剪发</option>
-<option class="en">Men’s Haircut</option>
-
-<option class="zh-hant">紋理燙</option>
-<option class="zh-hans">纹理烫</option>
-<option class="en">Texture Perm</option>
-
-<option class="zh-hant">漂染</option>
-<option class="zh-hans">漂染</option>
-<option class="en">Bleach & Colour</option>
-</select>
-
-<label class="zh-hant">日期同時間偏好</label>
-<label class="zh-hans">日期和时间偏好</label>
-<label class="en">Preferred Date & Time</label>
-<textarea rows="3"></textarea>
-
-<label class="zh-hant">備註（例如AI評估推薦髮型）</label>
-<label class="zh-hans">备注（例如AI评估推荐发型）</label>
-<label class="en">Remark (e.g. hairstyle from AI assessment)</label>
-<textarea rows="3"></textarea>
-
-<button type="submit" class="zh-hant">提交預約</button>
-<button type="submit" class="zh-hans">提交预约</button>
-<button type="submit" class="zh-hant">Submit Booking</button>
-</form>
+<div class="form-card">
+  <h1>
+    <span class="zh-hant">預約服務</span>
+    <span class="zh-hans">预约服务</span>
+    <span class="en">Booking</span>
+  </h1>
+  <div class="form-item">
+    <label>
+      <span class="zh-hant">姓名</span>
+      <span class="zh-hans">姓名</span>
+      <span class="en">Name</span>
+    </label>
+    <input type="text">
+  </div>
+  <div class="form-item">
+    <label>
+      <span class="zh-hant">聯絡電話</span>
+      <span class="zh-hans">联系电话</span>
+      <span class="en">Contact Number</span>
+    </label>
+    <input type="tel">
+  </div>
+  <div class="form-item">
+    <label>
+      <span class="zh-hant">想預約嘅服務</span>
+      <span class="zh-hans">想要预约的服务</span>
+      <span class="en">Service you want</span>
+    </label>
+    <select>
+      <option>男士剪髮</option>
+      <option>紋理燙</option>
+      <option>漂染</option>
+    </select>
+  </div>
+  <div class="form-item">
+    <label>
+      <span class="zh-hant">日期同時間偏好</span>
+      <span class="zh-hans">日期和时间偏好</span>
+      <span class="en">Preferred Date & Time</span>
+    </label>
+    <textarea rows="4"></textarea>
+  </div>
 </div>
 
-<footer>
-<p>Artful Hair Hong Kong</p>
-</footer>
+<footer>Artful Hair Hong Kong</footer>
 
 <script>
 let currentLang = 'zh-hant';
 function initLang(){
   const saved = localStorage.getItem('siteLang');
-  if(saved){
-    currentLang = saved;
-  }
+  if(saved) currentLang = saved;
   applyLang();
 }
 function switchLang(lang){
@@ -142,12 +212,10 @@ function switchLang(lang){
   applyLang();
 }
 function applyLang(){
-  document.querySelectorAll('.zh-hant, .zh-hans, .en').forEach(el=>{
-    el.style.display = 'none';
-  })
-  document.querySelectorAll('.'+currentLang).forEach(el=>{
-    el.style.display = 'block';
-  })
+  document.querySelectorAll('.zh-hant,.zh-hans,.en').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.'+currentLang).forEach(el=>el.style.display='block');
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.remove('active'));
+  document.querySelector(`button[onclick="switchLang('${currentLang}')"]`).classList.add('active');
 }
 initLang();
 </script>
