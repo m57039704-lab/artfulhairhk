@@ -11,12 +11,15 @@ header{display:flex;justify-content:space-between;align-items:center;padding:24p
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:52px}
 .brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
+nav{display:flex;align-items:center}
 nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
 nav a:hover{color:#364f6b}
 .container{max-width:900px;margin:80px auto;padding:0 30px;text-align:center}
 .container h1{font-size:48px;margin-bottom:24px;color:#222}
 .container p{font-size:20px;margin-bottom:32px}
-.upload-box{border:2px dashed #999;border-radius:12px;padding:40px;background:#fff}
+.upload-box{border:2px dashed #999;border-radius:12px;padding:40px;background:#fff;cursor:pointer}
+#file-input{display:none}
+.preview-img{max-width:300px;margin-top:20px;border-radius:8px;display:none}
 footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
 @media (max-width:768px){
 header{flex-direction:column;gap:16px;padding:16px}
@@ -44,9 +47,26 @@ nav a{margin:0 8px;font-size:15px}
 <div class="container">
 <h1>AI髮型評估</h1>
 <p>上傳你嘅正面相，AI會幫你分析面型，推薦適合嘅髮型同估計收費，到店前先有參考！</p>
-<div class="upload-box">
+
+<div class="upload-box" onclick="document.getElementById('file-input').click()">
 <p>點擊上傳照片</p>
+<input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
 </div>
+<img class="preview-img" id="preview">
+
+<script>
+function previewImage(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = document.getElementById('preview');
+    img.src = ev.target.result;
+    img.style.display = "block";
+  }
+  reader.readAsDataURL(file);
+}
+</script>
 </div>
 <footer>© 2026 Artful Hair Hong Kong</footer>
 </body>
