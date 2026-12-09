@@ -5,57 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>作品相簿 | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, sans-serif}
 body{background:#f0f3f5;color:#2c3639;line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;flex-wrap:wrap;gap:16px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{height:52px}
-.brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
-nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
+.brand img{height:60px}
+.brand h2{font-size:32px;color:#364f6b;font-family:serif}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;color:#2c3639;font-size:17px}
 nav a:hover{color:#364f6b}
-.container{max-width:1100px;margin:80px auto;padding:0 30px}
-.container h1{font-size:48px;margin-bottom:40px;color:#222}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid img{width:100%;height:280px;object-fit:cover;border-radius:8px}
-footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
+.lang-group{display:flex;gap:8px}
+.lang-btn{padding:5px 10px;border:1px solid #2c3639;border-radius:6px;background:#fff;cursor:pointer;font-size:14px}
+.lang-btn:hover{background:#2c3639;color:#fff}
+.container{max-width:1000px;margin:60px auto;padding:0 30px}
+.container h1{font-size:42px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(240px,1fr));gap:16px}
+.grid img{width:100%;border-radius:10px}
+footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:15px}
 @media (max-width:768px){
-header{flex-direction:column;gap:16px;padding:16px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-nav a{margin:0 8px;font-size:15px}
-.container h1{font-size:34px}
-.grid{grid-template-columns:repeat(2,1fr)}
+header{flex-direction:column;padding:16px}
+nav{gap:14px}
+.container h1{font-size:32px}
 }
+.zh-hant{display:block;}
+.zh-hans{display:none;}
+.en{display:none;}
 </style>
 </head>
 <body>
 <header>
 <div class="brand">
-<img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.png" alt="Artful Hair Logo">
+<img src="logo.png" alt="Artful Hair">
 <h2>Artful Hair</h2>
 </div>
 <nav>
-<a href="index.html">首頁</a>
-<a href="about.html">關於Royce</a>
-<a href="service.html">服務與收費</a>
-<a href="gallery.html">作品相簿</a>
-<a href="ai.html">AI評估</a>
-<a href="booking.html">預約</a>
+<a href="index.html" class="zh-hant">首頁</a>
+<a href="index.html" class="zh-hans">首页</a>
+<a href="index.html" class="en">Home</a>
+
+<a href="about.html" class="zh-hant">關於Royce</a>
+<a href="about.html" class="zh-hans">关于Royce</a>
+<a href="about.html" class="en">About Royce</a>
+
+<a href="service.html" class="zh-hant">服務與收費</a>
+<a href="service.html" class="zh-hans">服务与收费</a>
+<a href="service.html" class="en">Services & Pricing</a>
+
+<a href="gallery.html" class="zh-hant">作品相簿</a>
+<a href="gallery.html" class="zh-hans">作品相册</a>
+<a href="gallery.html" class="en">Gallery</a>
+
+<a href="ai.html" class="zh-hant">AI評估</a>
+<a href="ai.html" class="zh-hans">AI评估</a>
+<a href="ai.html" class="en">AI Assessment</a>
+
+<a href="booking.html" class="zh-hant">預約</a>
+<a href="booking.html" class="zh-hans">预约</a>
+<a href="booking.html" class="en">Booking</a>
+
+<div class="lang-group">
+<button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
+<button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
+<button class="lang-btn" onclick="switchLang('en')">EN</button>
+</div>
 </nav>
 </header>
 <div class="container">
-<h1>作品相簿</h1>
+<h1>
+<span class="zh-hant">作品相簿</span>
+<span class="zh-hans">作品相册</span>
+<span class="en">Gallery</span>
+</h1>
 <div class="grid">
-<img src="IMG_0215.jpeg" alt="髮型作品1">
-<img src="IMG_0216.jpeg" alt="髮型作品2">
-<img src="IMG_0217.jpeg" alt="髮型作品3">
-<img src="IMG_0218.jpeg" alt="髮型作品4">
-<img src="IMG_0219.jpeg" alt="髮型作品5">
-<img src="IMG_0220.jpeg" alt="髮型作品6">
-<img src="IMG_0221.jpeg" alt="髮型作品7">
-<img src="IMG_0222.jpeg" alt="髮型作品8">
-<img src="IMG_0223.jpeg" alt="髮型作品9">
+<!-- 之後放圖片，直接放 <img src="圖片檔名"> -->
+<img src="sample1.jpg">
+<img src="sample2.jpg">
+<img src="sample3.jpg">
+<img src="sample4.jpg">
 </div>
 </div>
-<footer>© 2026 Artful Hair Hong Kong</footer>
+
+<footer>
+<p>Artful Hair Hong Kong</p>
+</footer>
+
+<script>
+let currentLang = 'zh-hant';
+function initLang(){
+  const saved = localStorage.getItem('siteLang');
+  if(saved){
+    currentLang = saved;
+  }
+  applyLang();
+}
+function switchLang(lang){
+  currentLang = lang;
+  localStorage.setItem('siteLang', lang);
+  applyLang();
+}
+function applyLang(){
+  document.querySelectorAll('.zh-hant, .zh-hans, .en').forEach(el=>{
+    el.style.display = 'none';
+  })
+  document.querySelectorAll('.'+currentLang).forEach(el=>{
+    el.style.display = 'block';
+  })
+}
+initLang();
+</script>
 </body>
-</html> 
+</html>
