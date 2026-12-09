@@ -1,120 +1,59 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Royce Lam｜髮型師</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #eef2f6;
-            color: #1f2a30;
-            line-height: 1.8;
-            font-family: 'Noto Serif TC', serif;
-        }
-        .font-en {
-            font-family: 'Cormorant Garamond', serif;
-        }
-        nav {
-            padding:22px 12px;
-            text-align:center;
-        }
-        nav a {
-            color:#1f2a30;
-            text-decoration:none;
-            margin:0 4px;
-            font-size:12px;
-            letter-spacing:0.5px;
-        }
-        nav a:hover {
-            color:#455a64;
-        }
-        .wrap {
-            max-width:580px;
-            margin:0 auto;
-            padding:20px 24px 60px;
-        }
-        .brand {
-            font-size:22px;
-            letter-spacing:3px;
-            color:#546e7a;
-            margin-bottom:12px;
-        }
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size:56px;
-            font-weight:700;
-            line-height:1.1;
-            margin-bottom:28px;
-        }
-        .intro-text {
-            font-size:17px;
-            margin-bottom:36px;
-            color:#1f2a30;
-        }
-        .btn-group {
-            display:flex;
-            flex-direction:column;
-            gap:16px;
-            margin-bottom:50px;
-        }
-        .btn-primary {
-            background:#25333a;
-            color:#fff;
-            text-align:center;
-            padding:16px;
-            border-radius:99px;
-            text-decoration:none;
-            letter-spacing:1px;
-        }
-        .btn-outline {
-            border:1px solid #25333a;
-            color:#25333a;
-            text-align:center;
-            padding:16px;
-            border-radius:99px;
-            text-decoration:none;
-            letter-spacing:1px;
-        }
-        footer {
-            text-align:center;
-            font-size:14px;
-            color:#60747f;
-            padding-bottom:30px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artful Hair | Royce Lam Hairstylist</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',serif}
+body{background:#f0f3f5;color:#2c3639;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:52px}
+.brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
+nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
+nav a:hover{color:#364f6b}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:0 12%}
+.tag{font-size:32px;color:#5c738c;letter-spacing:3px;margin-bottom:8px}
+.hero h1{font-size:90px;font-weight:normal;margin-bottom:24px;color:#222}
+.hero p{max-width:720px;font-size:20px;margin-bottom:48px}
+.btn-group{display:flex;flex-direction:column;gap:20px;max-width:560px}
+.btn-dark{padding:20px;background:#2c3639;color:#fff;border-radius:999px;text-align:center;text-decoration:none;font-size:20px}
+.btn-outline{padding:20px;border:1.5px solid #2c3639;border-radius:999px;text-align:center;text-decoration:none;color:#2c3639;font-size:20px}
+footer{text-align:center;padding:30px;color:#5c738c;font-size:17px}
+@media (max-width:768px){
+header{flex-direction:column;gap:16px;padding:16px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{margin:0 8px;font-size:15px}
+.hero h1{font-size:54px}
+.hero{padding:0 6%}
+}
+</style>
 </head>
 <body>
-    <nav>
-        <a href="index.html">首頁</a>
-        <a href="about.html">關於Royce</a>
-        <a href="service.html">服務與收費</a>
-        <a href="gallery.html">作品相簿</a>
-        <a href="ai.html">AI評估</a>
-        <a href="booking.html">預約</a>
-    </nav>
-    <div class="wrap">
-        <div class="brand font-en">Hairstylist</div>
-        <h1>Royce Lam</h1>
-        <div class="intro-text">
-            Royce 專注男士剪髮、質感燙髮及細緻漂染，擅長根據面型、生活習慣去設計低維護、乾淨利落嘅髮型。
-            堅持以精準剪裁作基礎，重視線條同層次感，打造耐看、型格而且日常好打理嘅造型。
-            無論經典短髮、漸變剪裁、紋理燙或者輕質感染髮，都會先溝通、評估髮質，再訂製適合你嘅方案。
-        </div>
-        <div class="btn-group">
-            <a class="btn-primary" href="booking.html">WHATSAPP 預約 Royce</a>
-            <a class="btn-outline" href="ai.html">AI 髮型評估</a>
-        </div>
-    </div>
-    <footer>
-        © 2026 Royce Hairstylist
-    </footer>
+<header>
+<div class="brand">
+<img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.png" alt="Artful Hair Logo">
+<h2>Artful Hair</h2>
+</div>
+<nav>
+<a href="index.html">首頁</a>
+<a href="about.html">關於Royce</a>
+<a href="service.html">服務與收費</a>
+<a href="gallery.html">作品相簿</a>
+<a href="ai.html">AI評估</a>
+<a href="booking.html">預約</a>
+</nav>
+</header>
+<section class="hero">
+<div class="tag">Hairstylist</div>
+<h1>Royce Lam</h1>
+<p>Royce專注男士剪髮、質感燙髮及細緻漂染，擅長根據面型、生活習慣去設計低維護、乾淨利落嘅髮型。堅持以精準剪裁作基礎，重視線條同層次感，打造耐看、型格而且日常好打理嘅造型。無論經典短髮、漸變剪裁、紋理燙或者輕質感染髮，都會先溝通、評估髮質，再訂製適合你嘅方案。</p>
+<div class="btn-group">
+<a href="https://wa.me/85296374739" class="btn-dark">WHATSAPP 預約 Royce</a>
+<a href="ai.html" class="btn-outline">AI 髮型評估</a>
+</div>
+</section>
+<footer>© 2026 Artful Hair Hong Kong</footer>
 </body>
 </html>
