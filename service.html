@@ -1,91 +1,66 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>服務與收費｜Royce Lam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #eef2f6;
-            color: #1f2a30;
-            line-height: 1.8;
-            font-family: 'Noto Serif TC', serif;
-        }
-        .font-en {
-            font-family: 'Cormorant Garamond', serif;
-        }
-        nav {
-            padding:22px 12px;
-            text-align:center;
-        }
-        nav a {
-            color:#1f2a30;
-            text-decoration:none;
-            margin:0 4px;
-            font-size:12px;
-            letter-spacing:0.5px;
-        }
-        nav a:hover {
-            color:#455a64;
-        }
-        .wrap {
-            max-width:580px;
-            margin:0 auto;
-            padding:20px 24px 60px;
-        }
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size:40px;
-            font-weight:700;
-            line-height:1.1;
-            margin-bottom:24px;
-        }
-        .box {
-            background:#fff;
-            padding:28px;
-            border-radius:16px;
-        }
-        .price-item {
-            padding:12px 0;
-            border-bottom:1px solid #cfd7dd;
-            font-size:17px;
-        }
-        footer {
-            text-align:center;
-            font-size:14px;
-            color:#60747f;
-            padding-top:40px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務與收費 | Artful Hair</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',serif}
+body{background:#f0f3f5;color:#2c3639;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:52px}
+.brand h2{font-size:24px;color:#364f6b;letter-spacing:1px}
+nav a{margin-left:22px;text-decoration:none;color:#2c3639;font-size:17px}
+nav a:hover{color:#364f6b}
+.container{max-width:900px;margin:80px auto;padding:0 30px}
+.container h1{font-size:48px;margin-bottom:40px;color:#222;text-align:center}
+.service-item{background:#fff;padding:24px;border-radius:12px;margin-bottom:20px}
+.service-item h3{font-size:24px;margin-bottom:8px}
+.service-item p{font-size:18px;color:#444}
+footer{text-align:center;padding:60px 30px 30px;color:#5c738c;font-size:17px}
+@media (max-width:768px){
+header{flex-direction:column;gap:16px;padding:16px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{margin:0 8px;font-size:15px}
+.container h1{font-size:34px}
+}
+</style>
 </head>
 <body>
-    <nav>
-        <a href="index.html">首頁</a>
-        <a href="about.html">關於Royce</a>
-        <a href="service.html">服務與收費</a>
-        <a href="gallery.html">作品相簿</a>
-        <a href="ai.html">AI評估</a>
-        <a href="booking.html">預約</a>
-    </nav>
-    <div class="wrap">
-        <h1 class="font-en">Pricing</h1>
-        <div class="box">
-            <div class="price-item">男士剪髮：HKD 280</div>
-            <div class="price-item">質感燙髮：HKD 680</div>
-            <div class="price-item">漂染 / 輕質感染髮：HKD 780</div>
-            <div class="price-item">髮質護理：HKD 420</div>
-        </div>
-    </div>
-    <footer>
-        © 2026 Royce Hairstylist
-    </footer>
+<header>
+<div class="brand">
+<img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.png" alt="Artful Hair Logo">
+<h2>Artful Hair</h2>
+</div>
+<nav>
+<a href="index.html">首頁</a>
+<a href="about.html">關於Royce</a>
+<a href="service.html">服務與收費</a>
+<a href="gallery.html">作品相簿</a>
+<a href="ai.html">AI評估</a>
+<a href="booking.html">預約</a>
+</nav>
+</header>
+<div class="container">
+<h1>服務與收費</h1>
+<div class="service-item">
+<h3>男士剪裁</h3>
+<p>精細漸變、日常短髮造型，包含洗髮及吹整｜HKD 380</p>
+</div>
+<div class="service-item">
+<h3>紋理燙</h3>
+<p>自然鬆軟紋理，好打理，適合多種長度｜HKD 680</p>
+</div>
+<div class="service-item">
+<h3>漂染 / 單色染髮</h3>
+<p>男士專屬調色，包含護理｜由 HKD 780起</p>
+</div>
+<div class="service-item">
+<h3>護理修復</h3>
+<p>改善毛躁、受損髮質｜HKD 300</p>
+</div>
+</div>
+<footer>© 2026 Artful Hair Hong Kong</footer>
 </body>
 </html>
