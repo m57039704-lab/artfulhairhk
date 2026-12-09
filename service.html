@@ -5,118 +5,168 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>服務與收費 | Artful Hair</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, serif}
-body{background:#f0f3f5;color:#2c3639;line-height:1.8;padding:0 20px}
-header{text-align:center;padding:30px 0}
-.logo-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px}
-.logo-wrap img{height:70px}
-.logo-wrap h2{font-size:36px;color:#2b4360;font-weight:500}
-nav{margin-bottom:16px}
-nav a{text-decoration:none;color:#2c3639;font-size:18px;margin:0 12px}
-nav a:hover{color:#2b4360}
-.lang-group{display:flex;gap:10px;justify-content:center;margin-top:12px}
-.lang-btn{padding:6px 14px;border:1px solid #2b4360;border-radius:20px;background:#fff;color:#2b4360;cursor:pointer;font-size:15px;transition:0.2s}
-.lang-btn:hover{background:#2b4360;color:#fff}
-.container{max-width:820px;margin:40px auto}
-.container h1{font-size:46px;text-align:center;margin-bottom:36px}
-.service-card{background:#fff;padding:28px;border-radius:16px;margin-bottom:20px}
-.service-card h3{font-size:34px;margin-bottom:12px}
-.service-card p{font-size:20px;color:#444}
-footer{text-align:center;padding:60px 0 30px;color:#5c738c;font-size:16px}
-@media (max-width:700px){
-.logo-wrap{flex-direction:column}
-.container h1{font-size:34px}
-.service-card h3{font-size:28px}
-nav a{font-size:16px;margin:0 8px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-.zh-hant{display:block;}
-.zh-hans{display:none;}
-.en{display:none;}
+body {
+  background-color: #f0f3f5;
+  color: #2d3436;
+  text-align: center;
+  padding: 24px 16px;
+}
+header {
+  margin-bottom: 40px;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.logo-area img {
+  height: 76px;
+  padding:6px;
+}
+.logo-area h2 {
+  font-size: 40px;
+  color: #2b4360;
+  font-weight: 500;
+}
+nav {
+  margin-bottom: 24px;
+}
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #2d3436;
+  font-size: 18px;
+  margin: 0 11px;
+  white-space: nowrap;
+}
+.lang-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom:40px;
+}
+.lang-btn {
+  padding: 8px 20px;
+  border: 1.5px solid #2b4360;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b4360;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.lang-btn:hover {
+  background: #2b4360;
+  color: #ffffff;
+}
+.lang-btn.active{
+  background:#2b4360;
+  color:#fff;
+}
+.content-card{
+  background:white;
+  border-radius:18px;
+  padding:32px 24px;
+  max-width:720px;
+  margin:0 auto;
+  text-align:left;
+}
+h1 {
+  font-size: 32px;
+  margin-bottom:24px;
+}
+ul{
+  padding-left:22px;
+  font-size:17px;
+  line-height:1.8;
+}
+footer {
+  margin-top:60px;
+  color: #5c738c;
+}
+.zh-hant {display:block;}
+.zh-hans {display:none;}
+.en {display:none;}
 </style>
 </head>
 <body>
 <header>
-<div class="logo-wrap">
-<img src="logo.png" alt="Artful Hair Logo">
-<h2>Artful Hair</h2>
-</div>
-<nav>
-<a href="index.html" class="zh-hant">首頁</a>
-<a href="index.html" class="zh-hans">首页</a>
-<a href="index.html" class="en">Home</a>
+  <div class="logo-area">
+    <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair Logo">
+    <h2>Artful Hair</h2>
+  </div>
 
-<a href="about.html" class="zh-hant">關於Royce</a>
-<a href="about.html" class="zh-hans">关于Royce</a>
-<a href="about.html" class="en">About Royce</a>
+  <nav>
+    <a href="index.html" class="zh-hant">首頁</a>
+    <a href="index.html" class="zh-hans">首页</a>
+    <a href="index.html" class="en">Home</a>
 
-<a href="service.html" class="zh-hant">服務與收費</a>
-<a href="service.html" class="zh-hans">服务与收费</a>
-<a href="service.html" class="en">Services & Pricing</a>
+    <a href="about.html" class="zh-hant">關於Royce</a>
+    <a href="about.html" class="zh-hans">关于Royce</a>
+    <a href="about.html" class="en">About Royce</a>
 
-<a href="gallery.html" class="zh-hant">作品相簿</a>
-<a href="gallery.html" class="zh-hans">作品相册</a>
-<a href="gallery.html" class="en">Gallery</a>
+    <a href="service.html" class="zh-hant">服務與收費</a>
+    <a href="service.html" class="zh-hans">服务与收费</a>
+    <a href="service.html" class="en">Services & Pricing</a>
 
-<a href="ai.html" class="zh-hant">AI評估</a>
-<a href="ai.html" class="zh-hans">AI评估</a>
-<a href="ai.html" class="en">AI Assessment</a>
+    <a href="gallery.html" class="zh-hant">作品相簿</a>
+    <a href="gallery.html" class="zh-hans">作品相册</a>
+    <a href="gallery.html" class="en">Gallery</a>
 
-<a href="booking.html" class="zh-hant">預約</a>
-<a href="booking.html" class="zh-hans">预约</a>
-<a href="booking.html" class="en">Booking</a>
-</nav>
-<div class="lang-group">
-<button class="lang-btn" onclick="switchLang('zh-hant')">繁</button>
-<button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
-<button class="lang-btn" onclick="switchLang('en')">EN</button>
-</div>
+    <a href="ai.html" class="zh-hant">AI評估</a>
+    <a href="ai.html" class="zh-hans">AI评估</a>
+    <a href="ai.html" class="en">AI Assessment</a>
+
+    <a href="booking.html" class="zh-hant">預約</a>
+    <a href="booking.html" class="zh-hans">预约</a>
+    <a href="booking.html" class="en">Booking</a>
+  </nav>
+
+  <div class="lang-group">
+    <button class="lang-btn active" onclick="switchLang('zh-hant')">繁</button>
+    <button class="lang-btn" onclick="switchLang('zh-hans')">简</button>
+    <button class="lang-btn" onclick="switchLang('en')">EN</button>
+  </div>
 </header>
-<div class="container">
-<h1>
-<span class="zh-hant">服務與收費</span>
-<span class="zh-hans">服务与收费</span>
-<span class="en">Services & Pricing</span>
-</h1>
 
-<div class="service-card">
-<h3 class="zh-hant">男士剪髮</h3>
-<h3 class="zh-hans">男士剪发</h3>
-<h3 class="en">Men’s Haircut</h3>
-<p class="zh-hant">精細漸變、日常短髮造型，包含洗髮及吹整｜HKD 380</p>
-<p class="zh-hans">精细渐变、日常短发造型，包含洗发及吹造型｜HKD 380</p>
-<p class="en">Precision fade & daily short style, shampoo & styling included｜HKD 380</p>
+<div class="content-card">
+  <h1>
+    <span class="zh-hant">服務與收費</span>
+    <span class="zh-hans">服务与收费</span>
+    <span class="en">Services & Pricing</span>
+  </h1>
+  <ul class="zh-hant">
+    <li>男士剪髮：HK$280</li>
+    <li>紋理燙髮：HK$680</li>
+    <li>男士染髮：HK$580起</li>
+  </ul>
+  <ul class="zh-hans">
+    <li>男士剪发：HK$280</li>
+    <li>纹理烫发：HK$680</li>
+    <li>男士染发：HK$580起</li>
+  </ul>
+  <ul class="en">
+    <li>Men’s haircut: HK$280</li>
+    <li>Texture perm: HK$680</li>
+    <li>Men’s colour: from HK$580</li>
+  </ul>
 </div>
 
-<div class="service-card">
-<h3 class="zh-hant">紋理燙</h3>
-<h3 class="zh-hans">纹理烫</h3>
-<h3 class="en">Texture Perm</h3>
-<p class="zh-hant">自然鬆軟紋理，好打理，適合多種長度｜HKD 680</p>
-<p class="zh-hans">自然松软纹理，好打理，适合多种长度｜HKD 680</p>
-<p class="en">Soft natural texture, easy maintenance, for various lengths｜HKD 680</p>
-</div>
-
-<div class="service-card">
-<h3 class="zh-hant">漂染 / 單色染髮</h3>
-<h3 class="zh-hans">漂染 / 单色染发</h3>
-<h3 class="en">Bleach / Single Colour</h3>
-<p class="zh-hant">價錢視乎髮長、底色同漂染次數調整</p>
-<p class="zh-hans">价格根据发长、底色和漂染次数调整</p>
-<p class="en">Price depends on hair length, base colour & bleaching times</p>
-</div>
-</div>
-
-<footer>
-<p>Artful Hair Hong Kong</p>
-</footer>
+<footer>Artful Hair Hong Kong</footer>
 
 <script>
 let currentLang = 'zh-hant';
 function initLang(){
   const saved = localStorage.getItem('siteLang');
-  if(saved){
-    currentLang = saved;
-  }
+  if(saved) currentLang = saved;
   applyLang();
 }
 function switchLang(lang){
@@ -125,12 +175,10 @@ function switchLang(lang){
   applyLang();
 }
 function applyLang(){
-  document.querySelectorAll('.zh-hant, .zh-hans, .en').forEach(el=>{
-    el.style.display = 'none';
-  })
-  document.querySelectorAll('.'+currentLang).forEach(el=>{
-    el.style.display = 'block';
-  })
+  document.querySelectorAll('.zh-hant,.zh-hans,.en').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.'+currentLang).forEach(el=>el.style.display='block');
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.remove('active'));
+  document.querySelector(`button[onclick="switchLang('${currentLang}')"]`).classList.add('active');
 }
 initLang();
 </script>
