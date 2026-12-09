@@ -76,7 +76,6 @@ nav a:hover {color:var(--accent-brown);}
   padding:36px 30px;
   box-shadow:0 12px 30px rgba(74,95,115,0.07);
   margin-bottom:24px;
-  text-align:center;
 }
 .subtitle {
   letter-spacing:4px;
@@ -84,22 +83,58 @@ nav a:hover {color:var(--accent-brown);}
   font-size:14px;
   margin-bottom:12px;
   text-transform:uppercase;
+  text-align:center;
 }
 h2 {
   font-size:30px;
   color:var(--text-dark);
-  margin-bottom:20px;
+  margin-bottom:24px;
+  text-align:center;
 }
-p {
-  color:#687A8C;
+.form-item {
+  margin-bottom:18px;
+}
+.form-item label {
+  display:block;
+  margin-bottom:6px;
+  color:var(--text-dark);
+}
+.form-item select, .form-item input {
+  width:100%;
+  padding:14px;
+  border:1px solid #D8E1E9;
+  border-radius:14px;
   font-size:16px;
-  margin-bottom:26px;
+  color:#4A5F73;
 }
-.upload-area {
-  border:2px dashed var(--soft-blue);
-  border-radius:20px;
-  padding:40px 20px;
-  color:var(--soft-blue);
+#previewImg, #previewImgCn, #previewImgEn {
+  max-width:100%;
+  border-radius:16px;
+  margin:12px 0;
+  display:none;
+}
+.btn-analyse {
+  display:block;
+  width:100%;
+  max-width:340px;
+  margin:24px auto 0;
+  padding:16px;
+  background:var(--soft-green);
+  color:white;
+  border:none;
+  border-radius:999px;
+  font-size:17px;
+  box-shadow:0 10px 24px rgba(52,183,104,0.22);
+  cursor:pointer;
+}
+.btn-analyse:hover {background:#2E9F5A;}
+.result-box {
+  margin-top:24px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  display:none;
+  white-space:pre-line;
 }
 footer {
   text-align:center;
@@ -111,7 +146,7 @@ footer {
 </head>
 <body>
 <header>
-  <img src="logo.png" alt="Artful Hair" class="logo">
+  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
   <nav>
     <a href="index.html">首頁</a>
     <a href="about.html">關於 Royce</a>
@@ -127,44 +162,272 @@ footer {
   </div>
 </header>
 <div class="container">
+  <!-- 繁體 -->
   <div class="lang-content active" data-lang="zh">
     <div class="card">
-      <div class="subtitle">AI HAIR ASSESSMENT</div>
-      <h2>AI髮型評估</h2>
-      <p>上傳正面相，AI幫你分析面型，推薦適合你嘅男士髮型，之後可以直接WhatsApp預約 Royce。</p>
-      <div class="upload-area">點擊上傳相片</div>
+      <div class="subtitle">HAIR ASSESSMENT</div>
+      <h2>AI 髮型評估</h2>
+      <div class="form-item">
+        <label>性別</label>
+        <select id="gender">
+          <option value="">請選擇</option>
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>面型</label>
+        <select id="face">
+          <option value="">請選擇</option>
+          <option value="oval">橢圓面</option>
+          <option value="round">圓面</option>
+          <option value="square">方面</option>
+          <option value="heart">心型面</option>
+          <option value="long">長面</option>
+          <option value="diamond">鑽石面</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>髮質</label>
+        <select id="hairType">
+          <option value="">請選擇</option>
+          <option value="fine">幼軟髮</option>
+          <option value="thick">粗硬髮</option>
+          <option value="curly">自然捲</option>
+          <option value="normal">中性髮</option>
+          <option value="thin">稀疏髮</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>上傳正面相片（方便分析）</label>
+        <input type="file" id="photoUpload" accept="image/*">
+        <img id="previewImg" alt="預覽圖">
+      </div>
+      <button class="btn-analyse" onclick="runAnalysis()">開始分析</button>
+      <div class="result-box" id="resultZh"></div>
     </div>
   </div>
+
+  <!-- 簡體 -->
   <div class="lang-content" data-lang="zhs">
     <div class="card">
-      <div class="subtitle">AI HAIR ASSESSMENT</div>
-      <h2>AI发型评估</h2>
-      <p>上传正面照片，AI帮你分析脸型，推荐适合你的男士发型，之后可以直接WhatsApp预约 Royce。</p>
-      <div class="upload-area">点击上传照片</div>
+      <div class="subtitle">HAIR ASSESSMENT</div>
+      <h2>AI 发型评估</h2>
+      <div class="form-item">
+        <label>性别</label>
+        <select id="genderCn">
+          <option value="">请选择</option>
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>脸型</label>
+        <select id="faceCn">
+          <option value="">请选择</option>
+          <option value="oval">椭圆脸</option>
+          <option value="round">圆脸</option>
+          <option value="square">方脸</option>
+          <option value="heart">心形脸</option>
+          <option value="long">长脸</option>
+          <option value="diamond">菱形脸</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>发质</label>
+        <select id="hairTypeCn">
+          <option value="">请选择</option>
+          <option value="fine">细软发</option>
+          <option value="thick">粗硬发</option>
+          <option value="curly">自然卷</option>
+          <option value="normal">中性发质</option>
+          <option value="thin">发量偏少</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>上传正面照片（方便分析）</label>
+        <input type="file" id="photoUploadCn" accept="image/*">
+        <img id="previewImgCn" alt="预览图">
+      </div>
+      <button class="btn-analyse" onclick="runAnalysisCn()">开始分析</button>
+      <div class="result-box" id="resultCn"></div>
     </div>
   </div>
+
+  <!-- English -->
   <div class="lang-content" data-lang="en">
     <div class="card">
-      <div class="subtitle">AI HAIR ASSESSMENT</div>
+      <div class="subtitle">HAIR ASSESSMENT</div>
       <h2>AI Hair Assessment</h2>
-      <p>Upload your front photo. AI analyses your face shape and suggests suitable men’s hairstyles. You can book Royce via WhatsApp afterwards.</p>
-      <div class="upload-area">Click to upload photo</div>
+      <div class="form-item">
+        <label>Gender</label>
+        <select id="genderEn">
+          <option value="">Select</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>Face Shape</label>
+        <select id="faceEn">
+          <option value="">Select</option>
+          <option value="oval">Oval</option>
+          <option value="round">Round</option>
+          <option value="square">Square</option>
+          <option value="heart">Heart</option>
+          <option value="long">Long</option>
+          <option value="diamond">Diamond</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>Hair Texture</label>
+        <select id="hairTypeEn">
+          <option value="">Select</option>
+          <option value="fine">Fine & Soft</option>
+          <option value="thick">Thick & Coarse</option>
+          <option value="curly">Naturally Curly</option>
+          <option value="normal">Normal</option>
+          <option value="thin">Thin / Low Density</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>Upload front photo for analysis</label>
+        <input type="file" id="photoUploadEn" accept="image/*">
+        <img id="previewImgEn" alt="Preview">
+      </div>
+      <button class="btn-analyse" onclick="runAnalysisEn()">Start Analysis</button>
+      <div class="result-box" id="resultEn"></div>
     </div>
   </div>
 </div>
 <footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
+
 <script>
-const buttons = document.querySelectorAll('.lang-btn');
+// 語言切換
+const btns = document.querySelectorAll('.lang-btn');
 const contents = document.querySelectorAll('.lang-content');
-buttons.forEach(btn=>{
-  btn.onclick=()=>{
-    const targetLang=btn.dataset.lang;
-    buttons.forEach(b=>b.classList.remove('active'));
-    contents.forEach(c=>c.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`.lang-content[data-lang="${targetLang}"]`).classList.add('active');
+btns.forEach(b=>{
+  b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const target = b.dataset.lang;
+    contents.forEach(c=>{
+      c.classList.toggle('active', c.dataset.lang === target);
+    })
   }
 })
+
+// 繁體相片預覽
+document.getElementById('photoUpload').onchange = function(e){
+  const preview = document.getElementById('previewImg');
+  preview.src = URL.createObjectURL(e.target.files[0]);
+  preview.style.display = "block";
+}
+// 簡體相片預覽
+document.getElementById('photoUploadCn').onchange = function(e){
+  const preview = document.getElementById('previewImgCn');
+  preview.src = URL.createObjectURL(e.target.files[0]);
+  preview.style.display = "block";
+}
+// English photo preview
+document.getElementById('photoUploadEn').onchange = function(e){
+  const preview = document.getElementById('previewImgEn');
+  preview.src = URL.createObjectURL(e.target.files[0]);
+  preview.style.display = "block";
+}
+
+// 繁體分析邏輯
+function runAnalysis(){
+  const g = document.getElementById('gender').value;
+  const f = document.getElementById('face').value;
+  const h = document.getElementById('hairType').value;
+  if(!g || !f || !h){
+    alert("請揀晒性別、面型同髮質！");
+    return;
+  }
+  let text = "";
+  if(g === "male"){
+    if(f==="round"){
+      text = "✅ 分析結果（男士｜圓面｜"+h+"）\n建議：漸變上層留長、側面收窄，拉長面型視覺；\n❌ 避免兩邊蓬鬆、齊瀏海；\n💡 適合服務：男士漸變剪髮、紋理造型\n💰 參考價錢：男士剪髮 HK$320起";
+    }else if(f==="square"){
+      text = "✅ 分析結果（男士｜方面｜"+h+"）\n建議：柔和層次、避免太硬直線漸變，軟化下顎線條；\n❌ 避免厚重齊瀏海；\n💡 適合服務：柔和漸變、紋理燙\n💰 參考價錢：剪髮 HK$320｜紋理燙 HK$980起";
+    }else if(f==="oval"){
+      text = "✅ 分析結果（男士｜橢圓面｜"+h+"）\n優勢：百搭面型，大部份男士髮型都適合；\n💡 推薦：經典漸變、紳士側分、短碎髮\n💰 參考價錢：剪髮 HK$320起";
+    }else if(f==="long"){
+      text = "✅ 分析結果（男士｜長面｜"+h+"）\n建議：增加兩邊厚度、瀏海修短，縮減面長感；\n❌ 避免頂部過高、全後梳；\n💡 適合：短漸變加瀏海造型\n💰 參考價錢：剪髮 HK$320起";
+    }else if(f==="heart"){
+      text = "✅ 分析結果（男士｜心型面｜"+h+"）\n建議：下頷位置增加髮量，平衡額頭寬闊；\n❌ 避免頂部太蓬；\n💡 適合：中短層次漸變\n💰 參考價錢：剪髮 HK$320起";
+    }else if(f==="diamond"){
+      text = "✅ 分析結果（男士｜鑽石面｜"+h+"）\n建議：兩側保留適當髮量，修飾顴骨；\n❌ 避免兩邊推太光；\n💡 適合：輕層次男士造型\n💰 參考價錢：剪髮 HK$320起";
+    }
+  }else{
+    text = "✅ 分析結果（女士｜"+f+"面｜"+h+"）\n💡 會按面型修飾輪廓，揀適合層次、瀏海；\n歡迎預約到店同Royce詳細溝通\n💰 剪髮 HK$380起";
+  }
+  document.getElementById('resultZh').innerText = text;
+  document.getElementById('resultZh').style.display = "block";
+}
+
+// 簡體
+function runAnalysisCn(){
+  const g = document.getElementById('genderCn').value;
+  const f = document.getElementById('faceCn').value;
+  const h = document.getElementById('hairTypeCn').value;
+  if(!g || !f || !h){
+    alert("请选择性别、脸型、发质！");
+    return;
+  }
+  let text = "";
+  if(g === "male"){
+    if(f==="round"){
+      text = "✅ 分析结果（男士｜圆脸｜"+h+"）\n建议：渐变顶部留长、两侧收窄，拉长脸部视觉；\n❌ 避免两侧蓬松、齐刘海；\n💡 适合项目：男士渐变剪裁、纹理造型\n💰 参考价格：男士剪发 HK$320起";
+    }else if(f==="square"){
+      text = "✅ 分析结果（男士｜方脸｜"+h+"）\n建议：柔和层次，避免生硬直线渐变，柔化下颌线条；\n❌ 避免厚重齐刘海；\n💡 适合项目：柔和渐变、纹理烫\n💰 参考价格：剪发 HK$320｜纹理烫 HK$980起";
+    }else if(f==="oval"){
+      text = "✅ 分析结果（男士｜椭圆脸｜"+h+"）\n优势：百搭脸型，大部分男士发型都适配；\n💡 推荐：经典渐变、绅士侧分、短碎发\n💰 参考价格：剪发 HK$320起";
+    }else if(f==="long"){
+      text = "✅ 分析结果（男士｜长脸｜"+h+"）\n建议：增加两侧厚度、搭配刘海，缩短脸长观感；\n❌ 避免顶部过高、全部向后梳；\n💡 适合：短渐变搭配刘海\n💰 参考价格：剪发 HK$320起";
+    }else if(f==="heart"){
+      text = "✅ 分析结果（男士｜心形脸｜"+h+"）\n建议：下巴位置增加发量，平衡宽额头；\n❌ 避免顶部太蓬松；\n💡 适合：中短层次渐变\n💰 参考价格：剪发 HK$320起";
+    }else if(f==="diamond"){
+      text = "✅ 分析结果（男士｜菱形脸｜"+h+"）\n建议：两侧保留适量头发修饰颧骨；\n❌ 避免两侧推太光；\n💡 适合：轻层次男士造型\n💰 参考价格：剪发 HK$320起";
+    }
+  }else{
+    text = "✅ 分析结果（女士｜"+f+"｜"+h+"）\n💡 会按脸型修饰轮廓，搭配合适层次与刘海；\n欢迎预约到店和Royce详细沟通\n💰 剪发 HK$380起";
+  }
+  document.getElementById('resultCn').innerText = text;
+  document.getElementById('resultCn').style.display = "block";
+}
+
+// English
+function runAnalysisEn(){
+  const g = document.getElementById('genderEn').value;
+  const f = document.getElementById('faceEn').value;
+  const h = document.getElementById('hairTypeEn').value;
+  if(!g || !f || !h){
+    alert("Please fill in gender, face shape and hair texture!");
+    return;
+  }
+  let text = "";
+  if(g === "male"){
+    if(f==="round"){
+      text = "✅ Result (Male | Round Face | "+h+")\nRecommendation: Longer top fade, slim sides to lengthen face visually.\n❌ Avoid bulky sides & straight fringe.\n💡 Service: Men fade cut, texture styling\n💰 Price from HK$320";
+    }else if(f==="square"){
+      text = "✅ Result (Male | Square Face | "+h+")\nRecommendation: Soft layers, avoid sharp hard fade to soften jawline.\n❌ Avoid heavy straight fringe.\n💡 Service: Soft fade, texture perm\n💰 Cut HK$320 | Perm from HK$980";
+    }else if(f==="oval"){
+      text = "✅ Result (Male | Oval Face | "+h+")\nRecommendation: Most hairstyles suit you. Classic fade, side part, textured crop.\n💰 Price from HK$320";
+    }else if(f==="long"){
+      text = "✅ Result (Male | Long Face | "+h+")\nRecommendation: Add volume on sides, fringe to shorten face.\n❌ Avoid high top & slick back.\n💡 Short fade with fringe\n💰 Price from HK$320";
+    }else if(f==="heart"){
+      text = "✅ Result (Male | Heart Face | "+h+")\nRecommendation: Add weight near jaw to balance wide forehead.\n❌ Avoid over-volume top.\n💡 Mid-length layered fade\n💰 Price from HK$320";
+    }else if(f==="diamond"){
+      text = "✅ Result (Male | Diamond Face | "+h+")\nRecommendation: Keep moderate hair on sides to soften cheekbones.\n❌ Avoid skin fade on both sides.\n💡 Light layered cut\n💰 Price from HK$320";
+    }
+  }else{
+    text = "✅ Result (Female | "+f+" | "+h+")\n💡 We will design layers and fringe to suit your face.\nBook consultation with Royce.\n💰 Cut from HK$380";
+  }
+  document.getElementById('resultEn').innerText = text;
+  document.getElementById('resultEn').style.display = "block";
+}
 </script>
 </body>
 </html>
