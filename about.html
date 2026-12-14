@@ -1,213 +1,58 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>關於 Royce | Artful Hair</title>
-<style>
-* {margin:0;padding:0;box-sizing:border-box;}
-body {
-  font-family:'Segoe UI',sans-serif;
-  background:#F0F4F7;
-  color:#4A5F73;
-  line-height:1.7;
-}
-:root {
-  --bg:#F0F4F7;
-  --card:#ffffff;
-  --line:#E1E8EE;
-  --soft-blue:#8FA3B7;
-  --text-dark:#4A5F73;
-  --accent-brown:#B89668;
-  --soft-green:#34B768;
-}
-header {
-  background:var(--card);
-  border-bottom:1px solid var(--line);
-  padding:16px 5%;
-  text-align:center;
-}
-.logo {
-  height:52px;
-  margin-bottom:12px;
-}
-nav {
-  display:flex;
-  gap:22px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-nav a {
-  color:var(--text-dark);
-  text-decoration:none;
-  font-size:15px;
-}
-nav a:hover {color:var(--accent-brown);}
-.lang-group {
-  display:flex;
-  gap:10px;
-  justify-content:center;
-}
-.lang-btn {
-  border:1px solid var(--soft-blue);
-  background:transparent;
-  color:var(--text-dark);
-  padding:7px 14px;
-  border-radius:99px;
-  font-size:14px;
-  cursor:pointer;
-}
-.lang-btn.active {
-  background:var(--text-dark);
-  color:white;
-  border-color:var(--text-dark);
-}
-.container {
-  max-width:660px;
-  margin:0 auto;
-  padding:40px 24px;
-}
-.lang-content {display:none;}
-.lang-content.active {display:block;}
-.card {
-  background:var(--card);
-  border-radius:28px;
-  padding:36px 30px;
-  box-shadow:0 12px 30px rgba(74,95,115,0.07);
-  margin-bottom:24px;
-}
-h2 {
-  font-size:30px;
-  color:var(--text-dark);
-  margin-bottom:20px;
-  text-align:center;
-}
-.qa-item {
-  border-bottom:1px solid var(--line);
-  padding:16px 0;
-}
-.qa-item:last-child {border-bottom:none;}
-.qa-q {
-  font-weight:bold;
-  color:var(--accent-brown);
-  margin-bottom:6px;
-}
-footer {
-  text-align:center;
-  padding:30px 5%;
-  font-size:13px;
-  color:#7F92A3;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於 Royce｜Royce Hair Design</title>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header>
-  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
-  <nav>
-    <a href="index.html">首頁</a>
-    <a href="about.html">關於 Royce</a>
-    <a href="service.html">服務</a>
-    <a href="gallery.html">作品</a>
-    <a href="ai.html">AI髮型評估</a>
-    <a href="booking.html">預約</a>
-  </nav>
-  <div class="lang-group">
-    <button class="lang-btn active" data-lang="zh">繁</button>
-    <button class="lang-btn" data-lang="zhs">简</button>
-    <button class="lang-btn" data-lang="en">EN</button>
-  </div>
-</header>
-<div class="container">
-<div class="lang-content active" data-lang="zh">
-  <div class="card">
-    <h2>關於 Royce</h2>
-    <p>Royce 專注男士髮型多年，主打乾淨漸變、紳士側分、低調染髮，風格偏向返工都適合、易打理嘅實用造型。重視同客人溝通，按面型、髮質、生活習慣去設計髮型。</p>
-    <br>
-    <h3>常見問題 Q&A</h3>
-    <div class="qa-item">
-      <div class="qa-q">Q：需要預約嗎？可唔可以walk in？</div>
-      <div>A：建議預約，walk in 需要視乎當日時間。</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：價錢係咪包洗吹？</div>
-      <div>A：剪髮套餐包含洗頭、剪髮、造型。</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：如果遲到點算？</div>
-      <div>A：遲到15分鐘以上有機會需要改期，建議提早到。</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：可以帶參考圖過去嗎？</div>
-      <div>A：歡迎帶參考圖，我會按你髮質同面型調整。</div>
-    </div>
-  </div>
-</div>
+  <header class="site-header">
+    <nav>
+      <a class="logo" href="index.html">ROYCE</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="about.html" class="active">關於</a>
+        <a href="services.html">服務</a>
+        <a href="gallery.html">作品</a>
+        <a href="ai-assessment.html">AI 髮型評估</a>
+        <a href="booking.html">預約</a>
+      </div>
+    </nav>
+  </header>
 
-<div class="lang-content" data-lang="zhs">
-  <div class="card">
-    <h2>关于 Royce</h2>
-    <p>Royce 专注男士发型多年，主打干净渐变、绅士侧分、低调染发，风格适合上班、好打理。重视沟通，根据脸型、发质、日常习惯设计发型。</p>
-    <br>
-    <h3>常见问题 Q&A</h3>
-    <div class="qa-item">
-      <div class="qa-q">Q：需要预约吗？可以直接到店吗？</div>
-      <div>A：建议预约，直接到店要看当日空位。</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：价格包含洗吹吗？</div>
-      <div>A：剪发套餐包含洗头、剪发、造型。</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：迟到怎么办？</div>
-      <div>A：迟到超过15分钟有可能需要改期，请尽量准时。</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：可以带参考图片吗？</div>
-      <div>A：欢迎带参考图，我会根据你的发质、脸型调整。</div>
-    </div>
-  </div>
-</div>
+  <main class="about-page">
+    <section class="about-intro">
+      <div class="royce-portrait">
+        <img src="assets/royce.jpg" alt="Royce">
+      </div>
 
-<div class="lang-content" data-lang="en">
-  <div class="card">
-    <h2>About Royce</h2>
-    <p>Royce is an experienced men’s hairstylist. Specialised in fade, gentleman side part and subtle colour. Practical, work-friendly & easy to maintain. Every style is tailored to your face shape, hair texture & lifestyle.</p>
-    <br>
-    <h3>Q&A</h3>
-    <div class="qa-item">
-      <div class="qa-q">Q：Do I need booking? Walk-in available?</div>
-      <div>A：Booking recommended. Walk-in subject to availability.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：Is wash & style included?</div>
-      <div>A：Men’s haircut package includes shampoo, cut & styling.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：What if I am late?</div>
-      <div>A：If you are over 15 mins late, your slot may be rescheduled.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q：Can I bring reference photos?</div>
-      <div>A：Yes, photos are welcome. I will adjust for your hair & face.</div>
-    </div>
-  </div>
-</div>
-</div>
-<footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
-<script>
-const btns = document.querySelectorAll('.lang-btn');
-const contents = document.querySelectorAll('.lang-content');
-btns.forEach(b=>{
-  b.onclick=()=>{
-    btns.forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    const target = b.dataset.lang;
-    contents.forEach(c=>{
-      c.classList.toggle('active', c.dataset.lang === target);
-    })
-  }
-})
-</script>
+      <h1>Royce｜23 年功力，做襟睇又易打理嘅髮型</h1>
+
+      <p>Royce 做髮型唔係一味追潮流，而係先睇清楚個客人本身：面型比例、頭骨、髮旋、髮質粗幼、有冇漂染受損，同埋平日自己點吹頭。好多時客人想要嘅唔係一張圖完全照抄，而係一個返到屋企洗完頭，都依然好睇、唔使花好多時間 set 嘅髮型。</p>
+
+      <p>有 23 年美髮實戰經驗，專注於兼具結構感與日常易打理度的個人化髮型設計。</p>
+
+      <ul class="timeline">
+        <li><strong>2009 年：</strong>赴英國沙宣（Vidal Sassoon）進修，奠定精準英式剪裁基礎。</li>
+        <li><strong>2013 年：</strong>前往澳洲工作，累積跨國髮質處理與造型經驗。</li>
+        <li><strong>近年持續：</strong>積極參與本地技術研討及日韓染燙交流，緊貼亞洲髮質護理與色調趨勢。</li>
+      </ul>
+
+      <p>由入行到而家，Royce 累積咗 23 年實戰經驗，曾赴英國沙宣（Vidal Sassoon）進修經典結構剪裁，亦多次參與日韓技術交流，並有海外工作經驗。呢段經歷令佢唔會只靠單一手法：歐美剪裁講求立體輪廓、骨位同精準結構，撐起頭型；日韓技術就擅長輕盈層次、柔和線條同自然空氣感。Royce 會將兩者融合，再按亞洲人嘅頭型、髮流同香港潮濕氣候調整。</p>
+
+      <p>佢嘅專業唔只體現喺剪髮。無論係洗剪造型、染髮、數碼電髮定直療，落手前都會先評估頭髮狀態同過往電染紀錄，再決定段落處理、軟化、溫度同顏色配方，避免硬套同一套做法。所以做出嚟嘅效果唔會只係「離開髮廊嗰一刻好睇」，而係經得起日常吹整，亦容易渡過頭髮留長嘅過渡期。</p>
+
+      <p>Royce 唔主張誇張改變，而係透過細緻調量、瀏海銜接同輪廓微調，令個髮型自然襯到客人。整個過程講清楚、做仔細，唔會為咗快速完成而省略溝通。對佢嚟講，一個好髮型唔係人人一樣，而係客人自己覺得順眼、舒服，而且下次洗完頭都唔會打回原形。</p>
+
+      <p>從頭型比例分析、髮質評估到細節調整，堅持以專業判斷與耐心溝通，為每位客人打造耐看、好整理的專屬造型。</p>
+
+      <p>星期一至六透過 WhatsApp 預約燙髮或染髮，全單可享 30% off。如果你都想搵一個肯先了解你、再為你度身設計髮型嘅髮型師，歡迎直接 WhatsApp 預約，先做簡單評估。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Royce Hair Design</p>
+  </footer>
 </body>
 </html>
