@@ -4,7 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>關於 Royce｜Royce Hair Design</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", sans-serif;
+      color: #2f3a45;
+      background: #f5f7f9;
+      line-height: 1.75;
+    }
+
+    .site-header {
+      background: #607486;
+      color: #fff;
+      padding: 16px 20px;
+    }
+
+    nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      color: #eef3f7;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    .about-intro {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .royce-portrait {
+      width: 180px;
+      margin: 0 auto 24px;
+    }
+
+    .royce-portrait img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    h1 {
+      color: #42566a;
+      font-size: 26px;
+      line-height: 1.4;
+      margin-top: 0;
+    }
+
+    .timeline {
+      padding-left: 22px;
+      margin: 20px 0;
+    }
+
+    .promo {
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: #eef3f7;
+      border-left: 4px solid #607486;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #6c7a86;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .about-intro {
+        padding: 22px;
+      }
+
+      .royce-portrait {
+        width: 140px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -24,7 +142,7 @@
   <main class="about-page">
     <section class="about-intro">
       <div class="royce-portrait">
-        <img src="assets/royce.jpg" alt="Royce">
+        <img src="royce.jpeg.JPG" alt="Royce">
       </div>
 
       <h1>Royce｜23 年功力，做襟睇又易打理嘅髮型</h1>
@@ -47,7 +165,7 @@
 
       <p>從頭型比例分析、髮質評估到細節調整，堅持以專業判斷與耐心溝通，為每位客人打造耐看、好整理的專屬造型。</p>
 
-      <p>星期一至六透過 WhatsApp 預約燙髮或染髮，全單可享 30% off。如果你都想搵一個肯先了解你、再為你度身設計髮型嘅髮型師，歡迎直接 WhatsApp 預約，先做簡單評估。</p>
+      <p class="promo">星期一至六透過 WhatsApp 預約燙髮或染髮，全單可享 30% off。</p>
     </section>
   </main>
 
