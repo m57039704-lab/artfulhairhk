@@ -1,63 +1,83 @@
-<!doctype html>
-<html lang="zh-HK">
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Royce｜Artful Hair</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="index.html">
-        <img src="logo.jpg" alt="Artful Hair Logo">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Artful Hair" class="logo">
         <span>Artful Hair</span>
       </a>
-
-      <nav>
-        <ul>
-          <li><a href="index.html">首頁</a></li>
-          <li><a class="active" href="about.html">Royce</a></li>
-          <li><a href="service.html">服務</a></li>
-          <li><a href="gallery.html">作品</a></li>
-          <li><a href="ai.html">AI 評估</a></li>
-          <li><a href="booking.html">預約</a></li>
-        </ul>
+      <nav class="main-nav">
+        <a href="index.html">首頁</a>
+        <a href="about.html" class="active">Royce</a>
+        <a href="service.html">服務</a>
+        <a href="gallery.html">作品</a>
+        <a href="ai.html">AI 評估</a>
+        <a href="booking.html">預約</a>
       </nav>
-
-      <div class="lang">
-        <button class="on" type="button">繁</button>
-        <button type="button">简</button>
-        <button type="button">EN</button>
+      <div class="lang-switch">
+        <button class="lang-btn active">繁</button>
+        <button class="lang-btn">简</button>
+        <button class="lang-btn">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="content-card">
-      <h1>Royce</h1>
-
-      <div class="photo-set">
-        <figure class="photo-card">
-          <img src="royce.JPG" alt="Royce">
-          <figcaption>Royce</figcaption>
-        </figure>
+  <main class="page-wrap">
+    <section class="about-section">
+      <div class="about-photo-wrap">
+        <img
+          id="royce-photo"
+          src="7d12cd60-beec-4f6e-bf1a-a09661cb8693.jpeg"
+          alt="Royce"
+        >
+        <div id="royce-placeholder" class="royce-placeholder">
+          Royce 照片準備中
+        </div>
       </div>
 
-      <p>有 23 年美髮實戰經驗，專注於兼具結構感與日常易打理度的個人化髮型設計。</p>
+      <div class="about-text">
+        <h1>Royce</h1>
+        <p class="lead">
+          有 23 年美髮實戰經驗，專注於兼具結構感與日常易打理度的個人化髮型設計。
+        </p>
 
-      <ul>
-        <li>2009 年：赴英國沙宣（Vidal Sassoon）進修，奠定精準英式剪裁基礎</li>
-        <li>2013 年：前往澳洲工作，累積跨國髮質處理與造型經驗</li>
-        <li>近年持續：積極參與本地技術研討及日韓染燙交流，緊貼亞洲髮質護理與色調趨勢</li>
-      </ul>
+        <ul class="timeline">
+          <li>
+            <strong>2009 年</strong>：赴英國沙宣（Vidal Sassoon）進修，奠定精準英式剪裁基礎。
+          </li>
+          <li>
+            <strong>2013 年</strong>：前往澳洲工作，累積跨國髮質處理與造型經驗。
+          </li>
+          <li>
+            <strong>近年持續</strong>：積極參與本地技術研討及日韓染燙交流，緊貼亞洲髮質護理與色調趨勢。
+          </li>
+        </ul>
 
-      <p>從頭型比例分析、髮質評估到細節調整，堅持以專業判斷與耐心溝通，為每位客人打造耐看、好整理的專屬造型。</p>
-
-      <a class="btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">預約 Royce</a>
+        <p>
+          從頭型比例分析、髮質評估到細節調整，堅持以專業判斷與耐心溝通，為每位客人打造耐看、好整理的專屬造型。
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer>Artful Hair｜中環區</footer>
+  <footer class="site-footer">
+    <p>© Artful Hair Hong Kong</p>
+  </footer>
+
+  <script>
+    const photo = document.getElementById('royce-photo');
+    const placeholder = document.getElementById('royce-placeholder');
+    photo.addEventListener('error', () => {
+      photo.style.display = 'none';
+      placeholder.style.display = 'flex';
+    });
+  </script>
 </body>
 </html>
