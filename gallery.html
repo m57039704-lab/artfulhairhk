@@ -7,70 +7,57 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="nav">
-    <a class="brand" href="index.html"><img src="logo.jpg" alt="Artful Hair logo">Artful Hair</a>
-    <nav><ul>
-      <li><a href="index.html">首頁</a></li>
-      <li><a href="about.html">關於 Royce</a></li>
-      <li><a href="service.html">服務與收費</a></li>
-      <li><a class="active" href="gallery.html">作品相簿</a></li>
-      <li><a href="ai.html">AI 評估</a></li>
-      <li><a href="booking.html">預約</a></li>
-    </ul></nav>
-    <div class="lang"><button class="on">繁</button><button>简</button><button>EN</button></div>
-  </div>
-</header>
+<header><div class="nav">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="Artful Hair logo">Artful Hair</a>
+<nav><ul>
+<li><a href="index.html">首頁</a></li>
+<li><a href="about.html">關於 Royce</a></li>
+<li><a href="service.html">服務與收費</a></li>
+<li><a class="active" href="gallery.html">作品相簿</a></li>
+<li><a href="ai.html">AI 評估</a></li>
+<li><a href="booking.html">預約</a></li>
+</ul></nav>
+<div class="lang"><button class="on">繁</button><button>简</button><button>EN</button></div>
+</div></header>
 
 <main class="wrap">
-  <h1>作品相簿</h1>
-  <div class="filters">
-    <button class="on" onclick="filter('all',this)">全部</button>
-    <button onclick="filter('cut',this)">剪髮</button>
-    <button onclick="filter('color',this)">染髮</button>
-    <button onclick="filter('perm',this)">電髮</button>
-  </div>
+<h1>作品相簿</h1>
+<div class="filters">
+<button class="on" onclick="filter('all',this)">全部</button>
+<button onclick="filter('cut',this)">剪髮</button>
+<button onclick="filter('color',this)">染髮</button>
+<button onclick="filter('perm',this)">電髮</button>
+</div>
+<div class="gallery" id="gallery">
+<div class="shot" data-cat="cut"><img src="IMG_0215.jpg" alt="男士短髮"><p>男士短髮</p></div>
+<div class="shot" data-cat="cut"><img src="IMG_0216.jpg" alt="短髮層次"><p>短髮層次</p></div>
+<div class="shot" data-cat="cut"><img src="IMG_0217.jpg" alt="長直髮輪廓"><p>長直髮輪廓</p></div>
+<div class="shot" data-cat="cut"><img src="IMG_0220.jpg" alt="中長髮層次"><p>中長髮層次</p></div>
+<div class="shot" data-cat="cut"><img src="IMG_0223.jpg" alt="男士短髮"><p>男士短髮</p></div>
 
-  <div class="gallery" id="gallery">
-    <div class="shot" data-cat="cut"><img src="IMG_0215.jpg" alt="剪髮"><p>男士短髮</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0216.jpg" alt="剪髮"><p>短髮層次</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0217.jpg" alt="剪髮"><p>中長髮剪裁</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0220.jpg" alt="剪髮"><p>柔和層次</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0221.jpg" alt="剪髮"><p>男士造型</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0223.jpg" alt="剪髮"><p>男士短髮</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0562.jpg" alt="剪髮"><p>短髮剪髮｜輕盈層次</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0563.jpg" alt="剪髮"><p>中髮剪髮｜柔和線條</p></div>
-    <div class="shot" data-cat="cut"><img src="IMG_0564.jpg" alt="剪髮"><p>長髮輪廓</p></div>
+<div class="shot" data-cat="color"><img src="2359112F-29C8-46CB-B4F8-C6FEEEE38422.PNG" alt="染髮中髮"><p>染髮・中髮</p></div>
+<div class="shot" data-cat="color"><img src="IMG_0556.jpg" alt="柔和髮色"><p>柔和髮色</p></div>
+<div class="shot" data-cat="color"><img src="IMG_0566.jpg" alt="透明感髮色"><p>透明感髮色</p></div>
+<div class="shot" data-cat="color"><img src="IMG_0567.jpg" alt="細緻挑染感"><p>細緻挑染感</p></div>
+<div class="shot" data-cat="color"><img src="IMG_0568.jpg" alt="短髮髮色"><p>短髮髮色</p></div>
+<div class="shot" data-cat="color"><img src="IMG_0571.jpg" alt="霧感長直"><p>霧感長直</p></div>
+<div class="shot" data-cat="color"><img src="IMG_0572.jpg" alt="柔和霧色"><p>柔和霧色</p></div>
 
-    <div class="shot" data-cat="color"><img src="2359112F-29C8-46CB-B4F8-E38422.jpg" alt="染髮"><p>柔和染髮</p></div>
-    <div class="shot" data-cat="color"><img src="IMG_0556.jpg" alt="染髮"><p>奶茶色調</p></div>
-    <div class="shot" data-cat="color"><img src="IMG_0566.jpg" alt="染髮"><p>層次染髮</p></div>
-    <div class="shot" data-cat="color"><img src="IMG_0567.jpg" alt="染髮"><p>自然挑染感</p></div>
-    <div class="shot" data-cat="color"><img src="IMG_0568.jpg" alt="染髮"><p>短髮染髮｜粉紫漸變</p></div>
-    <div class="shot" data-cat="color"><img src="IMG_0571.jpg" alt="染髮"><p>霧感長直</p></div>
-    <div class="shot" data-cat="color"><img src="IMG_0572.jpg" alt="染髮"><p>柔和霧色</p></div>
-
-    <div class="shot" data-cat="perm"><img src="IMG_0218.jpg" alt="電髮"><p>深色大卷</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0222.jpg" alt="電髮"><p>男士電髮</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0560.jpg" alt="電髮"><p>長髮大波浪</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0576.jpg" alt="電髮"><p>短髮電髮｜日式空氣卷</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0577.jpg" alt="電髮"><p>中髮電髮｜柔和 S 卷</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0578.jpg" alt="電髮"><p>奶茶大波浪</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0579.jpg" alt="電髮"><p>電髮作品</p></div>
-    <div class="shot" data-cat="perm"><img src="IMG_0582.jpg" alt="電髮"><p>電髮作品</p></div>
-  </div>
-  <p class="note">部分新加入圖片先作中性展示，之後可再按真實作品微調標題。</p>
+<div class="shot" data-cat="perm"><img src="IMG_0218.jpg" alt="深色大波浪"><p>深色大波浪</p></div>
+<div class="shot" data-cat="perm"><img src="IMG_0222.jpg" alt="男士電髮"><p>男士電髮</p></div>
+<div class="shot" data-cat="perm"><img src="IMG_0560.jpg" alt="長髮波浪"><p>長髮波浪</p></div>
+<div class="shot" data-cat="perm"><img src="IMG_0576.jpg" alt="空氣感電髮"><p>空氣感電髮</p></div>
+<div class="shot" data-cat="perm"><img src="IMG_0577.jpg" alt="柔和 S 卷"><p>柔和 S 卷</p></div>
+<div class="shot" data-cat="perm"><img src="IMG_0578.jpg" alt="大波浪"><p>大波浪</p></div>
+</div>
 </main>
 
 <footer><div class="footer-inner">Artful Hair｜中環區｜11:00–20:00</div></footer>
 <script>
 function filter(c,b){
-  document.querySelectorAll('.shot').forEach(s=>{
-    s.style.display=(c==='all'||s.dataset.cat===c)?'block':'none';
-  });
-  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');
+document.querySelectorAll('.shot').forEach(s=>s.style.display=(c==='all'||s.dataset.cat===c)?'block':'none');
+document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');
 }
 </script>
-</body>
-</html> 
+</body></html>
