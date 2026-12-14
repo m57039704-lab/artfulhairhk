@@ -7,55 +7,43 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="nav">
-    <a class="brand" href="index.html"><img src="logo.jpg" alt="Artful Hair logo">Artful Hair</a>
-    <nav><ul>
-      <li><a href="index.html">首頁</a></li>
-      <li><a href="about.html">關於 Royce</a></li>
-      <li><a href="service.html">服務與收費</a></li>
-      <li><a href="gallery.html">作品相簿</a></li>
-      <li><a class="active" href="ai.html">AI 評估</a></li>
-      <li><a href="booking.html">預約</a></li>
-    </ul></nav>
-    <div class="lang"><button class="on">繁</button><button>简</button><button>EN</button></div>
-  </div>
-</header>
+<header><div class="nav">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="Artful Hair logo">Artful Hair</a>
+<nav><ul>
+<li><a href="index.html">首頁</a></li>
+<li><a href="about.html">關於 Royce</a></li>
+<li><a href="service.html">服務與收費</a></li>
+<li><a href="gallery.html">作品相簿</a></li>
+<li><a class="active" href="ai.html">AI 評估</a></li>
+<li><a href="booking.html">預約</a></li>
+</ul></nav>
+<div class="lang"><button class="on">繁</button><button>简</button><button>EN</button></div>
+</div></header>
 
 <main class="wrap">
-  <h1>AI 髮型評估</h1>
-  <p class="note">純靜態網站使用規則式建議，不是真實影像識別。結果只供參考，最終髮型、收費及處理方式由 Royce 確認。</p>
-
-  <form id="aiForm">
-    <label>姓名<input required></label>
-    <label>聯絡電話<input type="tel" required></label>
-    <label>性別
-      <select><option>女士</option><option>男士</option></select>
-    </label>
-    <label>現在頭髮長度
-      <select id="length"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
-    </label>
-    <label>想做的服務
-      <select id="service"><option>剪髮</option><option>染髮</option><option>電髮</option></select>
-    </label>
-    <label>上傳正面相片
-      <input type="file" accept="image/*">
-    </label>
-    <button class="btn" type="submit">開始 AI 評估</button>
-  </form>
-  <div id="result" class="card" style="margin-top:22px;display:none"></div>
+<h1>AI 髮型評估</h1>
+<p class="note">目前係規則式建議，唔係真正影像識別；最終髮型、收費及處理方式由 Royce 透過 WhatsApp 確認。</p>
+<form id="aiForm">
+<label>姓名<input required></label>
+<label>聯絡電話<input type="tel" required></label>
+<label>性別<select><option>女士</option><option>男士</option></select></label>
+<label>現在頭髮長度<select id="length"><option>S｜耳上</option><option>M｜耳下至肩上</option><option>L｜肩下至胸上</option><option>XL｜胸下</option></select></label>
+<label>想做的服務<select id="service"><option>剪髮</option><option>染髮</option><option>數碼電髮／直療</option></select></label>
+<label>上傳正面相片<input type="file" accept="image/*"></label>
+<button class="btn" type="submit">開始 AI 評估</button>
+</form>
+<div id="result" class="card" style="margin-top:22px;display:none"></div>
 </main>
 
 <footer><div class="footer-inner">Artful Hair｜中環區｜11:00–20:00</div></footer>
 <script>
 document.getElementById('aiForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const l=document.getElementById('length').value;
-  const s=document.getElementById('service').value;
-  const box=document.getElementById('result');
-  box.style.display='block';
-  box.innerHTML='<h2>初步建議</h2><p>以 '+l+' 長度及「'+s+'」方向，可先考慮保留主要長度，再按頭型加入層次或調整輪廓。</p><p>建議攜帶參考相到店，由 Royce 按髮量、髮旋及受損程度作實際評估。</p><a class="btn" href="https://wa.me/85296374739" target="_blank">WhatsApp 向 Royce 確認</a>';
+e.preventDefault();
+const l=document.getElementById('length').value;
+const s=document.getElementById('service').value;
+const box=document.getElementById('result');
+box.style.display='block';
+box.innerHTML='<h2>初步建議</h2><p>以 '+l+' 長度及「'+s+'」方向，可先保留主要長度，再按頭型加入層次或調整輪廓。</p><p>建議攜帶參考相到店，由 Royce 按髮量、髮旋及受損程度作實際評估。</p><a class="btn" href="https://wa.me/85296374739" target="_blank">WhatsApp 向 Royce 確認</a>';
 });
 </script>
-</body>
-</html> 
+</body></html>
