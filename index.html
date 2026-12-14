@@ -3,233 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Artful Hair | Royce 男士髮型師</title>
+<title>Artful Hair｜Royce</title>
 <style>
-* {margin:0;padding:0;box-sizing:border-box;}
-body {
-  font-family:'Segoe UI',sans-serif;
-  background:#F0F4F7;
-  color:#4A5F73;
-  line-height:1.7;
-}
-:root {
-  --bg:#F0F4F7;
-  --card:#ffffff;
-  --line:#E1E8EE;
-  --soft-blue:#8FA3B7;
-  --text-dark:#4A5F73;
-  --accent-brown:#B89668;
-  --soft-green:#34B768;
-}
-header {
-  background:var(--card);
-  border-bottom:1px solid var(--line);
-  padding:16px 5%;
-  text-align:center;
-}
-.logo {
-  height:52px;
-  margin-bottom:12px;
-}
-nav {
-  display:flex;
-  gap:22px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-nav a {
-  color:var(--text-dark);
-  text-decoration:none;
-  font-size:15px;
-}
-nav a:hover {color:var(--accent-brown);}
-.lang-group {
-  display:flex;
-  gap:10px;
-  justify-content:center;
-}
-.lang-btn {
-  border:1px solid var(--soft-blue);
-  background:transparent;
-  color:var(--text-dark);
-  padding:7px 14px;
-  border-radius:99px;
-  font-size:14px;
-  cursor:pointer;
-}
-.lang-btn.active {
-  background:var(--text-dark);
-  color:white;
-  border-color:var(--text-dark);
-}
-.container {
-  max-width:660px;
-  margin:0 auto;
-  padding:40px 24px;
-}
-.lang-content {display:none;}
-.lang-content.active {display:block;}
-.hero-card {
-  background:var(--card);
-  border-radius:28px;
-  padding:36px 30px;
-  box-shadow:0 12px 30px rgba(74,95,115,0.07);
-  margin-bottom:24px;
-  text-align:center;
-}
-.hero-desc {
-  font-size:18px;
-  margin-bottom:28px;
-  color:#62788C;
-}
-.btn-outline {
-  display:block;
-  width:100%;
-  max-width:420px;
-  margin:14px auto;
-  padding:15px;
-  border:1px solid var(--soft-blue);
-  color:var(--text-dark);
-  text-decoration:none;
-  border-radius:999px;
-  font-size:17px;
-}
-.btn-fill {
-  display:block;
-  width:100%;
-  max-width:420px;
-  margin:14px auto;
-  padding:16px;
-  background:var(--soft-green);
-  color:white;
-  text-decoration:none;
-  border-radius:999px;
-  font-size:17px;
-  box-shadow:0 10px 24px rgba(52,183,104,0.22);
-}
-.card-grid a {
-  display:block;
-  background:var(--card);
-  border-radius:24px;
-  padding:28px 20px;
-  text-align:center;
-  text-decoration:none;
-  margin-bottom:16px;
-  box-shadow:0 8px 20px rgba(74,95,115,0.05);
-}
-.card-grid h3 {
-  color:var(--accent-brown);
-  font-size:28px;
-  margin-bottom:6px;
-}
-.card-grid p {
-  color:#62788C;
-}
-footer {
-  text-align:center;
-  padding:30px 5%;
-  font-size:13px;
-  color:#7F92A3;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;background:#eef2f5;color:#263442;line-height:1.7}
+header{background:#34495e;color:#fff;padding:18px 22px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;color:#34495e;font-family:Georgia,serif;font-size:12px;text-align:center;line-height:1.1}
+.brand-name{font-size:26px;font-weight:700}
+.lang{display:flex;gap:10px}
+.lang span{width:54px;height:54px;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.lang .on{background:#c9ad78;border-color:#c9ad78}
+nav{max-width:1100px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:34px}
+nav a{color:#e8edf2;text-decoration:none;font-size:18px}
+nav a.active{color:#fff;font-weight:700}
+.hero{min-height:620px;background:linear-gradient(rgba(52,73,94,.72),rgba(52,73,94,.82)),#607486;display:flex;align-items:center;padding:60px 24px}
+.hero-inner{max-width:1000px;margin:0 auto;color:#fff}
+.hero h1{font-size:52px;line-height:1.25;margin-bottom:28px}
+.hero p{font-size:22px;max-width:900px;margin-bottom:42px;color:#f3f6f8}
+.btns{display:flex;flex-wrap:wrap;gap:24px}
+.btn{padding:22px 38px;border-radius:42px;font-size:21px;text-decoration:none;font-weight:700}
+.gold{background:#c9ad78;color:#fff}
+.outline{border:2px solid #fff;color:#fff}
+@media(max-width:700px){
+.top{align-items:flex-start}
+.brand-name{font-size:21px}
+.logo{width:46px;height:46px}
+.lang span{width:44px;height:44px;font-size:14px}
+nav{gap:18px;row-gap:12px}
+nav a{font-size:16px}
+.hero{min-height:520px;padding:42px 20px}
+.hero h1{font-size:34px}
+.hero p{font-size:17px}
+.btns{flex-direction:column}
+.btn{text-align:center;padding:18px 26px;font-size:18px}
 }
 </style>
 </head>
 <body>
 <header>
-  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">Artful<br>Hair</div>
+      <div class="brand-name">Artful Hair</div>
+    </div>
+    <div class="lang">
+      <span class="on">繁</span>
+      <span>简</span>
+      <span>EN</span>
+    </div>
+  </div>
   <nav>
-    <a href="index.html">首頁</a>
-    <a href="about.html">關於 Royce</a>
+    <a href="index.html" class="active">首頁</a>
+    <a href="about.html">Royce</a>
     <a href="service.html">服務</a>
     <a href="gallery.html">作品</a>
-    <a href="ai.html">AI髮型評估</a>
+    <a href="ai.html">AI 評估</a>
     <a href="booking.html">預約</a>
   </nav>
-  <div class="lang-group">
-    <button class="lang-btn active" data-lang="zh">繁</button>
-    <button class="lang-btn" data-lang="zhs">简</button>
-    <button class="lang-btn" data-lang="en">EN</button>
-  </div>
 </header>
-<div class="container">
-  <div class="lang-content active" data-lang="zh">
-    <div class="hero-card">
-      <p class="hero-desc">Royce 專注男士剪髮、漸變、紳士造型同低調染髮，打造適合香港日常、易打理嘅髮型。</p>
-      <a href="ai.html" class="btn-outline">試下 AI 髮型評估</a>
-      <a href="booking.html" class="btn-fill">WhatsApp 直接預約 Royce</a>
-    </div>
-    <div class="card-grid">
-      <a href="service.html">
-        <h3>男士剪髮</h3>
-        <p>乾淨線條，日常好打理</p>
-      </a>
-      <a href="service.html">
-        <h3>漸變造型</h3>
-        <p>低調利落，返工適合</p>
-      </a>
-      <a href="booking.html">
-        <h3>WhatsApp 預約</h3>
-        <p>直接聯絡 Royce 確認時間</p>
-      </a>
+<section class="hero">
+  <div class="hero-inner">
+    <h1>剪髮・染髮・電髮｜自然<br>易打理的髮型</h1>
+    <p>Royce 擁有 23 年實戰經驗，融合歐美結構剪裁同日韓輕盈線條，按頭型、髮質、髮旋同日常吹整習慣設計。</p>
+    <div class="btns">
+      <a class="btn gold" href="https://wa.me/852XXXXXXXX" target="_blank">WhatsApp 立即預約</a>
+      <a class="btn outline" href="ai.html">試下 AI 髮型評估</a>
     </div>
   </div>
-  <div class="lang-content" data-lang="zhs">
-    <div class="hero-card">
-      <p class="hero-desc">Royce 专注男士剪发、渐变、绅士造型与低调染发，打造适合香港日常、好打理的发型。</p>
-      <a href="ai.html" class="btn-outline">试试 AI 发型评估</a>
-      <a href="booking.html" class="btn-fill">WhatsApp 直接预约 Royce</a>
-    </div>
-    <div class="card-grid">
-      <a href="service.html">
-        <h3>男士剪发</h3>
-        <p>干净线条，日常好打理</p>
-      </a>
-      <a href="service.html">
-        <h3>渐变造型</h3>
-        <p>低调利落，适合上班</p>
-      </a>
-      <a href="booking.html">
-        <h3>WhatsApp 预约</h3>
-        <p>直接联系 Royce 确认时间</p>
-      </a>
-    </div>
-  </div>
-  <div class="lang-content" data-lang="en">
-    <div class="hero-card">
-      <p class="hero-desc">Royce specialises in men’s haircut, fade, gentleman style & subtle colour. Easy to maintain for daily life in HK.</p>
-      <a href="ai.html" class="btn-outline">Try AI Hair Assessment</a>
-      <a href="booking.html" class="btn-fill">Book Royce via WhatsApp</a>
-    </div>
-    <div class="card-grid">
-      <a href="service.html">
-        <h3>Men’s Haircut</h3>
-        <p>Clean cut, easy styling</p>
-      </a>
-      <a href="service.html">
-        <h3>Fade Style</h3>
-        <p>Neat & professional for work</p>
-      </a>
-      <a href="booking.html">
-        <h3>WhatsApp Booking</h3>
-        <p>Confirm time directly with Royce</p>
-      </a>
-    </div>
-  </div>
-</div>
-<footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
-<script>
-const btns = document.querySelectorAll('.lang-btn');
-const contents = document.querySelectorAll('.lang-content');
-btns.forEach(b=>{
-  b.onclick=()=>{
-    btns.forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    const target = b.dataset.lang;
-    contents.forEach(c=>{
-      c.classList.toggle('active', c.dataset.lang === target);
-    })
-  }
-})
-</script>
+</section>
 </body>
-</html> 
+</html>
