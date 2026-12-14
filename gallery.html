@@ -1,70 +1,130 @@
-<!doctype html>
-<html lang="zh-HK">
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>作品｜Artful Hair</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="index.html">
-        <img src="logo.jpg" alt="Artful Hair Logo">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Artful Hair" class="logo">
         <span>Artful Hair</span>
       </a>
 
-      <nav>
-        <ul>
-          <li><a href="index.html">首頁</a></li>
-          <li><a href="about.html">Royce</a></li>
-          <li><a href="service.html">服務</a></li>
-          <li><a class="active" href="gallery.html">作品</a></li>
-          <li><a href="ai.html">AI 評估</a></li>
-          <li><a href="booking.html">預約</a></li>
-        </ul>
+      <nav class="main-nav">
+        <a href="index.html">首頁</a>
+        <a href="about.html">Royce</a>
+        <a href="service.html">服務</a>
+        <a href="gallery.html" class="active">作品</a>
+        <a href="ai.html">AI 評估</a>
+        <a href="booking.html">預約</a>
       </nav>
 
-      <div class="lang">
-        <button class="on" type="button">繁</button>
-        <button type="button">简</button>
-        <button type="button">EN</button>
+      <div class="lang-switch">
+        <button class="lang-btn active">繁</button>
+        <button class="lang-btn">简</button>
+        <button class="lang-btn">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <h1>作品</h1>
-    <p class="page-intro">剪髮、染髮同電髮作品。</p>
+  <main class="page-wrap">
+    <section class="gallery-section">
+      <h1>作品</h1>
+      <p class="page-subtitle">剪髮、染髮同電髮作品。</p>
 
-    <section class="service-block">
-      <h2>剪髮</h2>
-      <div class="photo-set">
-        <figure class="photo-card"><img src="IMG_0562.jpg" alt="短髮剪髮"><figcaption>短髮</figcaption></figure>
-        <figure class="photo-card"><img src="IMG_0563.jpg" alt="中髮剪髮"><figcaption>中髮</figcaption></figure>
-        <figure class="photo-card"><img src="IMG_0564.jpg" alt="長髮剪髮"><figcaption>長髮</figcaption></figure>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="cut">剪髮</button>
+        <button class="filter-btn" data-filter="color">染髮</button>
+        <button class="filter-btn" data-filter="perm">電髮</button>
       </div>
-    </section>
 
-    <section class="service-block">
-      <h2>染髮</h2>
-      <div class="photo-set">
-        <figure class="photo-card"><img src="IMG_0568.jpg" alt="短髮染髮"><figcaption>短髮</figcaption></figure>
-        <figure class="photo-card"><img src="IMG_0569.jpg" alt="中髮染髮"><figcaption>中髮</figcaption></figure>
-        <figure class="photo-card"><img src="IMG_0577.jpg" alt="長髮染髮"><figcaption>長髮</figcaption></figure>
-      </div>
-    </section>
+      <div class="gallery-grid">
+        <!-- 剪髮 -->
+        <div class="gallery-item" data-category="cut">
+          <img src="IMG_0562.jpg" alt="剪髮作品">
+        </div>
+        <div class="gallery-item" data-category="cut">
+          <img src="IMG_0563.jpg" alt="剪髮作品">
+        </div>
+        <div class="gallery-item" data-category="cut">
+          <img src="IMG_0564.jpg" alt="剪髮作品">
+        </div>
+        <div class="gallery-item" data-category="cut">
+          <img src="IMG_0215.jpg" alt="男士短髮、漸層側邊">
+        </div>
+        <div class="gallery-item" data-category="cut">
+          <img src="IMG_0221.jpg" alt="男士中長層次剪髮">
+        </div>
+        <div class="gallery-item" data-category="cut">
+          <img src="IMG_0216.jpg" alt="女生短髮波波頭、層次剪">
+        </div>
 
-    <section class="service-block">
-      <h2>電髮</h2>
-      <div class="photo-set">
-        <figure class="photo-card"><img src="IMG_0576.jpg" alt="短髮電髮"><figcaption>短髮</figcaption></figure>
-        <figure class="photo-card"><img src="IMG_0572.jpg" alt="中髮電髮"><figcaption>中髮</figcaption></figure>
-        <figure class="photo-card"><img src="IMG_0578.jpg" alt="長髮電髮"><figcaption>長髮</figcaption></figure>
+        <!-- 染髮 -->
+        <div class="gallery-item" data-category="color">
+          <img src="IMG_0568.jpg" alt="染髮作品">
+        </div>
+        <div class="gallery-item" data-category="color">
+          <img src="IMG_0569.jpg" alt="染髮作品">
+        </div>
+        <div class="gallery-item" data-category="color">
+          <img src="IMG_0577.jpg" alt="染髮作品">
+        </div>
+        <div class="gallery-item" data-category="color">
+          <img src="IMG_0567.jpg" alt="長髮 Balayage、淺挑染">
+        </div>
+        <div class="gallery-item" data-category="color">
+          <img src="IMG_0571.jpg" alt="霧灰紫、全頭淺色調">
+        </div>
+
+        <!-- 電髮 -->
+        <div class="gallery-item" data-category="perm">
+          <img src="IMG_0576.jpg" alt="電髮作品">
+        </div>
+        <div class="gallery-item" data-category="perm">
+          <img src="IMG_0572.jpg" alt="電髮作品">
+        </div>
+        <div class="gallery-item" data-category="perm">
+          <img src="IMG_0578.jpg" alt="電髮作品">
+        </div>
+        <div class="gallery-item" data-category="perm">
+          <img src="IMG_0222.jpg" alt="男士短捲髮">
+        </div>
+        <div class="gallery-item" data-category="perm">
+          <img src="IMG_0218.jpg" alt="長髮大波浪">
+        </div>
+        <div class="gallery-item" data-category="perm">
+          <img src="IMG_0223.jpg" alt="男士蓬鬆燙髮">
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>Artful Hair｜中環區</footer>
+  <footer class="site-footer">
+    <p>© Artful Hair Hong Kong</p>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.dataset.filter;
+
+        galleryItems.forEach(item => {
+          const show = filter === 'all' || item.dataset.category === filter;
+          item.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
