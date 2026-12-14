@@ -1,207 +1,65 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>服務 | Artful Hair</title>
-<style>
-* {margin:0;padding:0;box-sizing:border-box;}
-body {
-  font-family:'Segoe UI',sans-serif;
-  background:#F0F4F7;
-  color:#4A5F73;
-  line-height:1.7;
-}
-:root {
-  --bg:#F0F4F7;
-  --card:#ffffff;
-  --line:#E1E8EE;
-  --soft-blue:#8FA3B7;
-  --text-dark:#4A5F73;
-  --accent-brown:#B89668;
-  --soft-green:#34B768;
-}
-header {
-  background:var(--card);
-  border-bottom:1px solid var(--line);
-  padding:16px 5%;
-  text-align:center;
-}
-.logo {
-  height:52px;
-  margin-bottom:12px;
-}
-nav {
-  display:flex;
-  gap:22px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-nav a {
-  color:var(--text-dark);
-  text-decoration:none;
-  font-size:15px;
-}
-nav a:hover {color:var(--accent-brown);}
-.lang-group {
-  display:flex;
-  gap:10px;
-  justify-content:center;
-}
-.lang-btn {
-  border:1px solid var(--soft-blue);
-  background:transparent;
-  color:var(--text-dark);
-  padding:7px 14px;
-  border-radius:99px;
-  font-size:14px;
-  cursor:pointer;
-}
-.lang-btn.active {
-  background:var(--text-dark);
-  color:white;
-  border-color:var(--text-dark);
-}
-.container {
-  max-width:660px;
-  margin:0 auto;
-  padding:40px 24px;
-}
-.lang-content {display:none;}
-.lang-content.active {display:block;}
-.card {
-  background:var(--card);
-  border-radius:28px;
-  padding:30px;
-  box-shadow:0 12px 30px rgba(74,95,115,0.07);
-  margin-bottom:20px;
-}
-h2 {
-  font-size:30px;
-  color:var(--text-dark);
-  margin-bottom:24px;
-  text-align:center;
-}
-.service-title {
-  color:var(--accent-brown);
-  font-weight:bold;
-  font-size:20px;
-}
-.price {
-  color:var(--soft-green);
-  font-weight:bold;
-}
-footer {
-  text-align:center;
-  padding:30px 5%;
-  font-size:13px;
-  color:#7F92A3;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服務與收費｜Royce Hair Design</title>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header>
-  <img src="09CFE0BF-25D1-4651-8733-C1184F2C1166.jpeg" alt="Artful Hair" class="logo">
-  <nav>
-    <a href="index.html">首頁</a>
-    <a href="about.html">關於 Royce</a>
-    <a href="service.html">服務</a>
-    <a href="gallery.html">作品</a>
-    <a href="ai.html">AI髮型評估</a>
-    <a href="booking.html">預約</a>
-  </nav>
-  <div class="lang-group">
-    <button class="lang-btn active" data-lang="zh">繁</button>
-    <button class="lang-btn" data-lang="zhs">简</button>
-    <button class="lang-btn" data-lang="en">EN</button>
-  </div>
-</header>
-<div class="container">
-<div class="lang-content active" data-lang="zh">
-  <h2>服務 & 價錢</h2>
-  <div class="card">
-    <div class="service-title">男士剪髮（包洗、剪、造型）</div>
-    <div class="price">HK$320</div>
-    <p>漸變、側分、短碎髮等男士基礎造型</p>
-  </div>
-  <div class="card">
-    <div class="service-title">男士紋理燙</div>
-    <div class="price">HK$980起</div>
-    <p>增加髮束紋理，好打理，適合幼軟髮</p>
-  </div>
-  <div class="card">
-    <div class="service-title">低調染髮 / 補色</div>
-    <div class="price">HK$680起</div>
-    <p>自然色系，返工唔會太搶眼</p>
-  </div>
-  <div class="card">
-    <div class="service-title">AI髮型評估諮詢</div>
-    <div class="price">免費</div>
-    <p>輸入面型、髮質，得到髮型建議</p>
-  </div>
-</div>
-<div class="lang-content" data-lang="zhs">
-  <h2>服务 & 价格</h2>
-  <div class="card">
-    <div class="service-title">男士剪发（包含洗、剪、造型）</div>
-    <div class="price">HK$320</div>
-    <p>渐变、侧分、短碎等基础男士发型</p>
-  </div>
-  <div class="card">
-    <div class="service-title">男士纹理烫</div>
-    <div class="price">HK$980起</div>
-    <p>增加头发纹理，易于打理，适合细软发质</p>
-  </div>
-  <div class="card">
-    <div class="service-title">低调染发 / 补色</div>
-    <div class="price">HK$680起</div>
-    <p>自然色系，上班不会夸张</p>
-  </div>
-  <div class="card">
-    <div class="service-title">AI发型评估咨询</div>
-    <div class="price">免费</div>
-    <p>输入脸型、发质获取发型推荐</p>
-  </div>
-</div>
-<div class="lang-content" data-lang="en">
-  <h2>Services & Price</h2>
-  <div class="card">
-    <div class="service-title">Men’s Haircut (Shampoo + Cut + Style)</div>
-    <div class="price">HK$320</div>
-    <p>Fade, side part, textured crop & classic men’s style</p>
-  </div>
-  <div class="card">
-    <div class="service-title">Men’s Texture Perm</div>
-    <div class="price">From HK$980</div>
-    <p>Create natural texture, easy daily styling, great for fine hair</p>
-  </div>
-  <div class="card">
-    <div class="service-title">Subtle Colour / Root Touch Up</div>
-    <div class="price">From HK$680</div>
-    <p>Natural colour, suitable for office</p>
-  </div>
-  <div class="card">
-    <div class="service-title">AI Hair Assessment</div>
-    <div class="price">Free</div>
-    <p>Get recommendation based on face shape & hair texture</p>
-  </div>
-</div>
-</div>
-<footer>Artful Hair Hong Kong | Royce Hairstylist</footer>
-<script>
-const btns = document.querySelectorAll('.lang-btn');
-const contents = document.querySelectorAll('.lang-content');
-btns.forEach(b=>{
-  b.onclick=()=>{
-    btns.forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    const target = b.dataset.lang;
-    contents.forEach(c=>{
-      c.classList.toggle('active', c.dataset.lang === target);
-    })
-  }
-})
-</script>
+  <header class="site-header">
+    <nav>
+      <a class="logo" href="index.html">ROYCE</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="about.html">關於</a>
+        <a href="services.html" class="active">服務</a>
+        <a href="gallery.html">作品</a>
+        <a href="ai-assessment.html">AI 髮型評估</a>
+        <a href="booking.html">預約</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="services-page">
+    <h1>服務與收費</h1>
+
+    <section class="service-block">
+      <h2>剪髮服務</h2>
+      <p class="price">男士及女士統一 HK$480</p>
+      <p>按面型、頭骨、髮旋、髮質及日常吹整習慣設計，返到屋企洗完頭都依然好睇。</p>
+    </section>
+
+    <section class="service-block">
+      <h2>染髮</h2>
+      <p>韓國潮流染髮、歐美 Highlights、Balayage 手刷染及專業 Touch Up 補染。</p>
+      <ul>
+        <li>S 短髮：HK$600</li>
+        <li>M 中髮：HK$800</li>
+        <li>L 長髮：HK$1,000</li>
+        <li>XL 超長髮：HK$1,200</li>
+      </ul>
+    </section>
+
+    <section class="service-block">
+      <h2>電髮</h2>
+      <p>數碼電髮與直療，保留彈性同光澤，按髮質及過往電染紀錄作分段處理。</p>
+      <ul>
+        <li>S 短髮：HK$1,200</li>
+        <li>M 中髮：HK$1,600</li>
+        <li>L 長髮：HK$2,100</li>
+        <li>XL Extra Long：HK$2,500</li>
+      </ul>
+    </section>
+
+    <section class="promotion">
+      <h2>預約優惠</h2>
+      <p>星期一至六透過 WhatsApp 預約燙髮或染髮，全單可享 30% off。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Royce Hair Design</p>
+  </footer>
 </body>
 </html>
