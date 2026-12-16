@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 髮型參考｜Artful Hair</title>
   <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -134,6 +135,14 @@
     const aiResult = document.getElementById('aiResult');
     const aiResultContent = document.getElementById('aiResultContent');
     const aiWhatsApp = document.getElementById('aiWhatsApp');
+    const I18N = window.ArtfulI18n;
+    let lastAiData = null;
+
+    function optionSource(select) {
+      const option = select.selectedOptions[0];
+      if (!option) return '';
+      return option.dataset.i18nOriginal || option.textContent;
+    }
 
     const suggestions = {
       cut: '重點配合面型、頭骨、髮旋同日常吹整習慣，頂部保留飽滿度，髮尾做出柔和層次，洗完頭都容易打理。',
@@ -155,62 +164,76 @@
       return '染燙混合療程：按髮質、長度及療程組合評估';
     }
 
+    function renderAiResult(data) {
+      const t = I18N.t;
+      const rows = [
+        [t('性別：'), t(data.gender)],
+        [t('年齡：'), t(data.age)],
+        [t('髮質：'), t(data.hairType)],
+        [t('臉型：'), t(data.face)],
+        [t('目前長度：'), t(data.lengthText)],
+        [t('服務方向：'), t(data.serviceText)],
+        [t('初步建議：'), t(data.suggestion)],
+        [t('收費參考：'), t(data.price)]
+      ];
+
+      aiResultContent.innerHTML = rows.map(function (row) {
+        return '<p><strong>' + row[0] + '</strong>' + row[1] + '</p>';
+      }).join('');
+
+      const message = [
+        t('【Artful Hair AI 評估】'),
+        t('性別：') + t(data.gender),
+        t('年齡：') + t(data.age),
+        t('髮質：') + t(data.hairType),
+        t('臉型：') + t(data.face),
+        t('目前長度：') + t(data.lengthText),
+        t('服務方向：') + t(data.serviceText),
+        t('初步建議：') + t(data.suggestion),
+        t('收費參考：') + t(data.price),
+        t('照片會在 WhatsApp 對話中發送。'),
+        t('我想預約 Royce，謝謝。')
+      ].join('\n');
+
+      aiWhatsApp.href = 'https://wa.me/85296374739?text=' + encodeURIComponent(message);
+    }
+
     aiForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
       const photo = document.getElementById('photo').files[0];
       if (!photo) {
-        aiWarning.textContent = '請先上傳正面照片。';
+        aiWarning.textContent = I18N.t('請先上傳正面照片。');
         aiWarning.style.display = 'block';
         return;
       }
       aiWarning.style.display = 'none';
 
-      const gender = document.getElementById('gender').selectedOptions[0].textContent;
-      const age = document.getElementById('age').value;
-      const hairType = document.getElementById('hairType').value;
-      const face = document.getElementById('face').value;
       const lengthSelect = document.getElementById('length');
-      const length = lengthSelect.value;
-      const lengthText = lengthSelect.selectedOptions[0].textContent;
       const serviceSelect = document.getElementById('service');
       const service = serviceSelect.value;
-      const serviceText = serviceSelect.selectedOptions[0].textContent;
-      const price = priceReference(service, length);
-      const suggestion = suggestions[service] || suggestions.cut;
+      const length = lengthSelect.value;
 
-      const rows = [
-        ['性別', gender],
-        ['年齡', age],
-        ['髮質', hairType],
-        ['臉型', face],
-        ['目前長度', lengthText],
-        ['服務方向', serviceText],
-        ['初步建議', suggestion],
-        ['收費參考', price]
-      ];
+      lastAiData = {
+        gender: optionSource(document.getElementById('gender')),
+        age: optionSource(document.getElementById('age')),
+        hairType: optionSource(document.getElementById('hairType')),
+        face: optionSource(document.getElementById('face')),
+        lengthText: optionSource(lengthSelect),
+        serviceText: optionSource(serviceSelect),
+        suggestion: suggestions[service] || suggestions.cut,
+        price: priceReference(service, length)
+      };
 
-      aiResultContent.innerHTML = rows.map(function (row) {
-        return '<p><strong>' + row[0] + '：</strong>' + row[1] + '</p>';
-      }).join('');
-
-      const message = [
-        '【Artful Hair AI 評估】',
-        '性別：' + gender,
-        '年齡：' + age,
-        '髮質：' + hairType,
-        '臉型：' + face,
-        '目前長度：' + lengthText,
-        '服務方向：' + serviceText,
-        '初步建議：' + suggestion,
-        '收費參考：' + price,
-        '照片會在 WhatsApp 對話中發送。',
-        '我想預約 Royce，謝謝。'
-      ].join('\n');
-
-      aiWhatsApp.href = 'https://wa.me/85296374739?text=' + encodeURIComponent(message);
+      renderAiResult(lastAiData);
       aiResult.hidden = false;
       aiResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    window.addEventListener('artful:langchange', function () {
+      if (lastAiData && !aiResult.hidden) {
+        renderAiResult(lastAiData);
+      }
     });
   </script>
 </body>

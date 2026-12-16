@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>預約｜Artful Hair</title>
   <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -133,29 +134,37 @@
 
     const bookingForm = document.getElementById('bookingForm');
     const bookingWarning = document.getElementById('bookingWarning');
+    const I18N = window.ArtfulI18n;
+
+    function optionSource(select) {
+      const option = select.selectedOptions[0];
+      if (!option) return '';
+      return option.dataset.i18nOriginal || option.textContent;
+    }
 
     bookingForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
       const name = document.getElementById('booking-name').value.trim();
       const phone = document.getElementById('booking-phone').value.trim();
-      const service = document.getElementById('booking-service').selectedOptions[0].textContent;
+      const service = optionSource(document.getElementById('booking-service'));
       const date = document.getElementById('booking-date').value;
       const time = document.getElementById('booking-time').value;
-      const note = document.getElementById('booking-note').value;
+      const noteSelect = document.getElementById('booking-note');
+      const note = optionSource(noteSelect);
 
       if (!name) {
-        bookingWarning.textContent = '請填寫姓名。';
+        bookingWarning.textContent = I18N.t('請填寫姓名。');
         bookingWarning.style.display = 'block';
         return;
       }
       if (!phone) {
-        bookingWarning.textContent = '請填寫聯絡電話。';
+        bookingWarning.textContent = I18N.t('請填寫聯絡電話。');
         bookingWarning.style.display = 'block';
         return;
       }
       if (!date || !time) {
-        bookingWarning.textContent = '請選擇日期同時間。';
+        bookingWarning.textContent = I18N.t('請選擇日期同時間。');
         bookingWarning.style.display = 'block';
         return;
       }
@@ -163,14 +172,14 @@
       bookingWarning.style.display = 'none';
 
       const message = [
-        '【Artful Hair 預約】',
-        '首次 WhatsApp 預約：全單 30% 折扣及送一次洗剪服務。',
-        '姓名：' + name,
-        '聯絡電話：' + phone,
-        '服務：' + service,
-        '日期：' + date,
-        '時間：' + time,
-        '備註：' + (note || '第一次預約')
+        I18N.t('【Artful Hair 預約】'),
+        I18N.t('首次 WhatsApp 預約：全單 30% 折扣及送一次洗剪服務。'),
+        I18N.t('姓名：') + name,
+        I18N.t('聯絡電話：') + phone,
+        I18N.t('服務：') + I18N.t(service),
+        I18N.t('日期：') + date,
+        I18N.t('時間：') + time,
+        I18N.t('備註：') + I18N.t(note || '第一次預約')
       ].join('\n');
 
       window.open('https://wa.me/85296374739?text=' + encodeURIComponent(message), '_blank', 'noopener');
