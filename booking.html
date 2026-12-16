@@ -7,109 +7,174 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="nav">
+  <header class="site-header">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <img src="logo.jpg" alt="Artful Hair Logo">
+        <img src="logo.jpg" alt="Artful Hair Logo" class="logo">
         <span>Artful Hair</span>
       </a>
 
-      <nav>
-        <ul>
-          <li><a href="index.html">首頁</a></li>
-          <li><a href="about.html">Royce</a></li>
-          <li><a href="service.html">服務</a></li>
-          <li><a href="gallery.html">作品</a></li>
-          <li><a href="ai.html">AI 評估</a></li>
-          <li><a class="active" href="booking.html">預約</a></li>
-        </ul>
+      <nav class="main-nav">
+        <a href="index.html">首頁</a>
+        <a href="about.html">Royce</a>
+        <a href="service.html">服務</a>
+        <a href="gallery.html">作品</a>
+        <a href="ai.html">AI 評估</a>
+        <a class="active" href="booking.html">預約</a>
       </nav>
 
-      <div class="lang">
-        <button class="on" type="button">繁</button>
-        <button type="button">简</button>
-        <button type="button">EN</button>
+      <div class="lang-switch">
+        <button class="lang-btn active" type="button">繁</button>
+        <button class="lang-btn" type="button">简</button>
+        <button class="lang-btn" type="button">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="booking-card">
-      <h1>預約</h1>
-      <p>請選擇以下資料，再到 WhatsApp 確認。</p>
+  <main class="page-wrap">
+    <section class="booking-section">
+      <div class="booking-card">
+        <h1>預約</h1>
+        <p>選擇服務、日期同時間，系統會整理成 WhatsApp 預約訊息。首次通過 WhatsApp 預約，全單可享 30% 折扣及送一次洗剪服務。</p>
 
-      <form>
-        <div class="form-grid">
-          <div class="field">
-            <label for="booking-date">日期</label>
-            <input id="booking-date" type="date">
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="booking-name">姓名</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label for="booking-phone">聯絡電話</label>
+              <input id="booking-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+
+            <div class="field full">
+              <label for="booking-service">服務</label>
+              <select id="booking-service" name="service" required>
+                <option value="cut">洗剪造型 HK$480</option>
+                <option value="colorS">染髮 S 短髮 HK$600</option>
+                <option value="colorM">染髮 M 中髮 HK$800</option>
+                <option value="colorL">染髮 L 長髮 HK$1,000</option>
+                <option value="colorXL">染髮 XL 超長髮 HK$1,200</option>
+                <option value="permS">電髮 S 短髮 HK$1,200</option>
+                <option value="permM">電髮 M 中髮 HK$1,600</option>
+                <option value="permL">電髮 L 長髮 HK$2,100</option>
+                <option value="permXL">電髮 XL 超長髮 HK$2,500</option>
+                <option value="straight">直療／混合療程（到店評估）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="booking-date">日期</label>
+              <input id="booking-date" name="date" type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="booking-time">時間</label>
+              <select id="booking-time" name="time" required>
+                <option value="">選擇時間</option>
+                <option>11:00</option>
+                <option>11:30</option>
+                <option>12:00</option>
+                <option>12:30</option>
+                <option>13:00</option>
+                <option>13:30</option>
+                <option>14:00</option>
+                <option>14:30</option>
+                <option>15:00</option>
+                <option>15:30</option>
+                <option>16:00</option>
+                <option>16:30</option>
+                <option>17:00</option>
+                <option>17:30</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="booking-note">預約備註</label>
+              <select id="booking-note" name="note">
+                <option value="">第一次預約</option>
+                <option>染燙後髮質受損</option>
+                <option>髮質毛躁／自然卷</option>
+                <option>想修飾面型</option>
+                <option>想先做髮型評估</option>
+              </select>
+            </div>
           </div>
 
-          <div class="field">
-            <label for="booking-time">時間</label>
-            <select id="booking-time">
-              <option>11:00</option>
-              <option>11:30</option>
-              <option>12:00</option>
-              <option>12:30</option>
-              <option>13:00</option>
-              <option>13:30</option>
-              <option>14:00</option>
-              <option>14:30</option>
-              <option>15:00</option>
-              <option>15:30</option>
-              <option>16:00</option>
-              <option>16:30</option>
-              <option>17:00</option>
-              <option>17:30</option>
-              <option>18:00</option>
-              <option>18:30</option>
-              <option>19:00</option>
-              <option>19:30</option>
-              <option>20:00</option>
-            </select>
-          </div>
+          <p id="bookingWarning" class="form-warning"></p>
+          <button class="btn" type="submit" style="margin-top:16px;">透過 WhatsApp 提交預約</button>
+        </form>
 
-          <div class="field">
-            <label for="booking-name">姓名</label>
-            <input id="booking-name" type="text" autocomplete="name">
-          </div>
-
-          <div class="field">
-            <label for="booking-phone">電話</label>
-            <input id="booking-phone" type="tel" autocomplete="tel">
-          </div>
-
-          <div class="field">
-            <label for="booking-service">服務</label>
-            <select id="booking-service">
-              <option>洗剪造型</option>
-              <option>染髮</option>
-              <option>電髮</option>
-              <option>直療</option>
-              <option>需要先評估</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="arrival">到店時間</label>
-            <select id="arrival">
-              <option>準時</option>
-              <option>早到 10 分鐘</option>
-              <option>可能遲到 10 分鐘內</option>
-            </select>
-          </div>
+        <div style="margin-top:16px;text-align:center;">
+          <a class="btn btn-outline" href="https://wa.me/85296374739" target="_blank" rel="noopener">或直接 WhatsApp 聯絡 Royce</a>
         </div>
-
-        <p class="form-note">
-          提交按鈕而家直接開 WhatsApp；要自動帶入所選資料，就要再加 JavaScript。
-        </p>
-
-        <a class="btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">到 WhatsApp 預約</a>
-      </form>
+      </div>
     </section>
   </main>
 
-  <footer>Artful Hair｜中環區</footer>
+  <footer class="site-footer">
+    <p>© Artful Hair Hong Kong｜WhatsApp：+852 9637 4739</p>
+  </footer>
+
+  <script>
+    const dateInput = document.getElementById('booking-date');
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    dateInput.min = yyyy + '-' + mm + '-' + dd;
+
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingWarning = document.getElementById('bookingWarning');
+
+    bookingForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const service = document.getElementById('booking-service').selectedOptions[0].textContent;
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const note = document.getElementById('booking-note').value;
+
+      if (!name) {
+        bookingWarning.textContent = '請填寫姓名。';
+        bookingWarning.style.display = 'block';
+        return;
+      }
+      if (!phone) {
+        bookingWarning.textContent = '請填寫聯絡電話。';
+        bookingWarning.style.display = 'block';
+        return;
+      }
+      if (!date || !time) {
+        bookingWarning.textContent = '請選擇日期同時間。';
+        bookingWarning.style.display = 'block';
+        return;
+      }
+
+      bookingWarning.style.display = 'none';
+
+      const message = [
+        '【Artful Hair 預約】',
+        '首次 WhatsApp 預約：全單 30% 折扣及送一次洗剪服務。',
+        '姓名：' + name,
+        '聯絡電話：' + phone,
+        '服務：' + service,
+        '日期：' + date,
+        '時間：' + time,
+        '備註：' + (note || '第一次預約')
+      ].join('\n');
+
+      window.open('https://wa.me/85296374739?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>

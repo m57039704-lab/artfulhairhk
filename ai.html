@@ -7,108 +7,211 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="nav">
+  <header class="site-header">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <img src="logo.jpg" alt="Artful Hair Logo">
+        <img src="logo.jpg" alt="Artful Hair Logo" class="logo">
         <span>Artful Hair</span>
       </a>
 
-      <nav>
-        <ul>
-          <li><a href="index.html">首頁</a></li>
-          <li><a href="about.html">Royce</a></li>
-          <li><a href="service.html">服務</a></li>
-          <li><a href="gallery.html">作品</a></li>
-          <li><a class="active" href="ai.html">AI 評估</a></li>
-          <li><a href="booking.html">預約</a></li>
-        </ul>
+      <nav class="main-nav">
+        <a href="index.html">首頁</a>
+        <a href="about.html">Royce</a>
+        <a href="service.html">服務</a>
+        <a href="gallery.html">作品</a>
+        <a class="active" href="ai.html">AI 評估</a>
+        <a href="booking.html">預約</a>
       </nav>
 
-      <div class="lang">
-        <button class="on" type="button">繁</button>
-        <button type="button">简</button>
-        <button type="button">EN</button>
+      <div class="lang-switch">
+        <button class="lang-btn active" type="button">繁</button>
+        <button class="lang-btn" type="button">简</button>
+        <button class="lang-btn" type="button">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="ai-card">
-      <h1>AI 髮型參考</h1>
-      <p>
-        上傳正面相或者頭髮相，再選擇以下資料，作為長短、層次同電染方向嘅初步參考。
-        最終方案需要 Royce 現場評估。
-      </p>
+  <main class="page-wrap">
+    <section class="ai-section">
+      <div class="ai-card">
+        <h1>AI 髮型參考</h1>
+        <p>上傳正面照片，選擇性別、年齡、髮質、臉型、髮長同想做嘅服務，先獲得初步方向同收費參考。最終方案需要 Royce 現場評估。</p>
 
-      <form>
-        <div class="form-grid">
-          <div class="field">
-            <label for="photo">上傳照片</label>
-            <input id="photo" type="file" accept="image/*">
+        <form id="aiForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="photo">上傳正面照片</label>
+              <input id="photo" name="photo" type="file" accept="image/*" required>
+            </div>
+
+            <div class="field">
+              <label for="gender">性別</label>
+              <select id="gender" name="gender">
+                <option value="female">女士</option>
+                <option value="male">男士</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="age">年齡</label>
+              <select id="age" name="age">
+                <option>18–24 歲</option>
+                <option selected>25–34 歲</option>
+                <option>35–44 歲</option>
+                <option>45 歲或以上</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="hairType">髮質</label>
+              <select id="hairType" name="hairType">
+                <option>柔軟</option>
+                <option selected>普通</option>
+                <option>粗硬</option>
+                <option>自然卷</option>
+                <option>漂染受損</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="face">臉型</label>
+              <select id="face" name="face">
+                <option>圓臉</option>
+                <option selected>方臉</option>
+                <option>長臉</option>
+                <option>鵝蛋臉</option>
+                <option>菱形臉</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="length">目前長度</label>
+              <select id="length" name="length">
+                <option value="short">S 短髮（耳上）</option>
+                <option value="medium" selected>M 中髮（耳下至肩上）</option>
+                <option value="long">L 長髮（肩下至胸上）</option>
+                <option value="extra">XL 超長髮（胸下）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="service">想做嘅服務</label>
+              <select id="service" name="service">
+                <option value="cut">洗剪造型</option>
+                <option value="color">染髮 / Balayage</option>
+                <option value="perm">數碼電髮</option>
+                <option value="straight">直療 / 毛躁處理</option>
+                <option value="mixed">染燙混合療程</option>
+              </select>
+            </div>
           </div>
 
-          <div class="field">
-            <label for="gender">性別</label>
-            <select id="gender">
-              <option>女</option>
-              <option>男</option>
-              <option>其他</option>
-            </select>
-          </div>
+          <p id="aiWarning" class="form-warning"></p>
+          <button class="btn" type="submit" style="margin-top:16px;">開始 AI 評估</button>
+        </form>
 
-          <div class="field">
-            <label for="age">年齡</label>
-            <select id="age">
-              <option>18–24</option>
-              <option>25–34</option>
-              <option>35–44</option>
-              <option>45 或以上</option>
-            </select>
+        <div id="aiResult" class="ai-result" hidden>
+          <h2>初步參考結果</h2>
+          <div id="aiResultContent"></div>
+          <div class="result-actions">
+            <a id="aiWhatsApp" class="btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">WhatsApp 預約 Royce</a>
+            <a class="btn btn-outline" href="booking.html">前往預約頁</a>
           </div>
-
-          <div class="field">
-            <label for="hair-type">髮質</label>
-            <select id="hair-type">
-              <option>柔軟</option>
-              <option>普通</option>
-              <option>粗硬</option>
-              <option>自然卷</option>
-              <option>漂染受損</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="face">臉型</label>
-            <select id="face">
-              <option>圓臉</option>
-              <option>方臉</option>
-              <option>長臉</option>
-              <option>鵝蛋臉</option>
-              <option>菱形臉</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="length">目前長度</label>
-            <select id="length">
-              <option>耳上</option>
-              <option>耳下至肩上</option>
-              <option>肩下至胸上</option>
-              <option>胸下</option>
-            </select>
-          </div>
+          <p class="form-note">備註：此為原型參考，並非真實臉型辨識；最終髮型、收費同療程需以 Royce 一對一評估為準。</p>
         </div>
-
-        <p class="form-note">
-          呢個版本先收集資料同講明限制；實際 AI 分析要另外接服務。
-        </p>
-
-        <a class="btn" href="booking.html">帶住參考預約</a>
-      </form>
+      </div>
     </section>
   </main>
 
-  <footer>Artful Hair｜中環區</footer>
+  <footer class="site-footer">
+    <p>© Artful Hair Hong Kong｜WhatsApp：+852 9637 4739</p>
+  </footer>
+
+  <script>
+    const aiForm = document.getElementById('aiForm');
+    const aiWarning = document.getElementById('aiWarning');
+    const aiResult = document.getElementById('aiResult');
+    const aiResultContent = document.getElementById('aiResultContent');
+    const aiWhatsApp = document.getElementById('aiWhatsApp');
+
+    const suggestions = {
+      cut: '重點配合面型、頭骨、髮旋同日常吹整習慣，頂部保留飽滿度，髮尾做出柔和層次，洗完頭都容易打理。',
+      color: '建議以低飽和奶茶棕、霧感棕或柔和漸變為主；Balayage／Highlights 可增加層次，同時減少新生髮根明顯色差。',
+      perm: '建議選擇鬆弛 S 卷或柔和 C 彎，避免生硬細卷；電髮前會按健康髮根、曾染燙髮中同脆弱髮尾分段處理。',
+      straight: '直療重點係撫平毛鱗片、保留髮根自然鬆度同髮尾垂墜感，避免死直同僵硬外翹。',
+      mixed: '如頭髮同時有毛躁同需要卷度，可上段做直療控制蓬鬆，下段做微卷或內彎，令過渡期更自然。'
+    };
+
+    function priceReference(service, length) {
+      if (service === 'cut') return '洗剪造型：HK$480（男女統一）';
+      if (service === 'color') {
+        return { short: '染髮 S：HK$600', medium: '染髮 M：HK$800', long: '染髮 L：HK$1,000', extra: '染髮 XL：HK$1,200' }[length];
+      }
+      if (service === 'perm') {
+        return { short: '電髮 S：HK$1,200', medium: '電髮 M：HK$1,600', long: '電髮 L：HK$2,100', extra: '電髮 XL：HK$2,500' }[length];
+      }
+      if (service === 'straight') return '直療／混合療程：需到店評估後報價';
+      return '染燙混合療程：按髮質、長度及療程組合評估';
+    }
+
+    aiForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const photo = document.getElementById('photo').files[0];
+      if (!photo) {
+        aiWarning.textContent = '請先上傳正面照片。';
+        aiWarning.style.display = 'block';
+        return;
+      }
+      aiWarning.style.display = 'none';
+
+      const gender = document.getElementById('gender').selectedOptions[0].textContent;
+      const age = document.getElementById('age').value;
+      const hairType = document.getElementById('hairType').value;
+      const face = document.getElementById('face').value;
+      const lengthSelect = document.getElementById('length');
+      const length = lengthSelect.value;
+      const lengthText = lengthSelect.selectedOptions[0].textContent;
+      const serviceSelect = document.getElementById('service');
+      const service = serviceSelect.value;
+      const serviceText = serviceSelect.selectedOptions[0].textContent;
+      const price = priceReference(service, length);
+      const suggestion = suggestions[service] || suggestions.cut;
+
+      const rows = [
+        ['性別', gender],
+        ['年齡', age],
+        ['髮質', hairType],
+        ['臉型', face],
+        ['目前長度', lengthText],
+        ['服務方向', serviceText],
+        ['初步建議', suggestion],
+        ['收費參考', price]
+      ];
+
+      aiResultContent.innerHTML = rows.map(function (row) {
+        return '<p><strong>' + row[0] + '：</strong>' + row[1] + '</p>';
+      }).join('');
+
+      const message = [
+        '【Artful Hair AI 評估】',
+        '性別：' + gender,
+        '年齡：' + age,
+        '髮質：' + hairType,
+        '臉型：' + face,
+        '目前長度：' + lengthText,
+        '服務方向：' + serviceText,
+        '初步建議：' + suggestion,
+        '收費參考：' + price,
+        '照片會在 WhatsApp 對話中發送。',
+        '我想預約 Royce，謝謝。'
+      ].join('\n');
+
+      aiWhatsApp.href = 'https://wa.me/85296374739?text=' + encodeURIComponent(message);
+      aiResult.hidden = false;
+      aiResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
 </body>
 </html>

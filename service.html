@@ -7,183 +7,185 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="nav">
+  <header class="site-header">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <img src="logo.jpg" alt="Artful Hair Logo">
+        <img src="logo.jpg" alt="Artful Hair Logo" class="logo">
         <span>Artful Hair</span>
       </a>
 
-      <nav>
-        <ul>
-          <li><a href="index.html">首頁</a></li>
-          <li><a href="about.html">Royce</a></li>
-          <li><a class="active" href="service.html">服務</a></li>
-          <li><a href="gallery.html">作品</a></li>
-          <li><a href="ai.html">AI 評估</a></li>
-          <li><a href="booking.html">預約</a></li>
-        </ul>
+      <nav class="main-nav">
+        <a href="index.html">首頁</a>
+        <a href="about.html">Royce</a>
+        <a class="active" href="service.html">服務</a>
+        <a href="gallery.html">作品</a>
+        <a href="ai.html">AI 評估</a>
+        <a href="booking.html">預約</a>
       </nav>
 
-      <div class="lang">
-        <button class="on" type="button">繁</button>
-        <button type="button">简</button>
-        <button type="button">EN</button>
+      <div class="lang-switch">
+        <button class="lang-btn active" type="button">繁</button>
+        <button class="lang-btn" type="button">简</button>
+        <button class="lang-btn" type="button">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <h1>服務與收費</h1>
-    <p class="page-intro">
-      剪髮、染髮、電髮同直療均由 Royce 親自處理；收費按長度、髮量、髮質同電染歷史調整。
-    </p>
-
-    <section class="promo">
-      <div>
-        <span class="promo-tag">首單限定｜首次通過 WhatsApp 預約</span>
-        <h2>全單 30% 折扣及送一次洗剪服務</h2>
-      </div>
-      <a class="btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">立即預約</a>
-    </section>
-
-    <section class="service-block">
-      <h2>洗剪造型服務｜融合歐美結構與日韓線條</h2>
-      <p>
-        一個啱自己嘅髮型，唔止係離開髮廊嗰一刻靚，返到屋企自己吹乾都一樣順服有型。
-      </p>
-      <p>
-        有 23 年美髮實戰經驗，專注於兼具結構感與日常易打理度的個人化髮型設計。2009 年：赴英國沙宣（Vidal Sassoon）進修，奠定精準英式剪裁基礎；2013 年：前往澳洲工作，累積跨國髮質處理與造型經驗；近年持續：積極參與本地技術研討及日韓染燙交流，緊貼亞洲髮質護理與色調趨勢。從頭型比例分析、髮質評估到細節調整，堅持以專業判斷與耐心溝通，為每位客人打造耐看、好整理的專屬造型。
+  <main class="page-wrap">
+    <section class="service-section">
+      <h1>服務與收費</h1>
+      <p class="page-intro">
+        剪髮、染髮、電髮同直療均由 Royce 親自處理；收費按長度、髮量、髮質同電染歷史調整。
       </p>
 
-      <div class="service-points">
-        <h3>服務重點</h3>
-        <ul>
-          <li><strong>個人化輪廓分析：</strong>落剪前先了解面型、髮質、髮旋位置同日常習慣。</li>
-          <li><strong>歐美 × 日韓混合剪裁：</strong>以精準結構撐起頭型飽滿度，再細緻處理層次。</li>
-          <li><strong>精剪瀏海設計：</strong>按整體輪廓設計適合嘅瀏海。</li>
-          <li><strong>基礎洗護與日常吹整教學：</strong>完成後教你返屋企點樣整理。</li>
-        </ul>
-      </div>
+      <section class="promo">
+        <div>
+          <span class="promo-tag">首單限定｜首次通過 WhatsApp 預約</span>
+          <h2>全單 30% 折扣及送一次洗剪服務</h2>
+        </div>
+        <a class="btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">立即預約</a>
+      </section>
 
-      <div class="photo-set">
-        <figure class="photo-card">
-          <img src="IMG_0562.jpg" alt="短髮剪髮">
-          <figcaption>短髮剪髮</figcaption>
+      <section class="service-block">
+        <h2>洗剪造型服務｜融合歐美結構與日韓線條</h2>
+        <p>
+          一個啱自己嘅髮型，唔止係離開髮廊嗰一刻靚，返到屋企自己吹乾都一樣順服有型。
+        </p>
+        <p>
+          有 23 年美髮實戰經驗，專注於兼具結構感與日常易打理度的個人化髮型設計。2009 年：赴英國沙宣（Vidal Sassoon）進修，奠定精準英式剪裁基礎；2013 年：前往澳洲工作，累積跨國髮質處理與造型經驗；近年持續：積極參與本地技術研討及日韓染燙交流，緊貼亞洲髮質護理與色調趨勢。從頭型比例分析、髮質評估到細節調整，堅持以專業判斷與耐心溝通，為每位客人打造耐看、好整理的專屬造型。
+        </p>
+
+        <div class="service-points">
+          <h3>服務重點</h3>
+          <ul>
+            <li><strong>個人化輪廓分析：</strong>落剪前先了解面型、髮質、髮旋位置同日常習慣。</li>
+            <li><strong>歐美 × 日韓混合剪裁：</strong>以精準結構撐起頭型飽滿度，再細緻處理層次。</li>
+            <li><strong>精剪瀏海設計：</strong>按整體輪廓設計適合嘅瀏海。</li>
+            <li><strong>基礎洗護與日常吹整教學：</strong>完成後教你返屋企點樣整理。</li>
+          </ul>
+        </div>
+
+        <div class="photo-set">
+          <figure class="photo-card">
+            <img src="IMG_0562.jpg" alt="短髮剪髮">
+            <figcaption>短髮剪髮</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="IMG_0563.jpg" alt="中髮剪髮">
+            <figcaption>中髮剪髮</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="IMG_0564.jpg" alt="長髮剪髮">
+            <figcaption>長髮剪髮</figcaption>
+          </figure>
+        </div>
+
+        <table class="price-table">
+          <tbody>
+            <tr>
+              <th>剪髮 / 洗剪造型（男士及女士統一）</th>
+              <td>HK$480</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="price-note">實際收費會因髮量、髮質、漂染受損程度及造型難度調整，以現場評估為準。</p>
+      </section>
+
+      <section class="service-block">
+        <h2>染髮｜韓國潮流、歐美 Highlights 同 Balayage</h2>
+        <p>染髮前會先評估底色、髮質、漂染歷史同日常護理習慣。</p>
+        <p>按自然通透、襯返膚色嘅方向，選擇適合嘅色調同做法。</p>
+
+        <div class="photo-set">
+          <figure class="photo-card">
+            <img src="IMG_0568.jpg" alt="短髮染髮">
+            <figcaption>短髮染髮</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="IMG_0569.jpg" alt="中髮染髮">
+            <figcaption>中髮染髮</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="IMG_0577.jpg" alt="長髮染髮">
+            <figcaption>長髮染髮</figcaption>
+          </figure>
+        </div>
+
+        <table class="price-table">
+          <tbody>
+            <tr><th>S 短髮（耳上）</th><td>HK$600</td></tr>
+            <tr><th>M 中髮（耳下至肩上）</th><td>HK$800</td></tr>
+            <tr><th>L 長髮（肩下至胸上）</th><td>HK$1,000</td></tr>
+            <tr><th>XL 超長髮（胸下）</th><td>HK$1,200</td></tr>
+          </tbody>
+        </table>
+
+        <figure class="price-guide">
+          <img src="IMG_0579.jpg" alt="染髮長度收費標準">
+          <figcaption>染髮長度收費標準｜價格以港幣計</figcaption>
         </figure>
-        <figure class="photo-card">
-          <img src="IMG_0563.jpg" alt="中髮剪髮">
-          <figcaption>中髮剪髮</figcaption>
+      </section>
+
+      <section class="service-block">
+        <h2>數碼電髮與直療｜留低彈性同光澤</h2>
+        <p>先睇髮質、層次同過往電染記錄，再決定電髮、直療或者局部處理。</p>
+        <p>重視通透、輕盈嘅日韓線條，避免過度捲曲同乾燥。</p>
+
+        <div class="photo-set">
+          <figure class="photo-card">
+            <img src="IMG_0576.jpg" alt="短髮電髮">
+            <figcaption>短髮電髮</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="IMG_0572.jpg" alt="中髮電髮">
+            <figcaption>中髮電髮</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="IMG_0578.jpg" alt="長髮電髮">
+            <figcaption>長髮電髮</figcaption>
+          </figure>
+        </div>
+
+        <table class="price-table">
+          <tbody>
+            <tr><th>S 短髮</th><td>HK$1,200</td></tr>
+            <tr><th>M 中髮</th><td>HK$1,600</td></tr>
+            <tr><th>L 長髮</th><td>HK$2,100</td></tr>
+            <tr><th>XL 超長髮</th><td>HK$2,500</td></tr>
+          </tbody>
+        </table>
+
+        <figure class="price-guide">
+          <img src="IMG_0582.jpg" alt="電髮長度收費標準">
+          <figcaption>電髮長度收費標準｜價格以港幣計</figcaption>
         </figure>
-        <figure class="photo-card">
-          <img src="IMG_0564.jpg" alt="長髮剪髮">
-          <figcaption>長髮剪髮</figcaption>
-        </figure>
-      </div>
+      </section>
 
-      <table class="price-table">
-        <tbody>
-          <tr>
-            <th>剪髮 / 洗剪造型（男士及女士統一）</th>
-            <td>HK$480</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="price-note">實際收費會因髮量、髮質、漂染受損程度及造型難度調整，以現場評估為準。</p>
-    </section>
+      <section class="faq">
+        <h2>常見問題</h2>
 
-    <section class="service-block">
-      <h2>染髮｜韓國潮流、歐美 Highlights 同 Balayage</h2>
-      <p>染髮前會先評估底色、髮質、漂染歷史同日常護理習慣。</p>
-      <p>按自然通透、襯返膚色嘅方向，選擇適合嘅色調同做法。</p>
+        <article>
+          <h3>男士剪髮都有做嗎？</h3>
+          <p>有。會按面型、頭骨同日常打理習慣設計。</p>
+        </article>
 
-      <div class="photo-set">
-        <figure class="photo-card">
-          <img src="IMG_0568.jpg" alt="短髮染髮">
-          <figcaption>短髮染髮</figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="IMG_0569.jpg" alt="中髮染髮">
-          <figcaption>中髮染髮</figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="IMG_0577.jpg" alt="長髮染髮">
-          <figcaption>長髮染髮</figcaption>
-        </figure>
-      </div>
+        <article>
+          <h3>點解剪完第一日好睇，洗完頭就打回原形？</h3>
+          <p>通常同結構、髮流同日常吹整有關，剪裁時會考慮頭骨、髮旋同生長方向。</p>
+        </article>
 
-      <table class="price-table">
-        <tbody>
-          <tr><th>S 短髮（耳上）</th><td>HK$600</td></tr>
-          <tr><th>M 中髮（耳下至肩上）</th><td>HK$800</td></tr>
-          <tr><th>L 長髮（肩下至胸上）</th><td>HK$1,000</td></tr>
-          <tr><th>XL 超長髮（胸下）</th><td>HK$1,200</td></tr>
-        </tbody>
-      </table>
+        <article>
+          <h3>染燙後髮質受損點處理？</h3>
+          <p>先評估髮絲彈性、吸水性、漂染同電燙記錄，再決定護理、修剪或者暫停化學處理。</p>
+        </article>
 
-      <figure class="price-guide">
-        <img src="IMG_0579.jpg" alt="染髮長度收費標準">
-        <figcaption>染髮長度收費標準｜價格以港幣計</figcaption>
-      </figure>
-    </section>
-
-    <section class="service-block">
-      <h2>數碼電髮與直療｜留低彈性同光澤</h2>
-      <p>先睇髮質、層次同過往電染記錄，再決定電髮、直療或者局部處理。</p>
-      <p>重視通透、輕盈嘅日韓線條，避免過度捲曲同乾燥。</p>
-
-      <div class="photo-set">
-        <figure class="photo-card">
-          <img src="IMG_0576.jpg" alt="短髮電髮">
-          <figcaption>短髮電髮</figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="IMG_0572.jpg" alt="中髮電髮">
-          <figcaption>中髮電髮</figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="IMG_0578.jpg" alt="長髮電髮">
-          <figcaption>長髮電髮</figcaption>
-        </figure>
-      </div>
-
-      <table class="price-table">
-        <tbody>
-          <tr><th>S 短髮</th><td>HK$1,200</td></tr>
-          <tr><th>M 中髮</th><td>HK$1,600</td></tr>
-          <tr><th>L 長髮</th><td>HK$2,100</td></tr>
-          <tr><th>XL 超長髮</th><td>HK$2,500</td></tr>
-        </tbody>
-      </table>
-
-      <figure class="price-guide">
-        <img src="IMG_0582.jpg" alt="電髮長度收費標準">
-        <figcaption>電髮長度收費標準｜價格以港幣計</figcaption>
-      </figure>
-    </section>
-
-    <section class="faq">
-      <h2>常見問題</h2>
-
-      <article>
-        <h3>男士剪髮都有做嗎？</h3>
-        <p>有。會按面型、頭骨同日常打理習慣設計。</p>
-      </article>
-
-      <article>
-        <h3>點解剪完第一日好睇，洗完頭就打回原形？</h3>
-        <p>通常同結構、髮流同日常吹整有關，剪裁時會考慮頭骨、髮旋同生長方向。</p>
-      </article>
-
-      <article>
-        <h3>染燙後髮質受損點處理？</h3>
-        <p>先評估髮絲彈性、吸水性、漂染同電燙記錄，再決定護理、修剪或者暫停化學處理。</p>
-      </article>
-
-      <a class="btn whatsapp-btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">WhatsApp 預約 Royce</a>
+        <a class="btn whatsapp-btn" href="https://wa.me/85296374739" target="_blank" rel="noopener">WhatsApp 預約 Royce</a>
+      </section>
     </section>
   </main>
 
-  <footer>Artful Hair｜中環區</footer>
+  <footer class="site-footer">
+    <p>© Artful Hair Hong Kong｜WhatsApp：+852 9637 4739</p>
+  </footer>
 </body>
 </html>
